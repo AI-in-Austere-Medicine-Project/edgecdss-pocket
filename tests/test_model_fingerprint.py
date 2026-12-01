@@ -10,13 +10,15 @@ import pathlib
 
 import pytest
 
+from voice.grammar import ADOPTED
+
 from voice import autostart
 from voice import device as dev
 from voice.grammar import WRONG_MODEL, WrongModel, check_model, model_fingerprint, model_id
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
-                                / "vosk-model-small-en-us-0.15"))
+                                / ADOPTED["name"]))
 GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
 
 

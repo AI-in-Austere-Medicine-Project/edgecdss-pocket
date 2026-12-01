@@ -28,10 +28,10 @@ import time
 import wave
 
 from engine.session import boot, jsonl_log
-from voice.grammar import check_model
+from voice.grammar import ADOPTED, check_model
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MODEL = ROOT / "models" / "vosk-model-small-en-us-0.15"
+MODEL = ROOT / "models" / ADOPTED["name"]
 PIPER = ROOT / "models" / "piper" / "en_US-lessac-low.onnx"
 GRAMMAR = ROOT / "grammar" / "vosk_grammar.json"
 RATE = 16000

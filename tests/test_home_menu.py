@@ -27,6 +27,8 @@ import wave
 
 import pytest
 
+from voice.grammar import ADOPTED
+
 from engine import words
 from engine.bank import load_bank
 from engine.procedures import load_procedures
@@ -293,7 +295,7 @@ def test_5_a_drug_said_with_a_menu_word_is_still_one_command_at_a_time():
 
 
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
-                                / "vosk-model-small-en-us-0.15"))
+                                / ADOPTED["name"]))
 CLIPS = sorted((ROOT / "tests" / "fixtures" / "clips" / "menu").glob("*.wav"))
 
 
@@ -343,8 +345,8 @@ def test_5_each_new_phrase_is_heard_as_itself_never_as_a_drug_or_a_dose_word(hea
 # Measured 2026-11-21 (27 of 28 heard as said). A miss is pinned, so a change shows here.
 # 2026-11-22: the grammar hears both sets' names and indications (1,034 entries, was 715):
 # 25 of 28; each miss is "Not recognised." and nothing else.
-KNOWN_MISSES = {"kokoro__drugs__bf_lily": "drugs it", "kokoro__home__am_liam": "zone",
-                "kokoro__list_drugs__bf_lily": "list drugs her"}
+# 2026-12-01: the rebuilt model (fewer spellings, 484 entries): "home" heard as itself, 26 of 28.
+KNOWN_MISSES = {"kokoro__drugs__bf_lily": "drugs s", "kokoro__list_drugs__bf_lily": "list drugs asa"}
 
 
 # ── 7. never a dose ─────────────────────────────────────────────────────────

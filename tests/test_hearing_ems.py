@@ -25,7 +25,9 @@ def test_the_vocabulary_is_the_ems_set():
 def test_the_grammar_is_built_from_the_ems_set_and_every_signed_drug_can_be_said():
     assert (GRAMMAR["bank_version"], GRAMMAR["bank_hash"]) == (EMS.version, EMS.hash)
     assert GRAMMAR["signed_drugs_not_sayable"] == []
-    assert len(GRAMMAR["words"]) == 738      # 1,041 with both sets; 748 before the nine spellings went
+    # 484 with the rebuilt model (2026-12-01: 59 names heard as themselves lost their spellings);
+    # 738 before, 1,041 with both sets, 748 before the nine spellings went
+    assert len(GRAMMAR["words"]) == 484
 
 
 def test_no_word_only_a_retired_drug_used_is_in_the_grammar():

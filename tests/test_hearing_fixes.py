@@ -23,6 +23,8 @@ import wave
 
 import pytest
 
+from voice.grammar import ADOPTED
+
 from engine.bank import BANK_DIR, PFC_RETIRED, load_bank
 from engine.session import Session, boot
 from grammar.parser import parse
@@ -38,7 +40,7 @@ SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
 CLIPS = sorted((ROOT / "tests" / "fixtures" / "clips").glob("w1_*.wav"))
 OWNER = pathlib.Path(os.getenv("POCKET_OWNER_CLIPS", ROOT / "bench-out" / "gate-radxa-usbmic-20261111"))
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
-                                / "vosk-model-small-en-us-0.15"))
+                                / ADOPTED["name"]))
 
 
 def _vosk():

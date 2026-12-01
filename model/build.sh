@@ -9,7 +9,8 @@
 # owner's reading; a line not read is refused) and the signed drug names from the bank.
 # The graph is a lookahead graph (HCLr.fst + Gr.fst), so Pocket still hands the model its
 # closed word list at run time. Every other file is the shipped zip's, unchanged.
-# Output: WORK/out/vosk-model-small-en-us-0.15-pocket/ and its .zip. The same inputs give
+# Output: WORK/out/vosk-model-small-en-us-0.15-pocket-<fp12>/ and its .zip, where fp12 is the
+# start of the model's fingerprint (voice/grammar.model_fingerprint). The same inputs give
 # byte-identical files.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -83,7 +84,7 @@ utils/mkgraph_lookahead.sh --self-loop-scale 1.0 data/lang exp/tdnn data/lm.gz e
 
 echo "== the model"
 O="$WORK/out/$NAME"
-rm -rf "$O" "$O.zip" "$WORK/out/unzip" && mkdir -p "$WORK/out/unzip"
+rm -rf "$O" "$WORK/out/unzip" && mkdir -p "$WORK/out/unzip"
 python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$ZIP" "$WORK/out/unzip"
 mv "$WORK/out/unzip/vosk-model-small-en-us-0.15" "$O" && rmdir "$WORK/out/unzip"
 G=exp/tdnn/lgraph
@@ -104,6 +105,10 @@ inputs = json.loads((repo / "model" / "inputs.json").read_text())
     "graph": {f: sha(o / "graph" / f) for f in ("HCLr.fst", "Gr.fst")},
 }, indent=1, sort_keys=True) + "\n")
 PYEOF
+FP="$(cd "$REPO" && python3 -c "import sys; from voice.grammar import model_fingerprint; print(model_fingerprint(sys.argv[1]))" "$O")"
+rm -rf "$O-${FP:0:12}" && mv "$O" "$O-${FP:0:12}"
+NAME="$NAME-${FP:0:12}"; O="$WORK/out/$NAME"
+echo "model_sha256 $FP"
 (cd "$WORK/out" && find "$NAME" -exec touch -d 2020-12-08T00:00:00Z {} + && rm -f "$NAME.zip" \
   && find "$NAME" -type f | LC_ALL=C sort | python3 -c "import sys,zipfile
 z = zipfile.ZipFile('$NAME.zip', 'w', zipfile.ZIP_DEFLATED)

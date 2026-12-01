@@ -15,6 +15,8 @@ from grammar.vocabulary import build
 from voice.spoken import JOINED, SPELLED, prompt, spellings
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# The hearing model in use: model/adopted.json (owner, 2026-12-01, ADOPTION.md part 3).
+ADOPTED = json.loads((ROOT / "model" / "adopted.json").read_text())
 LETTERS = set("abcdefghijklmnopqrstuvwxyz")
 # Grammar entries left out although the parser reads them (owner, 2026-11-15, hearing
 # fixes): each one took the "v" of a spoken "i v" (the W1 tunnel clips: "i dvt kilos",

@@ -30,8 +30,11 @@ VENV="$HOME_DIR/pocket-venv"
 [ "$REPO" = "$HOME_DIR/edgecdss-pocket" ] || { echo "STOP: the repo must be at $HOME_DIR/edgecdss-pocket (it is at $REPO)" >&2; exit 1; }
 cd "$REPO"
 
-VOSK_MODEL=vosk-model-small-en-us-0.15
-VOSK_ZIP_SHA256=30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498
+# The hearing model: model/adopted.json (built by model/build.sh, a GitHub Release asset).
+adopted() { python3 -c "import json,sys; print(json.load(open('model/adopted.json'))[sys.argv[1]])" "$1"; }
+VOSK_MODEL="$(adopted name)"
+VOSK_URL="$(adopted url)"
+VOSK_ZIP_SHA256="$(adopted zip_sha256)"
 PIPER_VOICE=en_US-lessac-low
 PIPER_URL=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/low
 PIPER_ONNX_SHA256=f7d01dde371555732c4c314111ac79672b1a5ce2fc19266ab42178fd8df7f375
@@ -80,7 +83,7 @@ echo "== 2. python and the models"
   || "$VENV/bin/python" -m pip install -q vosk==0.3.45 piper-tts==1.8.0
 mkdir -p models/piper
 if [ ! -d "models/$VOSK_MODEL" ]; then
-  curl -sSL -o "models/$VOSK_MODEL.zip" "https://alphacephei.com/vosk/models/$VOSK_MODEL.zip"
+  curl -sSL -o "models/$VOSK_MODEL.zip" "$VOSK_URL"
   echo "$VOSK_ZIP_SHA256  models/$VOSK_MODEL.zip" | sha256sum -c --quiet -
   (cd models && unzip -q "$VOSK_MODEL.zip" && rm "$VOSK_MODEL.zip")
 fi

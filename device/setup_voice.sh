@@ -5,8 +5,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MODEL=vosk-model-small-en-us-0.15
-MODEL_ZIP_SHA256=30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498
+adopted() { python3 -c "import json,sys; print(json.load(open('model/adopted.json'))[sys.argv[1]])" "$1"; }
+MODEL="$(adopted name)"          # model/adopted.json
+MODEL_URL="$(adopted url)"
+MODEL_ZIP_SHA256="$(adopted zip_sha256)"
 
 VENV=${POCKET_VENV:-$HOME/pocket-venv}
 echo "== python and vosk ($VENV)"
@@ -18,7 +20,7 @@ PY="$VENV/bin/python"
 echo "== model"
 mkdir -p models
 if [ ! -d "models/$MODEL" ]; then
-  curl -sSL -o "models/$MODEL.zip" "https://alphacephei.com/vosk/models/$MODEL.zip"
+  curl -sSL -o "models/$MODEL.zip" "$MODEL_URL"
   echo "$MODEL_ZIP_SHA256  models/$MODEL.zip" | sha256sum -c -
   (cd models && unzip -q "$MODEL.zip" && rm "$MODEL.zip")
 fi

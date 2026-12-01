@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "5e874cbc0c92dfd816611365cf3f1082e6f9e5a32698f453fb520b51be26120b",
+ "grammar_sha256": "2d297fc07f832488df0d02d2030154d81b51837acb3befb6e6c985a09d34ddb0",
  "voices": [
   "af_nicole",
   "am_liam",
@@ -7,7 +7,7 @@
  ],
  "words": 41,
  "clips": 123,
- "heard": 111,
+ "heard": 116,
  "rows": [
   {
    "word": "iv",
@@ -88,7 +88,7 @@
    "word": "io",
    "kind": "route",
    "voice": "af_nicole",
-   "heard": "i io",
+   "heard": "i o",
    "want": {
     "routes": [
      "IO"
@@ -99,13 +99,15 @@
     "drugs": []
    },
    "got": {
-    "routes": [],
+    "routes": [
+     "IO"
+    ],
     "controls": [],
     "procedures": [],
     "classes": [],
     "drugs": []
    },
-   "ok": false
+   "ok": true
   },
   {
    "word": "io",
@@ -257,7 +259,7 @@
    "word": "in",
    "kind": "route",
    "voice": "am_liam",
-   "heard": "i then",
+   "heard": "i in",
    "want": {
     "routes": [
      "IN"
@@ -355,7 +357,7 @@
    "word": "po",
    "kind": "route",
    "voice": "bf_lily",
-   "heard": "t oh",
+   "heard": "t o",
    "want": {
     "routes": [
      "PO"
@@ -653,7 +655,7 @@
    "word": "in the vein",
    "kind": "route",
    "voice": "bf_lily",
-   "heard": "and the vein",
+   "heard": "in the vein",
    "want": {
     "routes": [
      "IV"
@@ -1726,7 +1728,7 @@
    "word": "no",
    "kind": "command",
    "voice": "af_nicole",
-   "heard": "know",
+   "heard": "no",
    "want": {
     "routes": [],
     "controls": [
@@ -1738,18 +1740,20 @@
    },
    "got": {
     "routes": [],
-    "controls": [],
+    "controls": [
+     "no"
+    ],
     "procedures": [],
     "classes": [],
     "drugs": []
    },
-   "ok": false
+   "ok": true
   },
   {
    "word": "no",
    "kind": "command",
    "voice": "am_liam",
-   "heard": "know",
+   "heard": "no",
    "want": {
     "routes": [],
     "controls": [
@@ -1761,18 +1765,20 @@
    },
    "got": {
     "routes": [],
-    "controls": [],
+    "controls": [
+     "no"
+    ],
     "procedures": [],
     "classes": [],
     "drugs": []
    },
-   "ok": false
+   "ok": true
   },
   {
    "word": "no",
    "kind": "command",
    "voice": "bf_lily",
-   "heard": "know",
+   "heard": "no",
    "want": {
     "routes": [],
     "controls": [
@@ -1784,12 +1790,14 @@
    },
    "got": {
     "routes": [],
-    "controls": [],
+    "controls": [
+     "no"
+    ],
     "procedures": [],
     "classes": [],
     "drugs": []
    },
-   "ok": false
+   "ok": true
   },
   {
    "word": "negative",
@@ -2570,7 +2578,7 @@
    "word": "home",
    "kind": "command",
    "voice": "am_liam",
-   "heard": "zone",
+   "heard": "home",
    "want": {
     "routes": [],
     "controls": [
@@ -2582,12 +2590,14 @@
    },
    "got": {
     "routes": [],
-    "controls": [],
+    "controls": [
+     "home"
+    ],
     "procedures": [],
     "classes": [],
     "drugs": []
    },
-   "ok": false
+   "ok": true
   },
   {
    "word": "home",
@@ -2668,7 +2678,7 @@
    "word": "drugs",
    "kind": "command",
    "voice": "bf_lily",
-   "heard": "drugs it",
+   "heard": "drugs s",
    "want": {
     "routes": [],
     "controls": [
@@ -2741,7 +2751,7 @@
    "word": "list drugs",
    "kind": "command",
    "voice": "bf_lily",
-   "heard": "list drugs her",
+   "heard": "list drugs asa",
    "want": {
     "routes": [],
     "controls": [
@@ -2753,10 +2763,14 @@
    },
    "got": {
     "routes": [],
-    "controls": [],
+    "controls": [
+     "list drugs"
+    ],
     "procedures": [],
     "classes": [],
-    "drugs": []
+    "drugs": [
+     "aspirin"
+    ]
    },
    "ok": false
   },

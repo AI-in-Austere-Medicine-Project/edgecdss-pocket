@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "5e874cbc0c92dfd816611365cf3f1082e6f9e5a32698f453fb520b51be26120b",
+ "grammar_sha256": "2d297fc07f832488df0d02d2030154d81b51837acb3befb6e6c985a09d34ddb0",
  "voices": [
   "af_nicole",
   "am_liam",
@@ -7,7 +7,7 @@
  ],
  "names": 86,
  "clips": 258,
- "heard": 242,
+ "heard": 252,
  "heard_as_another_drug": 0,
  "rows": [
   {
@@ -17,7 +17,7 @@
    "asks": [],
    "voice": "af_nicole",
    "heard": "acetaminophen",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "acetaminophen"
    ],
@@ -29,7 +29,7 @@
    "primary": "acetaminophen",
    "asks": [],
    "voice": "am_liam",
-   "heard": "as determine often",
+   "heard": "acetaminophen",
    "decoder": "spelled",
    "heard_as": [
     "acetaminophen"
@@ -42,7 +42,7 @@
    "primary": "acetaminophen",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "as determine often",
+   "heard": "acetaminophen",
    "decoder": "spelled",
    "heard_as": [
     "acetaminophen"
@@ -120,7 +120,7 @@
    "primary": "acetaminophen",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "tylenol's",
+   "heard": "tylenol",
    "decoder": "spelled",
    "heard_as": [
     "acetaminophen"
@@ -133,7 +133,7 @@
    "primary": "adenosine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "add an ah sign",
+   "heard": "adenosine",
    "decoder": "spelled",
    "heard_as": [
     "adenosine"
@@ -146,7 +146,7 @@
    "primary": "adenosine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "add an ah sign",
+   "heard": "adenosine",
    "decoder": "spelled",
    "heard_as": [
     "adenosine"
@@ -159,7 +159,7 @@
    "primary": "adenosine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "add an ah sign",
+   "heard": "adenosine",
    "decoder": "spelled",
    "heard_as": [
     "adenosine"
@@ -172,7 +172,7 @@
    "primary": "adenosine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "add an all cards",
+   "heard": "adenocard",
    "decoder": "spelled",
    "heard_as": [
     "adenosine"
@@ -185,10 +185,12 @@
    "primary": "adenosine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "that an all cards",
+   "heard": "the adenocard",
    "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
+   "heard_as": [
+    "adenosine"
+   ],
+   "turn": "Weight?"
   },
   {
    "drug": "adenosine",
@@ -196,7 +198,7 @@
    "primary": "adenosine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "add an all cards",
+   "heard": "adenocard",
    "decoder": "spelled",
    "heard_as": [
     "adenosine"
@@ -236,7 +238,7 @@
    "asks": [],
    "voice": "bf_lily",
    "heard": "albuterol als",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "albuterol"
    ],
@@ -248,7 +250,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "venter lynn",
+   "heard": "ventolin",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -261,7 +263,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "am_liam",
-   "heard": "venter lynn",
+   "heard": "ventolin",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -274,7 +276,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "venter lynn",
+   "heard": "ventolin",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -287,7 +289,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "prevent all",
+   "heard": "proventil",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -300,7 +302,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "am_liam",
-   "heard": "brew vento",
+   "heard": "proventil",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -313,7 +315,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "prevent all",
+   "heard": "proventil",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -326,7 +328,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "saab you tamar",
+   "heard": "salbutamol",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -339,7 +341,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "am_liam",
-   "heard": "sell beat em all",
+   "heard": "salbutamol",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -352,7 +354,7 @@
    "primary": "albuterol",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "salbi tamil",
+   "heard": "salbutamol",
    "decoder": "spelled",
    "heard_as": [
     "albuterol"
@@ -365,7 +367,7 @@
    "primary": "amiodarone",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "am ja du rhone",
+   "heard": "am yard or own",
    "decoder": "spelled",
    "heard_as": [
     "amiodarone"
@@ -404,8 +406,8 @@
    "primary": "amiodarone",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "court around",
-   "decoder": "spelled",
+   "heard": "cordarone",
+   "decoder": "base",
    "heard_as": [
     "amiodarone"
    ],
@@ -417,10 +419,12 @@
    "primary": "amiodarone",
    "asks": [],
    "voice": "am_liam",
-   "heard": "cord or own",
+   "heard": "cordarone",
    "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
+   "heard_as": [
+    "amiodarone"
+   ],
+   "turn": "Weight?"
   },
   {
    "drug": "amiodarone",
@@ -428,7 +432,7 @@
    "primary": "amiodarone",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "code or own",
+   "heard": "cordarone",
    "decoder": "spelled",
    "heard_as": [
     "amiodarone"
@@ -441,7 +445,7 @@
    "primary": "amiodarone",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "amiel",
+   "heard": "amio",
    "decoder": "spelled",
    "heard_as": [
     "amiodarone"
@@ -454,10 +458,12 @@
    "primary": "amiodarone",
    "asks": [],
    "voice": "am_liam",
-   "heard": "they amiel",
-   "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
+   "heard": "the amio",
+   "decoder": "base",
+   "heard_as": [
+    "amiodarone"
+   ],
+   "turn": "Weight?"
   },
   {
    "drug": "amiodarone",
@@ -465,7 +471,7 @@
    "primary": "amiodarone",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "am yoked",
+   "heard": "amio",
    "decoder": "spelled",
    "heard_as": [
     "amiodarone"
@@ -515,7 +521,7 @@
    "primary": "aspirin",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "acid till silly cilic acid",
+   "heard": "acetylsalicylic acid",
    "decoder": "spelled",
    "heard_as": [
     "aspirin"
@@ -528,7 +534,7 @@
    "primary": "aspirin",
    "asks": [],
    "voice": "am_liam",
-   "heard": "acid till solely cilic acid",
+   "heard": "acetylsalicylic acid",
    "decoder": "spelled",
    "heard_as": [
     "aspirin"
@@ -541,7 +547,7 @@
    "primary": "aspirin",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "acid till solely cilic acid",
+   "heard": "acetylsalicylic acid",
    "decoder": "spelled",
    "heard_as": [
     "aspirin"
@@ -567,7 +573,7 @@
    "primary": "aspirin",
    "asks": [],
    "voice": "am_liam",
-   "heard": "list then",
+   "heard": "list neb",
    "decoder": "spelled",
    "heard_as": [],
    "turn": "Not recognised."
@@ -578,10 +584,10 @@
    "primary": "aspirin",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "rsi",
-   "decoder": "base",
+   "heard": "stop",
+   "decoder": "spelled",
    "heard_as": [],
-   "turn": "Weight?"
+   "turn": "Cancelled."
   },
   {
    "drug": "atropine",
@@ -589,7 +595,7 @@
    "primary": "atropine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "add true pine",
+   "heard": "atropine",
    "decoder": "spelled",
    "heard_as": [
     "atropine"
@@ -602,7 +608,7 @@
    "primary": "atropine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "add true pines",
+   "heard": "atropine",
    "decoder": "spelled",
    "heard_as": [
     "atropine"
@@ -615,7 +621,7 @@
    "primary": "atropine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "add true pines",
+   "heard": "atropine",
    "decoder": "spelled",
    "heard_as": [
     "atropine"
@@ -628,7 +634,7 @@
    "primary": "atropine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "add troy pin",
+   "heard": "atropen",
    "decoder": "spelled",
    "heard_as": [
     "atropine"
@@ -641,7 +647,7 @@
    "primary": "atropine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "that robin",
+   "heard": "atropen",
    "decoder": "spelled",
    "heard_as": [
     "atropine"
@@ -654,10 +660,12 @@
    "primary": "atropine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "at troy pin",
+   "heard": "atropen",
    "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
+   "heard_as": [
+    "atropine"
+   ],
+   "turn": "Weight?"
   },
   {
    "drug": "buprenorphine",
@@ -678,7 +686,7 @@
    "primary": "buprenorphine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "barbara nor fiends",
+   "heard": "buprenorphine",
    "decoder": "spelled",
    "heard_as": [
     "buprenorphine"
@@ -692,7 +700,7 @@
    "asks": [],
    "voice": "bf_lily",
    "heard": "buprenorphine",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "buprenorphine"
    ],
@@ -704,7 +712,7 @@
    "primary": "buprenorphine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "sub you tax",
+   "heard": "subutex",
    "decoder": "spelled",
    "heard_as": [
     "buprenorphine"
@@ -717,7 +725,7 @@
    "primary": "buprenorphine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "saab you tax",
+   "heard": "subutex",
    "decoder": "spelled",
    "heard_as": [
     "buprenorphine"
@@ -730,7 +738,7 @@
    "primary": "buprenorphine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "saab you tax",
+   "heard": "subutex",
    "decoder": "spelled",
    "heard_as": [
     "buprenorphine"
@@ -782,7 +790,7 @@
    "primary": "dexamethasone",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "dec samantha sown",
+   "heard": "dexamethasone",
    "decoder": "spelled",
    "heard_as": [
     "dexamethasone"
@@ -795,7 +803,7 @@
    "primary": "dexamethasone",
    "asks": [],
    "voice": "am_liam",
-   "heard": "dec samantha sown",
+   "heard": "dexamethasone",
    "decoder": "spelled",
    "heard_as": [
     "dexamethasone"
@@ -808,7 +816,7 @@
    "primary": "dexamethasone",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "dec samantha sown",
+   "heard": "dexamethasone",
    "decoder": "spelled",
    "heard_as": [
     "dexamethasone"
@@ -847,7 +855,7 @@
    "primary": "dexamethasone",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "they capron",
+   "heard": "decadron",
    "decoder": "spelled",
    "heard_as": [
     "dexamethasone"
@@ -939,7 +947,7 @@
    "asks": [],
    "voice": "af_nicole",
    "heard": "diltiazem",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "diltiazem"
    ],
@@ -1014,10 +1022,12 @@
    "primary": "diphenhydramine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "defend hide remained",
+   "heard": "diphenhydramine",
    "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
+   "heard_as": [
+    "diphenhydramine"
+   ],
+   "turn": "Weight?"
   },
   {
    "drug": "diphenhydramine",
@@ -1025,7 +1035,7 @@
    "primary": "diphenhydramine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "defend hide remains",
+   "heard": "diphenhydramine",
    "decoder": "spelled",
    "heard_as": [
     "diphenhydramine"
@@ -1038,7 +1048,7 @@
    "primary": "diphenhydramine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "defend hide remains",
+   "heard": "diphenhydramine",
    "decoder": "spelled",
    "heard_as": [
     "diphenhydramine"
@@ -1077,7 +1087,7 @@
    "primary": "diphenhydramine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "bennett drilled",
+   "heard": "benadryl",
    "decoder": "spelled",
    "heard_as": [
     "diphenhydramine"
@@ -1090,7 +1100,7 @@
    "primary": "droperidol",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "drop her doll",
+   "heard": "droperidol",
    "decoder": "spelled",
    "heard_as": [
     "droperidol"
@@ -1103,7 +1113,7 @@
    "primary": "droperidol",
    "asks": [],
    "voice": "am_liam",
-   "heard": "drop riddle",
+   "heard": "droperidol",
    "decoder": "spelled",
    "heard_as": [
     "droperidol"
@@ -1116,7 +1126,7 @@
    "primary": "droperidol",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "drop her doll",
+   "heard": "droperidol",
    "decoder": "spelled",
    "heard_as": [
     "droperidol"
@@ -1129,7 +1139,7 @@
    "primary": "droperidol",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "ap sign",
+   "heard": "inapsine",
    "decoder": "spelled",
    "heard_as": [
     "droperidol"
@@ -1142,10 +1152,12 @@
    "primary": "droperidol",
    "asks": [],
    "voice": "am_liam",
-   "heard": "then ap sign",
+   "heard": "inapsine",
    "decoder": "spelled",
-   "heard_as": [],
-   "turn": "One drug at a time."
+   "heard_as": [
+    "droperidol"
+   ],
+   "turn": "Adult? Say adult, or give the age or the weight."
   },
   {
    "drug": "droperidol",
@@ -1153,12 +1165,12 @@
    "primary": "droperidol",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "in ap sign",
+   "heard": "inapsine",
    "decoder": "spelled",
    "heard_as": [
     "droperidol"
    ],
-   "turn": "Eye em or intranasal?"
+   "turn": "Adult? Say adult, or give the age or the weight."
   },
   {
    "drug": "epinephrine",
@@ -1166,7 +1178,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "eben efrain",
+   "heard": "epinephrine",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1180,7 +1192,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "eben efrain",
+   "heard": "epinephrine",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1195,7 +1207,7 @@
    "asks": [],
    "voice": "bf_lily",
    "heard": "epinephrine",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "epinephrine",
     "norepinephrine"
@@ -1209,7 +1221,7 @@
    "asks": [],
    "voice": "af_nicole",
    "heard": "adrenaline",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "epinephrine",
     "norepinephrine"
@@ -1223,7 +1235,7 @@
    "asks": [],
    "voice": "am_liam",
    "heard": "adrenaline",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "epinephrine",
     "norepinephrine"
@@ -1237,7 +1249,7 @@
    "asks": [],
    "voice": "bf_lily",
    "heard": "adrenaline",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "epinephrine",
     "norepinephrine"
@@ -1250,7 +1262,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "dirty epee",
+   "heard": "dirty epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1264,7 +1276,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "dirty abby",
+   "heard": "dirty epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1278,7 +1290,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "dirty epee",
+   "heard": "dirty epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1292,7 +1304,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "epee",
+   "heard": "epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1306,10 +1318,13 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "therapy",
-   "decoder": "base",
-   "heard_as": [],
-   "turn": "Which drug?"
+   "heard": "epi",
+   "decoder": "spelled",
+   "heard_as": [
+    "epinephrine",
+    "norepinephrine"
+   ],
+   "turn": "Epinephrine or norepinephrine?"
   },
   {
    "drug": "epinephrine",
@@ -1317,7 +1332,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "epee",
+   "heard": "epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1331,7 +1346,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "abby drip",
+   "heard": "epi drip",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1345,7 +1360,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "abby drip",
+   "heard": "epi drip",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1359,7 +1374,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "abby drip",
+   "heard": "epi drip",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1373,7 +1388,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "push ddos abby",
+   "heard": "push dose epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1387,7 +1402,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "push ddos abby",
+   "heard": "push dose epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1401,7 +1416,7 @@
    "primary": "epinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "push ddos abby",
+   "heard": "push dose epi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -1415,7 +1430,7 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "fenton nile",
+   "heard": "fentanyl",
    "decoder": "spelled",
    "heard_as": [
     "fentanyl"
@@ -1428,7 +1443,7 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "am_liam",
-   "heard": "fenton nile",
+   "heard": "fentanyl",
    "decoder": "spelled",
    "heard_as": [
     "fentanyl"
@@ -1441,7 +1456,7 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "fenton nile",
+   "heard": "fentanyl",
    "decoder": "spelled",
    "heard_as": [
     "fentanyl"
@@ -1454,7 +1469,7 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "fant",
+   "heard": "fent",
    "decoder": "spelled",
    "heard_as": [
     "fentanyl"
@@ -1467,7 +1482,7 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "am_liam",
-   "heard": "fant",
+   "heard": "fent",
    "decoder": "spelled",
    "heard_as": [
     "fentanyl"
@@ -1480,7 +1495,7 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "fender",
+   "heard": "fent",
    "decoder": "spelled",
    "heard_as": [
     "fentanyl"
@@ -1532,7 +1547,7 @@
    "primary": "glucagon",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "glue kitchen",
+   "heard": "glucagen",
    "decoder": "spelled",
    "heard_as": [
     "glucagon"
@@ -1545,6 +1560,19 @@
    "primary": "glucagon",
    "asks": [],
    "voice": "am_liam",
+   "heard": "glucagen",
+   "decoder": "spelled",
+   "heard_as": [
+    "glucagon"
+   ],
+   "turn": "Weight?"
+  },
+  {
+   "drug": "glucagon",
+   "name": "glucagen",
+   "primary": "glucagon",
+   "asks": [],
+   "voice": "bf_lily",
    "heard": "glue could gin",
    "decoder": "spelled",
    "heard_as": [
@@ -1553,25 +1581,12 @@
    "turn": "Weight?"
   },
   {
-   "drug": "glucagon",
-   "name": "glucagen",
-   "primary": "glucagon",
-   "asks": [],
-   "voice": "bf_lily",
-   "heard": "glue could gin",
-   "decoder": "spelled",
-   "heard_as": [
-    "glucagon"
-   ],
-   "turn": "Weight?"
-  },
-  {
    "drug": "hydroxocobalamin",
    "name": "hydroxocobalamin",
    "primary": "hydroxocobalamin",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "heidrick soccer belman",
+   "heard": "hydroxocobalamin",
    "decoder": "spelled",
    "heard_as": [
     "hydroxocobalamin"
@@ -1584,7 +1599,7 @@
    "primary": "hydroxocobalamin",
    "asks": [],
    "voice": "am_liam",
-   "heard": "heidrick soccer bellamy",
+   "heard": "hydroxocobalamin",
    "decoder": "spelled",
    "heard_as": [
     "hydroxocobalamin"
@@ -1597,7 +1612,7 @@
    "primary": "hydroxocobalamin",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "heidrick saw cabello mean",
+   "heard": "hydroxocobalamin",
    "decoder": "spelled",
    "heard_as": [
     "hydroxocobalamin"
@@ -1610,7 +1625,7 @@
    "primary": "hydroxocobalamin",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "saya knock it",
+   "heard": "cyanokit",
    "decoder": "spelled",
    "heard_as": [
     "hydroxocobalamin"
@@ -1623,7 +1638,7 @@
    "primary": "hydroxocobalamin",
    "asks": [],
    "voice": "am_liam",
-   "heard": "scion orchid",
+   "heard": "cyanokit",
    "decoder": "spelled",
    "heard_as": [
     "hydroxocobalamin"
@@ -1636,7 +1651,7 @@
    "primary": "hydroxocobalamin",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "saya knock it",
+   "heard": "cyanokit",
    "decoder": "spelled",
    "heard_as": [
     "hydroxocobalamin"
@@ -1766,7 +1781,7 @@
    "primary": "ipratropium",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "ip retro pm",
+   "heard": "ipratropium",
    "decoder": "spelled",
    "heard_as": [
     "ipratropium"
@@ -1779,7 +1794,7 @@
    "primary": "ipratropium",
    "asks": [],
    "voice": "am_liam",
-   "heard": "ip retro pm",
+   "heard": "ipratropium",
    "decoder": "spelled",
    "heard_as": [
     "ipratropium"
@@ -1792,7 +1807,7 @@
    "primary": "ipratropium",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "it potro pm",
+   "heard": "ipratropium",
    "decoder": "spelled",
    "heard_as": [
     "ipratropium"
@@ -1805,7 +1820,7 @@
    "primary": "ipratropium",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "astro vent",
+   "heard": "atrovent",
    "decoder": "spelled",
    "heard_as": [
     "ipratropium"
@@ -1818,7 +1833,7 @@
    "primary": "ipratropium",
    "asks": [],
    "voice": "am_liam",
-   "heard": "astro vent",
+   "heard": "atrovent",
    "decoder": "spelled",
    "heard_as": [
     "ipratropium"
@@ -1831,7 +1846,7 @@
    "primary": "ipratropium",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "at troy event",
+   "heard": "atrovent",
    "decoder": "spelled",
    "heard_as": [
     "ipratropium"
@@ -1870,7 +1885,7 @@
    "primary": "ketamine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "cat or means",
+   "heard": "ketamine",
    "decoder": "spelled",
    "heard_as": [
     "ketamine"
@@ -1970,7 +1985,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "lydia kane",
+   "heard": "lidocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -1983,7 +1998,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "linda cane",
+   "heard": "lignocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -1996,7 +2011,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "lydia kane",
+   "heard": "lidocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2009,7 +2024,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "like not kane",
+   "heard": "lignocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2022,7 +2037,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "league knocking",
+   "heard": "lignocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2035,7 +2050,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "like not kane",
+   "heard": "lignocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2048,7 +2063,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "zeiler kane",
+   "heard": "xylocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2061,7 +2076,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "zeiler kane",
+   "heard": "xylocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2074,7 +2089,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "zeiler kane",
+   "heard": "xylocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2217,7 +2232,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "am_liam",
-   "heard": "mags so fade",
+   "heard": "mag sulphate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2230,7 +2245,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "mags so fade",
+   "heard": "mag sulphate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2256,7 +2271,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "am_liam",
-   "heard": "mags so fade",
+   "heard": "mag sulphate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2269,7 +2284,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "mags so fade",
+   "heard": "mag sulphate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2283,7 +2298,7 @@
    "asks": [],
    "voice": "af_nicole",
    "heard": "midazolam",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "midazolam"
    ],
@@ -2321,7 +2336,7 @@
    "primary": "midazolam",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "made us",
+   "heard": "midaz",
    "decoder": "spelled",
    "heard_as": [
     "midazolam"
@@ -2334,7 +2349,7 @@
    "primary": "midazolam",
    "asks": [],
    "voice": "am_liam",
-   "heard": "mid us",
+   "heard": "midaz",
    "decoder": "spelled",
    "heard_as": [
     "midazolam"
@@ -2347,7 +2362,7 @@
    "primary": "midazolam",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "me does",
+   "heard": "midaz",
    "decoder": "spelled",
    "heard_as": [
     "midazolam"
@@ -2373,7 +2388,7 @@
    "primary": "midazolam",
    "asks": [],
    "voice": "am_liam",
-   "heard": "versed",
+   "heard": "verse",
    "decoder": "spelled",
    "heard_as": [
     "midazolam"
@@ -2438,7 +2453,7 @@
    "primary": "naloxone",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "nor kin",
+   "heard": "narcan",
    "decoder": "spelled",
    "heard_as": [
     "naloxone"
@@ -2451,7 +2466,7 @@
    "primary": "naloxone",
    "asks": [],
    "voice": "am_liam",
-   "heard": "nor kin",
+   "heard": "narcan",
    "decoder": "spelled",
    "heard_as": [
     "naloxone"
@@ -2542,7 +2557,7 @@
    "primary": "nitroglycerin",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "night trove",
+   "heard": "nitro",
    "decoder": "spelled",
    "heard_as": [
     "nitroglycerin"
@@ -2555,7 +2570,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "nor pine frain",
+   "heard": "norepinephrine",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2569,7 +2584,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "nor pine freeing",
+   "heard": "norepinephrine",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2583,8 +2598,8 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "nor pine freeze",
-   "decoder": "spelled",
+   "heard": "norepinephrine",
+   "decoder": "base",
    "heard_as": [
     "epinephrine",
     "norepinephrine"
@@ -2690,7 +2705,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "nor adrenalin",
+   "heard": "noradrenaline",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2704,8 +2719,8 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "nor adrenalin",
-   "decoder": "spelled",
+   "heard": "noradrenaline",
+   "decoder": "base",
    "heard_as": [
     "epinephrine",
     "norepinephrine"
@@ -2718,7 +2733,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "nor adrenalin",
+   "heard": "noradrenaline",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2732,7 +2747,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "nor be",
+   "heard": "norepi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2746,7 +2761,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "nor be",
+   "heard": "norepi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2760,7 +2775,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "nor be",
+   "heard": "norepi",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2774,7 +2789,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "norby drip",
+   "heard": "norepi drip",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2788,7 +2803,7 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "norby drip",
+   "heard": "norepi drip",
    "decoder": "spelled",
    "heard_as": [
     "epinephrine",
@@ -2802,8 +2817,8 @@
    "primary": "norepinephrine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "nor be drips",
-   "decoder": "spelled",
+   "heard": "norepi drip",
+   "decoder": "base",
    "heard_as": [
     "epinephrine",
     "norepinephrine"
@@ -2816,7 +2831,7 @@
    "primary": "olanzapine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "oh land supine",
+   "heard": "olanzapine",
    "decoder": "spelled",
    "heard_as": [
     "olanzapine"
@@ -2829,7 +2844,7 @@
    "primary": "olanzapine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "oh land supine",
+   "heard": "olanzapine",
    "decoder": "spelled",
    "heard_as": [
     "olanzapine"
@@ -2842,7 +2857,7 @@
    "primary": "olanzapine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "oh land supine",
+   "heard": "olanzapine",
    "decoder": "spelled",
    "heard_as": [
     "olanzapine"
@@ -2855,7 +2870,7 @@
    "primary": "olanzapine",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "zipper axa",
+   "heard": "zyprexa",
    "decoder": "spelled",
    "heard_as": [
     "olanzapine"
@@ -2868,7 +2883,7 @@
    "primary": "olanzapine",
    "asks": [],
    "voice": "am_liam",
-   "heard": "zipper axa",
+   "heard": "zyprexa",
    "decoder": "spelled",
    "heard_as": [
     "olanzapine"
@@ -2881,7 +2896,7 @@
    "primary": "olanzapine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "zipper axa",
+   "heard": "zyprexa",
    "decoder": "spelled",
    "heard_as": [
     "olanzapine"
@@ -2894,7 +2909,7 @@
    "primary": "ondansetron",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "own then set rhone",
+   "heard": "ondansetron",
    "decoder": "spelled",
    "heard_as": [
     "ondansetron"
@@ -2907,7 +2922,7 @@
    "primary": "ondansetron",
    "asks": [],
    "voice": "am_liam",
-   "heard": "own then set rhone",
+   "heard": "ondansetron",
    "decoder": "spelled",
    "heard_as": [
     "ondansetron"
@@ -2920,7 +2935,7 @@
    "primary": "ondansetron",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "own then set rhone",
+   "heard": "ondansetron",
    "decoder": "spelled",
    "heard_as": [
     "ondansetron"
@@ -2933,7 +2948,7 @@
    "primary": "ondansetron",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "za friend",
+   "heard": "zofran",
    "decoder": "spelled",
    "heard_as": [
     "ondansetron"
@@ -2946,7 +2961,7 @@
    "primary": "ondansetron",
    "asks": [],
    "voice": "am_liam",
-   "heard": "za friend",
+   "heard": "zofran",
    "decoder": "spelled",
    "heard_as": [
     "ondansetron"
@@ -2959,7 +2974,7 @@
    "primary": "ondansetron",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "za friend",
+   "heard": "zofran",
    "decoder": "spelled",
    "heard_as": [
     "ondansetron"
@@ -2972,7 +2987,7 @@
    "primary": "pralidoxime",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "probably doc same",
+   "heard": "pralidoxime",
    "decoder": "spelled",
    "heard_as": [
     "pralidoxime"
@@ -2985,7 +3000,7 @@
    "primary": "pralidoxime",
    "asks": [],
    "voice": "am_liam",
-   "heard": "braley dogs i'm",
+   "heard": "pralidoxime",
    "decoder": "spelled",
    "heard_as": [
     "pralidoxime"
@@ -2998,10 +3013,12 @@
    "primary": "pralidoxime",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "crowley dark same",
+   "heard": "pralidoxime",
    "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
+   "heard_as": [
+    "pralidoxime"
+   ],
+   "turn": "Weight?"
   },
   {
    "drug": "pralidoxime",
@@ -3009,7 +3026,7 @@
    "primary": "pralidoxime",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "prado pam's",
+   "heard": "protopam",
    "decoder": "spelled",
    "heard_as": [
     "pralidoxime"
@@ -3022,7 +3039,7 @@
    "primary": "pralidoxime",
    "asks": [],
    "voice": "am_liam",
-   "heard": "frodo bam",
+   "heard": "protopam",
    "decoder": "spelled",
    "heard_as": [
     "pralidoxime"
@@ -3035,7 +3052,7 @@
    "primary": "pralidoxime",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "frodo bam",
+   "heard": "protopam",
    "decoder": "spelled",
    "heard_as": [
     "pralidoxime"
@@ -3177,7 +3194,20 @@
    "primary": "sodium bicarbonate",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "they care",
+   "heard": "bicarb",
+   "decoder": "base",
+   "heard_as": [
+    "sodium bicarbonate"
+   ],
+   "turn": "Sodium bicarbonate is signed, but Pocket cannot say its dose yet."
+  },
+  {
+   "drug": "sodium bicarbonate",
+   "name": "bicarb",
+   "primary": "sodium bicarbonate",
+   "asks": [],
+   "voice": "am_liam",
+   "heard": "they cord",
    "decoder": "spelled",
    "heard_as": [],
    "turn": "Not recognised."
@@ -3187,22 +3217,13 @@
    "name": "bicarb",
    "primary": "sodium bicarbonate",
    "asks": [],
-   "voice": "am_liam",
-   "heard": "big arm",
-   "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
-  },
-  {
-   "drug": "sodium bicarbonate",
-   "name": "bicarb",
-   "primary": "sodium bicarbonate",
-   "asks": [],
    "voice": "bf_lily",
-   "heard": "big arm",
+   "heard": "bicarb",
    "decoder": "spelled",
-   "heard_as": [],
-   "turn": "Not recognised."
+   "heard_as": [
+    "sodium bicarbonate"
+   ],
+   "turn": "Sodium bicarbonate is signed, but Pocket cannot say its dose yet."
   },
   {
    "drug": "sodium bicarbonate",
@@ -3236,12 +3257,12 @@
    "primary": "sodium bicarbonate",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "bicarbonate",
+   "heard": "bicarb in eight",
    "decoder": "spelled",
    "heard_as": [
     "sodium bicarbonate"
    ],
-   "turn": "Sodium bicarbonate is signed, but Pocket cannot say its dose yet."
+   "turn": "Kilos or pounds?"
   },
   {
    "drug": "sodium bicarbonate",
@@ -3249,7 +3270,7 @@
    "primary": "sodium bicarbonate",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "sodium big arm",
+   "heard": "sodium bicarb",
    "decoder": "spelled",
    "heard_as": [
     "sodium bicarbonate"
@@ -3262,7 +3283,7 @@
    "primary": "sodium bicarbonate",
    "asks": [],
    "voice": "am_liam",
-   "heard": "sodium big arm",
+   "heard": "sodium bicarb",
    "decoder": "spelled",
    "heard_as": [
     "sodium bicarbonate"
@@ -3275,7 +3296,7 @@
    "primary": "sodium bicarbonate",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "sodium big arm",
+   "heard": "sodium bicarb",
    "decoder": "spelled",
    "heard_as": [
     "sodium bicarbonate"
@@ -3288,7 +3309,7 @@
    "primary": "tranexamic acid",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "drink sammich acid",
+   "heard": "tranexamic acid",
    "decoder": "spelled",
    "heard_as": [
     "tranexamic acid"
@@ -3301,7 +3322,7 @@
    "primary": "tranexamic acid",
    "asks": [],
    "voice": "am_liam",
-   "heard": "drink sammich acid",
+   "heard": "tranexamic acid",
    "decoder": "spelled",
    "heard_as": [
     "tranexamic acid"
@@ -3314,7 +3335,7 @@
    "primary": "tranexamic acid",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "drank sammich acid",
+   "heard": "tranexamic acid",
    "decoder": "spelled",
    "heard_as": [
     "tranexamic acid"
@@ -3327,7 +3348,7 @@
    "primary": "tranexamic acid",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "trying sammich",
+   "heard": "tranexamic",
    "decoder": "spelled",
    "heard_as": [
     "tranexamic acid"
@@ -3340,7 +3361,7 @@
    "primary": "tranexamic acid",
    "asks": [],
    "voice": "am_liam",
-   "heard": "drink sammich",
+   "heard": "tranexamic",
    "decoder": "spelled",
    "heard_as": [
     "tranexamic acid"
@@ -3353,7 +3374,7 @@
    "primary": "tranexamic acid",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "trying sammich",
+   "heard": "tranexamic",
    "decoder": "spelled",
    "heard_as": [
     "tranexamic acid"
