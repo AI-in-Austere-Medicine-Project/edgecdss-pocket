@@ -384,6 +384,7 @@
  ],
  "model": "vosk-model-small-en-us-0.15",
  "model_am_sha256": "75370a0137f9daf8f469dedd7daa4513ae7a621f03240c6e512e2b50b656a7b6",
+ "model_sha256": "93e9c774f1c1d81633024ffd0a6674e0da4d3ef110f70501fe11dcd11e582cf2",
  "not_in_model": [
   "acetylsalicylic",
   "adenocard",
