@@ -1,13 +1,12 @@
 """The numbered list of every word Pocket says by name (owner, 2026-11-21):
-voice/tools/say_all.py, and the spoken spellings that fix one (engine/words.SAY_AS).
+voice/tools/say_all.py. How a name sounds is grammar/spoken_names.tsv (tests/test_say_names.py).
 
 Owner: "Give me one command on the board that speaks every drug name, route, procedure
 name and command word, one at a time, numbered, so I can note the ones that sound wrong.
 I will give you the numbers; you fix them with a spoken spelling and I listen again."
+Since 2026-12-02 a fix is the name's phones, not a spelling.
 """
-from engine import words
 from engine.bank import BANK_DIR, load_bank
-from engine.session import boot
 from grammar.vocabulary import CONTROLS
 from voice.tools import say_all
 
@@ -30,7 +29,7 @@ def test_it_lists_every_drug_name_route_procedure_and_command_numbered():
     assert [r[0] for r in ROWS] == list(range(1, len(ROWS) + 1))
     ems = load_bank(BANK_DIR)                         # the one drug list (owner, 2026-11-23)
     assert len(groups["drug"]) == len(ems.signed_drugs | ems.silent_drugs) == 32
-    assert len(ROWS) == 116                          # 148 with both sets and the set commands
+    assert len(ROWS) == 328                          # 116, then 212 names with no signed dose
     assert {"narcan", "versed", "txa", "epi", "levophed", "benadryl", "zofran", "bicarb"} <= set(groups["drug name"])
     assert groups["route"] == ["IV", "IM", "IO", "IN", "PO", "NEB"]
     assert groups["procedure"] == ["rapid sequence intubation", "failed airway", "RSI"]
@@ -53,19 +52,18 @@ def test_each_word_is_said_numbered_as_pocket_says_it():
 
 
 def test_from_restarts_part_way():
-    assert [r[0] for r in say_all.pick(ROWS, start=114)] == [114, 115, 116]
+    assert [r[0] for r in say_all.pick(ROWS, start=114)][:3] == [114, 115, 116]
+    assert [r[0] for r in say_all.pick(ROWS, start=21, to=23)] == [21, 22, 23]
 
 
-def test_a_spoken_spelling_changes_what_is_said_and_never_what_is_shown(monkeypatch):
-    monkeypatch.setattr(words, "SAY_AS", {"pralidoxime": "pral ih dox eem",
-                                          "norepinephrine": "nor eppy neff rin"})
-    turn = boot().handle("epinephrine", spoken=True)
-    assert turn.text == "Epinephrine or nor eppy neff rin?"            # said
-    assert turn.written_text == "Epinephrine or norepinephrine?"       # shown
-    sp = Speaker()
-    say_all.run(sp, say_all.pick(ROWS, only=[29]), pause=0, sleep=lambda s: None, print=lambda *a, **k: None)
-    assert sp.said == ["Number twenty-nine. pral ih dox eem."]
+def test_the_list_shows_how_a_signed_name_sounds():
+    assert say_all.sounds_like("atropine") == "a-troh-peen"
+    assert say_all.sounds_like("tranexamic acid") == "tra-nehk-sa-mihk acid"
+    assert say_all.sounds_like("aspirin") == ""
 
 
-def test_no_spoken_spelling_is_set_until_the_owner_has_listened():
-    assert words.SAY_AS == {}
+def test_names_with_no_signed_dose_come_last_so_the_numbers_above_never_move():
+    assert {r[1] for r in ROWS[116:]} == {"no signed dose"}
+    assert {"morphine", "succinylcholine", "propofol", "diprivan"} <= {r[2] for r in ROWS[116:]}
+    said = [r[3].lower() for r in ROWS if r[1] in ("drug", "drug name", "no signed dose")]
+    assert len(said) == len(set(said))
