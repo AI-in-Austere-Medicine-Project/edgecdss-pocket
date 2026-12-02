@@ -1,0 +1,95 @@
+# How each signed indication can be asked for. Columns (tab-separated): drug, indication (as the signed entry words it), asked by (";" between).
+# Only words the entry prints (or its abbreviation written out: engine/indications.ABBREVIATIONS). Severity and certainty words
+# may be left off: the read-back says the entry's whole indication before any "confirm". A site, cause, rhythm or type may not
+# ("pain" and "chest pain" do not ask for "Chest pain secondary to stimulant use"). A different word for the same thing is the owner's to rule.
+# drug	indication	asked by
+acetaminophen	Fever or Pain	fever;pain
+adenosine	Supraventricular Tachycardia	svt;supraventricular tachycardia
+albuterol	Bronchospasm	bronchospasm
+albuterol	Hyperkalemia	hyperkalemia
+amiodarone	Cardiac Arrest: V-Fib or Pulseless V-tach	cardiac arrest
+amiodarone	Post resuscitation care after V-fib or pVT – or – Wide Complex Tachycardia with a pulse	post resuscitation care;wide complex tachycardia
+amiodarone	Post-resuscitation care after V-fib or pVT – or – Wide Complex Tachycardia with a pulse	post resuscitation care;wide complex tachycardia
+amiodarone	Symptomatic A-Fib or A-Flutter	atrial fibrillation;flutter
+aspirin	STEMI, suspected ACS, cardiac chest pain	stemi;acs;cardiac chest pain
+atropine	Organophosphate Poisoning	organophosphate poisoning
+atropine	Symptomatic Bradycardia	bradycardia
+atropine	Symptomatic bradycardia	bradycardia
+buprenorphine	COWS ≥8 at time of follow-up	cows follow
+buprenorphine	Opioid withdrawal & COWS ≥8	opioid withdrawal
+calcium chloride	Blood product administration	blood product administration
+calcium chloride	Calcium channel blocker/beta blocker OD	calcium channel;beta blocker overdose
+calcium chloride	Calcium channel or beta blocker OD with a pulse	calcium channel;beta blocker overdose
+calcium chloride	Cardiac arrest with HyperK or Calcium Channel blocker OD	cardiac arrest hyperk;cardiac arrest overdose
+calcium chloride	Hydrofluoric acid burn	hydrofluoric acid burn
+calcium chloride	Hyperkalemia with a pulse	hyperkalemia
+calcium chloride	Magnesium OD	magnesium overdose
+dexamethasone	Allergic Reaction/Anaphylaxis	allergic reaction;anaphylaxis
+dexamethasone	Respiratory Distress	respiratory distress
+dextrose	Hypoglycemia	hypoglycemia
+dextrose	Hypoglycemia / altered mental status with glucose < 50	hypoglycemia;altered mental status
+dextrose	Newborn with HR <60	newborn
+diltiazem	A-fib with RVR, Symptomatic A-flutter, or Paroxysmal SVT	atrial fibrillation;flutter;svt
+diltiazem	A-fib with RVR, Symptomatic A-flutter, or Paroxysmal SVT (2nd dose)	atrial fibrillation;flutter;svt
+diphenhydramine	Dystonia	dystonia
+diphenhydramine	Mild to severe allergic reaction	allergic reaction
+diphenhydramine	Mild/moderate allergic reaction with only hives/rash	allergic reaction;hives;rash
+diphenhydramine	Moderate/severe allergic reaction	allergic reaction
+diphenhydramine	Persistent nausea/vomiting	nausea;vomiting
+droperidol	Agitation requiring sedation (RASS +2 or +3)	agitation
+droperidol	Headache	headache
+droperidol	Nausea/Vomiting	nausea;vomiting
+epinephrine	Anaphylaxis – or – Respiratory Distress	anaphylaxis;respiratory distress
+epinephrine	Anaphylaxis – or – Respiratory Distress (infusion)	anaphylaxis;respiratory distress
+epinephrine	Anaphylaxis — ALS providers	anaphylaxis
+epinephrine	Anaphylaxis — ALS providers (infusion)	anaphylaxis
+epinephrine	Bradycardia	bradycardia
+epinephrine	Bradycardia (infusion)	bradycardia
+epinephrine	Cardiac Arrest	cardiac arrest
+epinephrine	Hypotension	hypotension
+epinephrine	Non-hemorrhagic Hypotension – or – Bradycardia – or – BP support prior to sedation (infusion)	non hemorrhagic hypotension;bradycardia;support prior sedation
+epinephrine	Respiratory Distress — Stridor/Barking – or – < 2 Y/O with bronchiolitis	respiratory distress;stridor;barking;bronchiolitis
+epinephrine	Uncontrollable external hemorrhage	external hemorrhage
+fentanyl	ACS or STEMI	acs;stemi
+fentanyl	Constant crush injury > 4hrs	crush injury
+fentanyl	Pain management	pain
+fentanyl	Procedural Sedation	procedural sedation
+glucagon	Beta-blocker overdose	beta blocker overdose
+glucagon	Hypoglycemia	hypoglycemia
+hydroxocobalamin	Known or suspected cyanide poisoning / smoke inhalation	cyanide poisoning;smoke inhalation
+ibuprofen	Fever	fever
+ibuprofen	Pain/ Swelling from acute injury	pain;swelling
+ipratropium	Organophosphate exposure	organophosphate exposure
+ipratropium	Respiratory Distress / Drowning	respiratory distress;drowning
+ketamine	Hyperactive delirium with severe agitation / lifesaving procedure — large patient	hyperactive delirium;agitation;lifesaving procedure
+ketamine	Hyperactive delirium with severe agitation / lifesaving procedure — small patient	hyperactive delirium;agitation;lifesaving procedure
+ketamine	Pain	pain
+ketamine	Pain (including prophylactically for electrical therapy) or severe bronchospasm	pain;bronchospasm
+ketamine	Procedural Sedation	procedural sedation
+ketamine	Procedural Sedation / lifesaving procedure	procedural sedation;lifesaving procedure
+ketamine	Rapid Sequence Induction	rsi;rapid sequence induction
+lidocaine	IO Flush	io flush
+lidocaine	Kidney stones	kidney stones
+lidocaine	V-Fib or pVT Arrest / Post-ROSC Care / Wide Complex Tachycardia with a Pulse	pvt arrest;post rosc care;wide complex tachycardia
+magnesium sulfate	OB Seizures	ob seizures
+magnesium sulfate	Respiratory distress/failure	respiratory distress;respiratory failure
+magnesium sulfate	Torsades de Pointes	torsades
+magnesium sulfate	V-Fib or pVtach	pvtach
+magnesium sulfate	Wide complex Tachycardia with a pulse	wide complex tachycardia
+midazolam	Anticonvulsant	anticonvulsant
+midazolam	Anticonvulsant; EtOH withdrawal	anticonvulsant;etoh withdrawal
+midazolam	Chest pain secondary to stimulant use	stimulant chest pain
+midazolam	Procedural/Maintenance of Sedation (PL-5 may use if airway established)	procedural sedation;maintenance sedation
+midazolam	Procedural/maintenance sedation; Acute psychiatric or toxicologic behavioral emergency	procedural sedation;maintenance sedation;behavioral emergency
+midazolam	RSI Induction	rsi
+midazolam	Uncontrolled anxiety/panic	anxiety;panic
+naloxone	Opiate overdose	opiate overdose
+norepinephrine	Hypotension – or – Septic shock – or – Persistent shock after volume replacement	hypotension;septic shock;persistent shock
+norepinephrine	Non-hemorrhagic Hypotension – or – BP support prior to sedation	non hemorrhagic hypotension;support prior sedation
+ondansetron	Moderate to severe nausea/vomiting	nausea;vomiting
+pralidoxime	Organophosphate/Nerve Agent Poisoning	organophosphate poisoning;nerve agent poisoning
+pralidoxime	Organophosphate/Nerve Agent Poisoning (vial)	organophosphate poisoning;nerve agent poisoning
+rocuronium	Post Intubation / Post ROSC / Targeted Temperature Management	post intubation;post rosc;targeted temperature management
+rocuronium	Rapid Sequence Induction	rsi;rapid sequence induction
+tranexamic acid	Acute obvious or suspected moderate to severe hemorrhage with or without hypotension	hemorrhage
+tranexamic acid	Moderate to Severe Hemorrhage	hemorrhage

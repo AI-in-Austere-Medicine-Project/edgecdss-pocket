@@ -213,7 +213,7 @@ def test_3_each_help_example_asks_nothing_first():
     assert drug == "fentanyl for pain, IV, eighty kilos" and procedure == "RSI, eighty kilos"
     for said, spoken in ((drug, False), ("fentanyl for pain i v eighty kilos", True)):
         t = boot().handle(said, spoken=spoken)
-        assert (t.kind, t.written_text) == ("readback", "Fentanyl, pain or fever, IV, eighty kilos. Confirm?")
+        assert (t.kind, t.written_text) == ("readback", "Fentanyl, Pain management, IV, eighty kilos. Confirm?")
     for said in (procedure, "r s i eighty kilos"):
         t = boot().handle(said, spoken=True)
         assert t.kind == "step" and "Step one of eleven." in t.written_text, t.written_text
