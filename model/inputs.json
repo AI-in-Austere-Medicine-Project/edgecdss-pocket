@@ -1,0 +1,19 @@
+{
+ "note": "Everything the hearing model is rebuilt from, each pinned by sha256 (owner, 2026-12-01, ADOPTION.md part 2). model/build.sh refuses a download that does not match.",
+ "model_zip": {
+  "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+  "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+  "why": "the shipped model, the same zip device/install.sh pins: every file but the graph is kept as it is"
+ },
+ "compile_package": {
+  "url": "https://alphacephei.com/vosk-colab/vosk-model-small-en-us-0.15-compile-colab.tar.gz",
+  "sha256": "eff0ca3bc1e1f6afc47e8d51fb410081119bce51ce555b66dce75875198ed57b",
+  "why": "the dictionary (db/en.dic.orig, the one the shipped graph was built from), language model, phones and tree"
+ },
+ "kaldi": {
+  "url": "https://alphacephei.com/vosk-colab/kaldi.tar.gz",
+  "sha256": "7538924b4b188a028b5c5d8cdb85348852ed97af80442cea9ba0e515dff181b0",
+  "why": "prebuilt Kaldi, OpenFST and OpenGRM from Alpha Cephei's adaptation notebook; x86_64 Linux"
+ },
+ "phonetisaurus": "0.3.0"
+}
