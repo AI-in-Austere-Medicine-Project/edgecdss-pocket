@@ -170,6 +170,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_hearing_words.py` | The routes and commands hearing check is current and records each miss. | hand | T |
 | `test_home_menu.py` | Home, drugs, procedures and help: never a dose. Uses the menu clips. | hand | T |
 | `test_kit_vial_pinned.py` | An entry pinned to a vial says milligrams only. | hand | T |
+| `test_model_fingerprint.py` | The Vosk model's fingerprint covers every file in its folder; the board's start-up, install.sh and setup_voice.sh refuse a grammar made for another model: "Hearing is for another model." | hand | T |
 | `test_one_list.py` | One drug list: no set switching, the PFC list refused. | hand | T |
 | `test_one_mil_syringe.py` | Under 0.5 mL: the nearest 0.01 mL and "Use a one mil syringe."; no dilution. | hand | T |
 | `test_pl_olmc_ignored.py` | Provider levels and OLMC are never said or used to hold a dose. | hand | T |

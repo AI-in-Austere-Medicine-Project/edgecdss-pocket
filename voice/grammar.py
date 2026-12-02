@@ -64,10 +64,40 @@ def hearable(word, known, sounds) -> bool:
     return known(word) or word in JOINED.values() or word in set(sounds.values())
 
 
+WRONG_MODEL = "Hearing is for another model."
+
+
+class WrongModel(SystemExit):
+    """The grammar was made for another Vosk model folder: Pocket does not start."""
+
+
+def model_fingerprint(model_dir) -> str:
+    """sha256 over every file in the model folder: one line "<relative path> <sha256>" per
+    file, sorted by path (owner, 2026-12-01, ADOPTION.md part 4). A rebuilt graph keeps
+    am/final.mdl byte-identical, so the acoustic model's hash alone cannot tell two models
+    apart; this changes when any byte of any file does."""
+    d = pathlib.Path(model_dir)
+    lines = []
+    for f in sorted((p for p in d.rglob("*") if p.is_file()), key=lambda p: p.relative_to(d).as_posix()):
+        lines.append(f"{f.relative_to(d).as_posix()} {hashlib.sha256(f.read_bytes()).hexdigest()}\n")
+    return hashlib.sha256("".join(lines).encode()).hexdigest()
+
+
 def model_id(model_dir) -> dict:
+    """model_am_sha256 stays for one release, for readers that still compare it (the portal)."""
     d = pathlib.Path(model_dir)
     h = hashlib.sha256((d / "am" / "final.mdl").read_bytes()).hexdigest()
-    return {"model": d.name, "model_am_sha256": h}
+    return {"model": d.name, "model_am_sha256": h, "model_sha256": model_fingerprint(d)}
+
+
+def check_model(model_dir, grammar: dict) -> None:
+    """Refuse to hear with a grammar made for another model folder (or with no fingerprint)."""
+    if not pathlib.Path(model_dir).is_dir():
+        raise WrongModel(f"{WRONG_MODEL} (no model at {model_dir})")
+    want = grammar.get("model_sha256")
+    if not want or want != model_fingerprint(model_dir):
+        raise WrongModel(f"{WRONG_MODEL} (grammar/vosk_grammar.json model_sha256 "
+                         f"{(want or 'missing')[:12]}, model folder {model_fingerprint(model_dir)[:12]})")
 
 
 def unsayable_drugs(vocab, known) -> list:
