@@ -30,6 +30,7 @@ import time
 
 from engine.session import boot, jsonl_log
 from voice import device as dev
+from voice.grammar import WrongModel, check_model
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 READY = "Pocket ready."
@@ -371,6 +372,12 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     log = stamped_log(out / "doses.jsonl", board)
     log({"event": "power_on", "time": _now(), "clock_synchronized": board.clock_synchronized()})
+    grammar = json.loads(dev.GRAMMAR.read_text())
+    try:
+        check_model(dev.MODEL, grammar)    # pocket.service fails loudly; nothing is heard
+    except WrongModel as e:
+        log({"event": "refused", "why": str(e.code)})
+        raise
     import vosk
     from voice.hear import Hearing
     from voice.speak import Speaker
@@ -379,7 +386,7 @@ def main() -> None:
     speaker = Later(lambda: Speaker(dev.PIPER, device="null"),       # the slowest: first
                     done=lambda: holder and holder[0].event("loaded", what="voice"))
     session = boot(log=log)             # the EMS set, the one drug list (owner, 2026-11-23)
-    hearing = Hearing(vosk.Model(str(dev.MODEL)), json.loads(dev.GRAMMAR.read_text()), session.vocab)
+    hearing = Hearing(vosk.Model(str(dev.MODEL)), grammar, session.vocab)
     pocket = Pocket(board, session, hearing, speaker, out)
     holder.append(pocket)
     pocket.event("loaded", what="hearing", load_s=round(board.uptime() - t0, 2))

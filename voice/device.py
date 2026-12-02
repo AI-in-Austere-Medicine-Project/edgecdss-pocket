@@ -28,6 +28,7 @@ import time
 import wave
 
 from engine.session import boot, jsonl_log
+from voice.grammar import check_model
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODEL = ROOT / "models" / "vosk-model-small-en-us-0.15"
@@ -191,6 +192,8 @@ def main(argv=None):
         except (KeyboardInterrupt, EOFError):
             pass
         return
+    grammar = json.loads(GRAMMAR.read_text())
+    check_model(a.model, grammar)        # before anything loads: the wrong graph never hears
     import vosk
     from voice import listen
     from voice.hear import Hearing
@@ -198,7 +201,7 @@ def main(argv=None):
     vosk.SetLogLevel(-1)
 
     session = _boot(a, jsonl_log(out / "doses.jsonl"))
-    hearing = Hearing(vosk.Model(a.model), json.loads(GRAMMAR.read_text()), session.vocab)
+    hearing = Hearing(vosk.Model(a.model), grammar, session.vocab)
     headset = None if os.getenv("POCKET_CAPTURE") else listen.bluealsa_headset()
     speaker = Speaker(a.piper, headset=headset)
     if a.enter:

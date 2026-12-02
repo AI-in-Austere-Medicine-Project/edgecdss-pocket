@@ -93,9 +93,9 @@ fi
 "$VENV/bin/python" - "models/$VOSK_MODEL" <<'PYEOF'
 import json, pathlib, sys
 from engine.bank import BANK_DIR, load_bank
-from voice.grammar import model_id
+from voice.grammar import check_model
 g = json.loads(pathlib.Path("grammar/vosk_grammar.json").read_text())
-assert g["model_am_sha256"] == model_id(sys.argv[1])["model_am_sha256"], "grammar is for another model"
+check_model(sys.argv[1], g)      # every file of the model folder, not only am/final.mdl
 assert g["bank_hash"] == load_bank(BANK_DIR).hash, "grammar is for another bank"
 print("grammar ok for this model and bank")
 PYEOF
