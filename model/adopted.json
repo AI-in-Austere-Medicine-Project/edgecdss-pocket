@@ -1,0 +1,15 @@
+{
+ "note": "The hearing model Pocket uses (owner, 2026-12-01, ADOPTION.md part 3). Built by model/build.sh from grammar/pronunciations.tsv; published as a GitHub Release asset. device/install.sh, device/setup_voice.sh, voice/device.py and the portal's pin read it; grammar/vosk_grammar.json must carry the same model_sha256.",
+ "name": "vosk-model-small-en-us-0.15-pocket-df8291dbfacc",
+ "url": "https://github.com/AI-in-Austere-Medicine-Project/edgecdss-pocket/releases/download/model-df8291dbfacc/vosk-model-small-en-us-0.15-pocket-df8291dbfacc.zip",
+ "zip_sha256": "fe1936fa18e0b17627a9f671df6f3d33db986ebec8bc21f48a6586955cdc17ab",
+ "model_sha256": "df8291dbfacc836201c6cee610903a91a8674b7f20a27dc40e312891fb570328",
+ "licence": "Apache 2.0 (Alpha Cephei, vosk-model-small-en-us-0.15); graph rebuilt by edgecdss-pocket",
+ "fallback": {
+  "name": "vosk-model-small-en-us-0.15",
+  "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+  "zip_sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+  "model_sha256": "93e9c774f1c1d81633024ffd0a6674e0da4d3ef110f70501fe11dcd11e582cf2",
+  "why": "the shipped model before adoption; to go back, put this block's values in place of the ones above and regenerate the grammar"
+ }
+}

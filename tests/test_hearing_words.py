@@ -43,13 +43,14 @@ def test_the_check_is_of_this_grammar_in_the_held_out_voices():
 
 
 def test_the_misses_are_recorded_word_by_word():
-    """111 of 123 clips on this grammar. "no" is heard as "know" in every voice. "in the
-    vein" is heard as "and the vein", which the parser reads as IV: heard by its meaning.
-    (An earlier synthesis of it was missed; Kokoro's clips differ run to run.)"""
+    """116 of 123 clips on this grammar (the rebuilt model, 2026-12-01; 111 before, when "no"
+    was heard as "know" in every voice, and "io" and "home" were missed). "in the vein" is
+    heard as "and the vein", which the parser reads as IV: heard by its meaning. (An earlier
+    synthesis of it was missed; Kokoro's clips differ run to run.)"""
     missed = {r["word"] for r in D["rows"] if not r["ok"]}
-    assert {"no", "in", "io", "im", "po", "new patient", "home", "drugs", "list drugs"} == missed
-    assert all(not r["ok"] for r in D["rows"] if r["word"] == "no")
-    assert D["heard"] == sum(r["ok"] for r in D["rows"]) == 111 and D["clips"] == 123
+    assert {"in", "im", "po", "new patient", "drugs", "list drugs"} == missed
+    assert all(r["ok"] for r in D["rows"] if r["word"] in ("no", "io", "home"))
+    assert D["heard"] == sum(r["ok"] for r in D["rows"]) == 116 and D["clips"] == 123
 
 
 def test_a_clip_is_heard_only_as_its_own_meaning():

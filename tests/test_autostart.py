@@ -403,7 +403,8 @@ def test_the_install_script_does_every_step_and_checks_what_it_downloads():
                  "usermod -aG audio,bluetooth,input", "speexrate_medium", "systemctl enable pocket.service",
                  "@USER@", "@HOME@"):
         assert step in s, step
-    assert "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498" in s     # the Vosk model
+    # the Vosk model: model/adopted.json, its zip checked by sha256 (owner, 2026-12-01)
+    assert 'VOSK_ZIP_SHA256="$(adopted zip_sha256)"' in s and 'curl -sSL -o "models/$VOSK_MODEL.zip" "$VOSK_URL"' in s
     assert "f7d01dde371555732c4c314111ac79672b1a5ce2fc19266ab42178fd8df7f375" in s     # the Piper voice
 
 

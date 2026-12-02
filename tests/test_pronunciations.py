@@ -78,13 +78,15 @@ def test_a_drug_word_with_no_read_pronunciation_stops_the_build(tmp_path):
     assert unread(dic, said) == ["mysterycillin"]
 
 
-def test_the_inputs_are_pinned_and_the_model_zip_is_install_sh_s():
+def test_the_inputs_are_pinned_and_the_build_starts_from_the_shipped_zip():
     inputs = json.loads((ROOT / "model" / "inputs.json").read_text())
     for key in ("model_zip", "compile_package", "kaldi"):
         assert re.fullmatch(r"[0-9a-f]{64}", inputs[key]["sha256"]) and inputs[key]["url"].startswith("https://")
-    install = (ROOT / "device" / "install.sh").read_text()
-    assert f"VOSK_ZIP_SHA256={inputs['model_zip']['sha256']}" in install
     assert inputs["model_zip"]["url"].endswith("vosk-model-small-en-us-0.15.zip")
+    # the build starts from the shipped model, which stays the fallback in model/adopted.json
+    adopted = json.loads((ROOT / "model" / "adopted.json").read_text())
+    assert (adopted["fallback"]["url"], adopted["fallback"]["zip_sha256"]) == (
+        inputs["model_zip"]["url"], inputs["model_zip"]["sha256"])
 
 
 def test_build_sh_keeps_the_closed_list_and_refuses_what_is_not_read():

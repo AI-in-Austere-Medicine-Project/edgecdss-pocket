@@ -54,6 +54,31 @@
   ]
  },
  "control_words_dropped_note": "2026-11-16: spellings holding a confirm or cancel word (the confirm step's words mean something to the parser now); 2026-11-20: spellings holding \"next\" or \"back\" (the step reader's words); 2026-11-21: spellings holding \"home\", \"drugs\", \"procedures\" or \"help\" (the home menu's one-word commands). Spellings holding \"what\", \"can\", \"i\", \"say\" or \"list\" are kept: alone those words mean nothing to the parser, only the whole command does",
+ "meaningful_spellings_dropped": {
+  "acetaminophen": [
+   "as time often"
+  ],
+  "bicarb": [
+   "they car be",
+   "they carb"
+  ],
+  "decadron": [
+   "they car dream"
+  ],
+  "diphenhydramine": [
+   "different hydra mean",
+   "different hydra means",
+   "different hydro mean",
+   "given hydra mean"
+  ],
+  "midaz": [
+   "may does"
+  ],
+  "pralidoxime": [
+   "product same"
+  ]
+ },
+ "meaningful_spellings_dropped_note": "2026-11-23 (owner ruling): spellings that hold a word the EMS parser reads (a stem of two drugs, or a word of a signed indication) are removed. Before: 246 of 258 dry-run clips; after: 242 (bicarb in all three voices, one diphenhydramine).",
  "model": "vosk-model-small-en-us-0.15",
  "model_am_sha256": "75370a0137f9daf8f469dedd7daa4513ae7a621f03240c6e512e2b50b656a7b6",
  "new_names_noise_dropped": {
@@ -176,6 +201,415 @@
   ]
  },
  "owner_clips_added_note": "2026-11-20: spellings from the owner's gate clips (2026-11-11, USB mic), as the spelled and free decoders heard them; rocephin ('role seven', holds a number word) and roc (heard as two names) are not spelled",
+ "rebuilt_model_dropped": {
+  "acetaminophen": [
+   "as determine often",
+   "as determined often"
+  ],
+  "acetylsalicylic acid": [
+   "acetone silly cilic acid",
+   "acid till philly cilic acid",
+   "acid till silly cilic acid",
+   "acid till solely cilic acid",
+   "ah sutil silly cilic acid",
+   "ah sutil silly silly acid",
+   "as until salicylic acid",
+   "as until solely cilic acid"
+  ],
+  "adenocard": [
+   "add an all cards",
+   "add enough code",
+   "adding all cards",
+   "adding dunno code"
+  ],
+  "adenosine": [
+   "add ah sign",
+   "add an ah sign",
+   "add an all sign",
+   "add an are signed",
+   "add another sign"
+  ],
+  "albuterol": [
+   "how buda roles"
+  ],
+  "amio": [
+   "ah me out",
+   "am yoked",
+   "amie out",
+   "amiel",
+   "ammo",
+   "emil",
+   "i'm you",
+   "me out",
+   "sammy oh",
+   "samuels"
+  ],
+  "aspirin": [
+   "last spring"
+  ],
+  "atropen": [
+   "actual been",
+   "andrew been",
+   "astral been",
+   "astro been",
+   "natural been",
+   "that been",
+   "that robin",
+   "that troy pin"
+  ],
+  "atropine": [
+   "add troy pin",
+   "add true pine",
+   "add true pines",
+   "add your pine",
+   "agile pine",
+   "andrew pine",
+   "at your pine",
+   "natural pine",
+   "that your pine",
+   "that's pine",
+   "that's true pines",
+   "your pine"
+  ],
+  "atrovent": [
+   "add troy event",
+   "astro vent",
+   "at troy event",
+   "natural event",
+   "that's relevant"
+  ],
+  "benadryl": [
+   "bennett drilled"
+  ],
+  "bicarb": [
+   "they call me"
+  ],
+  "buprenorphine": [
+   "barbara nor fiends",
+   "but nor feign",
+   "but or fiends",
+   "but perino themes",
+   "but printer phase"
+  ],
+  "cordarone": [
+   "code around",
+   "code or own",
+   "code your own",
+   "could your own",
+   "court around",
+   "or own"
+  ],
+  "cyanokit": [
+   "saya kit",
+   "saya knock it",
+   "saya know kit",
+   "scion knock it",
+   "scion orchid",
+   "sigh an arcade",
+   "sigh knock it",
+   "sire knock it",
+   "so you knock it",
+   "so you know good",
+   "so you know it",
+   "so you know kids",
+   "so you know kit",
+   "so you're not good",
+   "zion i'll good"
+  ],
+  "dexamethasone": [
+   "dec samantha song",
+   "dec samantha sown",
+   "dec samantha zone",
+   "dixon methods zone"
+  ],
+  "dextrose": [
+   "dexterous",
+   "dextrose him",
+   "dextrose or"
+  ],
+  "digoxin": [
+   "dig up sin",
+   "digg axe him",
+   "digg axe sin",
+   "digg sin"
+  ],
+  "diphenhydramine": [
+   "defend hide remains",
+   "different hide remained",
+   "different hide remains"
+  ],
+  "dirty epi": [
+   "dirty abby",
+   "dirty appease",
+   "dirty epee",
+   "dirty happy",
+   "early abby"
+  ],
+  "droperidol": [
+   "drew puddles",
+   "drop her doll",
+   "drop her dolls",
+   "drop or dial",
+   "drop prideaux",
+   "drop puddles",
+   "drop redial",
+   "drop riddle",
+   "drop riddled",
+   "drop riddles",
+   "drought poodle",
+   "drought prideaux"
+  ],
+  "epi": [
+   "abby",
+   "are being",
+   "billy",
+   "epee",
+   "happy",
+   "robin",
+   "they're happy"
+  ],
+  "epi drip": [
+   "abby drip",
+   "fp draper",
+   "fp drip",
+   "happy drip"
+  ],
+  "epinephrine": [
+   "ap enough rain",
+   "eben efrain",
+   "eben every",
+   "enough efrain",
+   "happen every",
+   "happen or freeing",
+   "up enough rain"
+  ],
+  "fent": [
+   "event",
+   "fant",
+   "fender",
+   "friend",
+   "sent",
+   "then",
+   "van",
+   "vent",
+   "wind"
+  ],
+  "fentanyl": [
+   "fenton aioli",
+   "fenton i'll",
+   "fenton nile",
+   "then denial"
+  ],
+  "hydroxocobalamin": [
+   "heidrick saga bellman",
+   "heidrick saw cabello mean",
+   "heidrick soccer ballymoney",
+   "heidrick soccer bellamy",
+   "heidrick soccer bellman",
+   "heidrick soccer belman",
+   "heidrick soccer him",
+   "heidrick soccer i'm"
+  ],
+  "inapsine": [
+   "ap sign"
+  ],
+  "ipratropium": [
+   "if retro pm",
+   "ip retro pm",
+   "it potro pm",
+   "it potro pm me",
+   "it retro pm",
+   "yep retro pm"
+  ],
+  "ketamine": [
+   "canada mean",
+   "cat mean",
+   "cat or means"
+  ],
+  "lidocaine": [
+   "linda cane",
+   "lit again",
+   "little came",
+   "lydia kane"
+  ],
+  "lignocaine": [
+   "league knocking",
+   "like knocking",
+   "like na came",
+   "like not kane",
+   "like now kane"
+  ],
+  "mag sulfate": [
+   "mag sophie",
+   "mags so fade"
+  ],
+  "midaz": [
+   "made as",
+   "made us",
+   "me does",
+   "me those",
+   "meadows",
+   "meters",
+   "mid as",
+   "mid us",
+   "mit as",
+   "mitt as",
+   "us"
+  ],
+  "midazolam": [
+   "as all him"
+  ],
+  "motrin": [
+   "ma trends",
+   "mark trinity"
+  ],
+  "nitro": [
+   "night trove"
+  ],
+  "noradrenaline": [
+   "nor adrenalin",
+   "nor noradrenalin",
+   "noradrenalin"
+  ],
+  "norepi": [
+   "naughty",
+   "nor be",
+   "nor bees",
+   "nor ip",
+   "not be"
+  ],
+  "norepi drip": [
+   "be drips",
+   "nor be drip",
+   "nor be drips",
+   "norby drip"
+  ],
+  "norepinephrine": [
+   "nor pine frain",
+   "nor pine frame",
+   "nor pine freeing",
+   "nor pine freeze",
+   "nor pine friends"
+  ],
+  "olanzapine": [
+   "oh land supine"
+  ],
+  "ondansetron": [
+   "own then set rhone",
+   "then set rhone"
+  ],
+  "paracetamol": [
+   "here said i'm all",
+   "perry said i'm old",
+   "pierce that i'm all"
+  ],
+  "phenobarbital": [
+   "fenerbahce beatles",
+   "phantom bob is all",
+   "phantom bob it'll",
+   "santa barbara",
+   "santa barbara old",
+   "then bob is all"
+  ],
+  "pralidoxime": [
+   "bradley dog same",
+   "bradley dogs i'm",
+   "braley dogs i'm",
+   "braley dogs same",
+   "crowley dark simony",
+   "probably dark same",
+   "probably doc same",
+   "probably dogs i'm",
+   "probably same",
+   "products i'm",
+   "products same",
+   "rarely dogs i'm"
+  ],
+  "protopam": [
+   "frodo bam",
+   "frodo permitted",
+   "prado pam's"
+  ],
+  "proventil": [
+   "brew vento",
+   "prevent all",
+   "prevent until",
+   "prevent vento"
+  ],
+  "push dose epi": [
+   "bush ddos abby",
+   "push ddos abby",
+   "push ddos epee",
+   "push dose abby",
+   "push dose ebay",
+   "push those abby"
+  ],
+  "salbutamol": [
+   "saab you tamar",
+   "sal beat em all",
+   "sal butte emma",
+   "salbi tamil",
+   "sally beauty mile",
+   "selby demo",
+   "selby tamil",
+   "selby tempo",
+   "sell beat em all"
+  ],
+  "sodium bicarb": [
+   "sodium because",
+   "sodium because be",
+   "sodium big arm",
+   "sodium big be"
+  ],
+  "subutex": [
+   "saab you tax",
+   "some you tax",
+   "sub you decks",
+   "sub you tax",
+   "you tax"
+  ],
+  "tranexamic": [
+   "drank sammich",
+   "drink salmon",
+   "drink sammich",
+   "during sammich",
+   "train sammich",
+   "trying sammich"
+  ],
+  "tranexamic acid": [
+   "drink sammich acid",
+   "during sammich acid",
+   "trying sammich acid"
+  ],
+  "tylenol": [
+   "tylenol's",
+   "tyler know"
+  ],
+  "ventolin": [
+   "venter lynn"
+  ],
+  "xylocaine": [
+   "zarrella cane",
+   "zarrella kane",
+   "zeiler can",
+   "zeiler cane",
+   "zeiler kane",
+   "zile again",
+   "zilla can",
+   "zilla kane",
+   "zoya cane",
+   "zoya kane",
+   "zoya located"
+  ],
+  "zofran": [
+   "is often",
+   "za friend"
+  ],
+  "zyprexa": [
+   "zipper axa"
+  ]
+ },
+ "rebuilt_model_dropped_note": "Owner, 2026-12-01 (Vosk adoption part 3): with the model rebuilt from the owner's signed pronunciations, these names are heard as themselves, so their spellings came out. Each name's spellings were taken out on their own and every clip re-scored (owner gate and teach clips, both dry runs, 495 clips): none of these made a clip worse. Taken out together they lost the synthetic 'levo' clip (heard 'live po') unless amiodarone's spellings stayed, so amiodarone keeps its 15. With this set: drug dry run 252 of 258, none heard as another drug; routes and commands 116 of 123; the owner's EMS clips 13 of 13 gate and 57 of 57 teach. Tool and results: ~/vosk-exp (score2.py ablate).",
  "route_words_dropped": {
   "cefepime": [
    "zephyr by"
@@ -204,10 +638,6 @@
   ]
  },
  "spellings": {
-  "acetaminophen": [
-   "as determine often",
-   "as determined often"
-  ],
   "acetylcysteine": [
    "acetate stein",
    "acetone stein",
@@ -216,37 +646,11 @@
    "as details as stein",
    "asset elsa stein"
   ],
-  "acetylsalicylic acid": [
-   "acetone silly cilic acid",
-   "acid till philly cilic acid",
-   "acid till silly cilic acid",
-   "acid till solely cilic acid",
-   "ah sutil silly cilic acid",
-   "ah sutil silly silly acid",
-   "as until salicylic acid",
-   "as until solely cilic acid"
-  ],
-  "adenocard": [
-   "add an all cards",
-   "add enough code",
-   "adding all cards",
-   "adding dunno code"
-  ],
-  "adenosine": [
-   "add ah sign",
-   "add an ah sign",
-   "add an all sign",
-   "add an are signed",
-   "add another sign"
-  ],
   "albendazole": [
    "albin dazzle",
    "album dazzle",
    "album dazzled",
    "alvin dazzle"
-  ],
-  "albuterol": [
-   "how buda roles"
   ],
   "alteplase": [
    "also plays",
@@ -263,18 +667,6 @@
    "amie carson",
    "emma carson",
    "emma cassin"
-  ],
-  "amio": [
-   "ah me out",
-   "am yoked",
-   "amie out",
-   "amiel",
-   "ammo",
-   "emil",
-   "i'm you",
-   "me out",
-   "sammy oh",
-   "samuels"
   ],
   "amiodarone": [
    "am ja du own",
@@ -330,9 +722,6 @@
   "artesunate": [
    "lord is sunny"
   ],
-  "aspirin": [
-   "last spring"
-  ],
   "ativan": [
    "add even",
    "add event",
@@ -353,37 +742,6 @@
    "added that quote",
    "out event quote own"
   ],
-  "atropen": [
-   "actual been",
-   "andrew been",
-   "astral been",
-   "astro been",
-   "natural been",
-   "that been",
-   "that robin",
-   "that troy pin"
-  ],
-  "atropine": [
-   "add troy pin",
-   "add true pine",
-   "add true pines",
-   "add your pine",
-   "agile pine",
-   "andrew pine",
-   "at your pine",
-   "natural pine",
-   "that your pine",
-   "that's pine",
-   "that's true pines",
-   "your pine"
-  ],
-  "atrovent": [
-   "add troy event",
-   "astro vent",
-   "at troy event",
-   "natural event",
-   "that's relevant"
-  ],
   "azithromycin": [
    "as if remixing",
    "as if through my son",
@@ -393,12 +751,6 @@
    "as it throw my sin",
    "as they throw my sin",
    "as they throw my son"
-  ],
-  "benadryl": [
-   "bennett drilled"
-  ],
-  "bicarb": [
-   "they call me"
   ],
   "bupivacaine": [
    "butte or vague can",
@@ -410,13 +762,6 @@
    "pupil they cane",
    "pupil they keynes",
    "pupils they came"
-  ],
-  "buprenorphine": [
-   "barbara nor fiends",
-   "but nor feign",
-   "but or fiends",
-   "but perino themes",
-   "but printer phase"
   ],
   "butorphanol": [
    "beautiful fan old",
@@ -556,14 +901,6 @@
    "linda my sin",
    "linda my son"
   ],
-  "cordarone": [
-   "code around",
-   "code or own",
-   "code your own",
-   "could your own",
-   "court around",
-   "or own"
-  ],
   "cortef": [
    "cause if",
    "code us",
@@ -577,23 +914,6 @@
    "good as",
    "good us",
    "who lives"
-  ],
-  "cyanokit": [
-   "saya kit",
-   "saya knock it",
-   "saya know kit",
-   "scion knock it",
-   "scion orchid",
-   "sigh an arcade",
-   "sigh knock it",
-   "sire knock it",
-   "so you knock it",
-   "so you know good",
-   "so you know it",
-   "so you know kids",
-   "so you know kit",
-   "so you're not good",
-   "zion i'll good"
   ],
   "daptomycin": [
    "chapter my sin",
@@ -615,12 +935,6 @@
    "doesn't oppressing",
    "there's more pressing"
   ],
-  "dexamethasone": [
-   "dec samantha song",
-   "dec samantha sown",
-   "dec samantha zone",
-   "dixon methods zone"
-  ],
   "dexmedetomidine": [
    "decks mid dad i'm redeemed",
    "decks mid dad mid een",
@@ -632,17 +946,6 @@
    "decks my dad mid een",
    "decks my dad mit",
    "decks my dad redeem"
-  ],
-  "dextrose": [
-   "dexterous",
-   "dextrose him",
-   "dextrose or"
-  ],
-  "digoxin": [
-   "dig up sin",
-   "digg axe him",
-   "digg axe sin",
-   "digg sin"
   ],
   "dilantin": [
    "dillon tin",
@@ -668,23 +971,11 @@
    "geimer cap rose",
    "geimer cat brawl"
   ],
-  "diphenhydramine": [
-   "defend hide remains",
-   "different hide remained",
-   "different hide remains"
-  ],
   "diprivan": [
    "deborah van",
    "deep prevent",
    "dipper van",
    "do you prevent"
-  ],
-  "dirty epi": [
-   "dirty abby",
-   "dirty appease",
-   "dirty epee",
-   "dirty happy",
-   "early abby"
   ],
   "dobutamine": [
    "du butte buda mean",
@@ -692,48 +983,10 @@
    "du butte or means",
    "du butte our means"
   ],
-  "droperidol": [
-   "drew puddles",
-   "drop her doll",
-   "drop her dolls",
-   "drop or dial",
-   "drop prideaux",
-   "drop puddles",
-   "drop redial",
-   "drop riddle",
-   "drop riddled",
-   "drop riddles",
-   "drought poodle",
-   "drought prideaux"
-  ],
   "enoxaparin": [
    "inox up or een",
    "inox up or him",
    "inox up or means"
-  ],
-  "epi": [
-   "abby",
-   "are being",
-   "billy",
-   "epee",
-   "happy",
-   "robin",
-   "they're happy"
-  ],
-  "epi drip": [
-   "abby drip",
-   "fp draper",
-   "fp drip",
-   "happy drip"
-  ],
-  "epinephrine": [
-   "ap enough rain",
-   "eben efrain",
-   "eben every",
-   "enough efrain",
-   "happen every",
-   "happen or freeing",
-   "up enough rain"
   ],
   "ertapenem": [
    "already have numb",
@@ -772,23 +1025,6 @@
    "family team",
    "family tidying",
    "famine tidying"
-  ],
-  "fent": [
-   "event",
-   "fant",
-   "fender",
-   "friend",
-   "sent",
-   "then",
-   "van",
-   "vent",
-   "wind"
-  ],
-  "fentanyl": [
-   "fenton aioli",
-   "fenton i'll",
-   "fenton nile",
-   "then denial"
   ],
   "flagyl": [
    "flag gel",
@@ -879,16 +1115,6 @@
    "hydro as een",
    "hydro asean"
   ],
-  "hydroxocobalamin": [
-   "heidrick saga bellman",
-   "heidrick saw cabello mean",
-   "heidrick soccer ballymoney",
-   "heidrick soccer bellamy",
-   "heidrick soccer bellman",
-   "heidrick soccer belman",
-   "heidrick soccer him",
-   "heidrick soccer i'm"
-  ],
   "hydroxyzine": [
    "hi drug scene",
    "hydroxy seen",
@@ -919,9 +1145,6 @@
    "and vein",
    "enough vein"
   ],
-  "inapsine": [
-   "ap sign"
-  ],
   "intraosseous": [
    "inter ossies",
    "inter rcs",
@@ -929,14 +1152,6 @@
    "intro cs",
    "intro lcs",
    "intro rcs"
-  ],
-  "ipratropium": [
-   "if retro pm",
-   "ip retro pm",
-   "it potro pm",
-   "it potro pm me",
-   "it retro pm",
-   "yep retro pm"
   ],
   "iv": [
    "i the",
@@ -978,11 +1193,6 @@
    "cat or",
    "cat other",
    "get older"
-  ],
-  "ketamine": [
-   "canada mean",
-   "cat mean",
-   "cat or means"
   ],
   "ketorolac": [
    "caddell rohrlich",
@@ -1058,19 +1268,6 @@
    "love aft",
    "love oft"
   ],
-  "lidocaine": [
-   "linda cane",
-   "lit again",
-   "little came",
-   "lydia kane"
-  ],
-  "lignocaine": [
-   "league knocking",
-   "like knocking",
-   "like na came",
-   "like not kane",
-   "like now kane"
-  ],
   "linezolid": [
    "lines allege",
    "lines elite",
@@ -1091,10 +1288,6 @@
    "laurie spam",
    "laurie spammed",
    "lorries bam"
-  ],
-  "mag sulfate": [
-   "mag sophie",
-   "mags so fade"
   ],
   "mannitol": [
    "man at all",
@@ -1203,22 +1396,6 @@
    "metronet does old",
    "metronet us all"
   ],
-  "midaz": [
-   "made as",
-   "made us",
-   "me does",
-   "me those",
-   "meadows",
-   "meters",
-   "mid as",
-   "mid us",
-   "mit as",
-   "mitt as",
-   "us"
-  ],
-  "midazolam": [
-   "as all him"
-  ],
   "mobic": [
    "mailbag",
    "mo big",
@@ -1233,10 +1410,6 @@
    "more fear",
    "more fia",
    "most yeah"
-  ],
-  "motrin": [
-   "ma trends",
-   "mark trinity"
   ],
   "moxifloxacin": [
    "mark's if locks isn't",
@@ -1304,34 +1477,6 @@
    "nicole defined",
    "niko define"
   ],
-  "nitro": [
-   "night trove"
-  ],
-  "noradrenaline": [
-   "nor adrenalin",
-   "nor noradrenalin",
-   "noradrenalin"
-  ],
-  "norepi": [
-   "naughty",
-   "nor be",
-   "nor bees",
-   "nor ip",
-   "not be"
-  ],
-  "norepi drip": [
-   "be drips",
-   "nor be drip",
-   "nor be drips",
-   "norby drip"
-  ],
-  "norepinephrine": [
-   "nor pine frain",
-   "nor pine frame",
-   "nor pine freeing",
-   "nor pine freeze",
-   "nor pine friends"
-  ],
   "octreotide": [
    "actually i'd i'd",
    "ah yeah right",
@@ -1340,9 +1485,6 @@
    "dr ya died",
    "oak tree ah died",
    "oct riyadh i'd"
-  ],
-  "olanzapine": [
-   "oh land supine"
   ],
   "omeprazole": [
    "don't press all",
@@ -1353,10 +1495,6 @@
    "own press old",
    "own press or",
    "press all"
-  ],
-  "ondansetron": [
-   "own then set rhone",
-   "then set rhone"
   ],
   "onium": [
    "only am",
@@ -1383,19 +1521,6 @@
    "pant appraisal",
    "panty press all",
    "panty press old"
-  ],
-  "paracetamol": [
-   "here said i'm all",
-   "perry said i'm old",
-   "pierce that i'm all"
-  ],
-  "phenobarbital": [
-   "fenerbahce beatles",
-   "phantom bob is all",
-   "phantom bob it'll",
-   "santa barbara",
-   "santa barbara old",
-   "then bob is all"
   ],
   "physostigmine": [
    "fi cystic mine",
@@ -1448,20 +1573,6 @@
   ],
   "po": [
    "p though"
-  ],
-  "pralidoxime": [
-   "bradley dog same",
-   "bradley dogs i'm",
-   "braley dogs i'm",
-   "braley dogs same",
-   "crowley dark simony",
-   "probably dark same",
-   "probably doc same",
-   "probably dogs i'm",
-   "probably same",
-   "products i'm",
-   "products same",
-   "rarely dogs i'm"
   ],
   "praziquantel": [
    "crazy quant all",
@@ -1522,25 +1633,6 @@
    "program mean",
    "proto mean",
    "rhoda mean"
-  ],
-  "protopam": [
-   "frodo bam",
-   "frodo permitted",
-   "prado pam's"
-  ],
-  "proventil": [
-   "brew vento",
-   "prevent all",
-   "prevent until",
-   "prevent vento"
-  ],
-  "push dose epi": [
-   "bush ddos abby",
-   "push ddos abby",
-   "push ddos epee",
-   "push dose abby",
-   "push dose ebay",
-   "push those abby"
   ],
   "pyrazinamide": [
    "curie isn't am i'd",
@@ -1633,23 +1725,6 @@
    "roku vague cane",
    "roku vague keynes"
   ],
-  "salbutamol": [
-   "saab you tamar",
-   "sal beat em all",
-   "sal butte emma",
-   "salbi tamil",
-   "sally beauty mile",
-   "selby demo",
-   "selby tamil",
-   "selby tempo",
-   "sell beat em all"
-  ],
-  "sodium bicarb": [
-   "sodium because",
-   "sodium because be",
-   "sodium big arm",
-   "sodium big be"
-  ],
   "solu": [
    "psalm",
    "sabu",
@@ -1658,13 +1733,6 @@
    "so early",
    "solo",
    "surly"
-  ],
-  "subutex": [
-   "saab you tax",
-   "some you tax",
-   "sub you decks",
-   "sub you tax",
-   "you tax"
   ],
   "succinylcholine": [
    "sexennio colleen",
@@ -1811,19 +1879,6 @@
    "talks wait",
    "talks would"
   ],
-  "tranexamic": [
-   "drank sammich",
-   "drink salmon",
-   "drink sammich",
-   "during sammich",
-   "train sammich",
-   "trying sammich"
-  ],
-  "tranexamic acid": [
-   "drink sammich acid",
-   "during sammich acid",
-   "trying sammich acid"
-  ],
   "trimethoprim": [
    "try amazon brims",
    "try me so approve",
@@ -1840,10 +1895,6 @@
    "he acts early",
    "t x say",
    "teac say"
-  ],
-  "tylenol": [
-   "tylenol's",
-   "tyler know"
   ],
   "vaso": [
    "thus oh",
@@ -1873,9 +1924,6 @@
    "they're cute roni him",
    "vac your roni him"
   ],
-  "ventolin": [
-   "venter lynn"
-  ],
   "versed": [
    "first",
    "verse",
@@ -1892,29 +1940,9 @@
    "void can as old",
    "void console"
   ],
-  "xylocaine": [
-   "zarrella cane",
-   "zarrella kane",
-   "zeiler can",
-   "zeiler cane",
-   "zeiler kane",
-   "zile again",
-   "zilla can",
-   "zilla kane",
-   "zoya cane",
-   "zoya kane",
-   "zoya located"
-  ],
-  "zofran": [
-   "is often",
-   "za friend"
-  ],
   "zosyn": [
    "those sin",
    "those then"
-  ],
-  "zyprexa": [
-   "zipper axa"
   ]
  },
  "teach_added": {
@@ -2045,30 +2073,5 @@
   "bm_daniel",
   "bm_george",
   "bm_lewis"
- ],
- "meaningful_spellings_dropped": {
-  "acetaminophen": [
-   "as time often"
-  ],
-  "bicarb": [
-   "they car be",
-   "they carb"
-  ],
-  "decadron": [
-   "they car dream"
-  ],
-  "diphenhydramine": [
-   "different hydra mean",
-   "different hydra means",
-   "different hydro mean",
-   "given hydra mean"
-  ],
-  "midaz": [
-   "may does"
-  ],
-  "pralidoxime": [
-   "product same"
-  ]
- },
- "meaningful_spellings_dropped_note": "2026-11-23 (owner ruling): spellings that hold a word the EMS parser reads (a stem of two drugs, or a word of a signed indication) are removed. Before: 246 of 258 dry-run clips; after: 242 (bicarb in all three voices, one diphenhydramine)."
+ ]
 }

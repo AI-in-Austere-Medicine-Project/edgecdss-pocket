@@ -92,9 +92,10 @@ def test_a_spelling_that_collides_or_is_everyday_speech_is_refused(token, spelli
 
 
 def test_a_spelling_another_drug_already_has_is_refused():
-    other, token = "acetaminophen", "atropine"
-    s = SOUNDS["spellings"][other][0]
-    assert "already spells acetaminophen" in rules().refuse(token, s)
+    other, token = "amiodarone", "atropine"      # amiodarone keeps its spellings (2026-12-01)
+    s = "am ja du rhone"
+    assert s in SOUNDS["spellings"][other]
+    assert "already spells amiodarone" in rules().refuse(token, s)
 
 
 def test_the_teach_pages_six_are_safe_by_these_rules():
@@ -218,8 +219,12 @@ def test_apply_writes_the_spellings_and_keeps_nothing_if_the_dry_run_gets_worse(
 def test_each_spelling_from_the_teach_page_is_in_the_grammar_and_is_that_drug_alone():
     added = SOUNDS["teach_added"]
     assert sum(map(len, added.values())) == 5
+    dropped = SOUNDS["rebuilt_model_dropped"]   # 2026-12-01: heard as itself by the rebuilt model
     for token, spellings in added.items():
         for s in spellings:
+            if s in dropped.get(token, []):
+                assert s not in SOUNDS["spellings"].get(token, []) and s not in GRAMMAR["words"], s
+                continue
             assert s in SOUNDS["spellings"][token] and s in GRAMMAR["words"], s
             p = parse(spoken.normalise(s), VOCAB)
             assert [d.generics for d in p.drugs] == [VOCAB.drug_terms[token]], s

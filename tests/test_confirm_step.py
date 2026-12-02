@@ -28,6 +28,8 @@ import wave
 
 import pytest
 
+from voice.grammar import ADOPTED
+
 from engine.session import boot
 from grammar.parser import parse
 from grammar.vocabulary import CANCEL_WORDS, CONFIRM_WORDS, build
@@ -42,7 +44,7 @@ CLIPS = sorted((ROOT / "tests" / "fixtures" / "clips" / "confirm").glob("*.wav")
 WORD_CLIPS = [c for c in CLIPS if c.stem.split("__")[1] in ("confirm", "yes", "correct", "affirmative",
                                                            "no", "cancel", "negative", "stop", "wrong")]
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
-                                / "vosk-model-small-en-us-0.15"))
+                                / ADOPTED["name"]))
 READBACK = "ketamine for agitation iv eighty kilos"
 
 
