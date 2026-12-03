@@ -1,11 +1,14 @@
 # Pronunciations for Pocket's hearing model. Ruled content (owner): change only with the owner's reading.
 # Signed by the owner, Andrew Azelton, 2026-12-01: all 37 words read, as listed here.
+# Added on the owner's reading, 2026-12-03 (say_all block 1): acetaminophen, adenosine, buprenorphine, diltiazem, epinephrine, glucagon.
 # Columns (tab-separated): word, phones (CMU, no stress), sounds like (made from the phones by
 # python3 -m model.lexicon respell; never typed), read. A word listed here loses every dictionary
 # pronunciation and has only these lines; two lines for one word: said both ways.
 # word	phones	sounds like	read
+acetaminophen	AH S IY T AH M IH N AH F EH N	uh-see-tuh-mih-nuh-fehn	owner 2026-12-03
 acetylsalicylic	AH S IY T AH L S AE L IH S IH L IH K	uh-see-tuhl-sa-lih-sih-lihk	owner 2026-12-01
 adenocard	AH D EH N AH K AA R D	uh-deh-nuh-kahrd	owner 2026-12-01
+adenosine	AH D EH N AH S IY N	uh-deh-nuh-seen	owner 2026-12-03
 amio	AE M IY OW	a-mee-oh	owner 2026-12-01
 amiodarone	AE M IY OW D AH R OW N	a-mee-oh-duh-rohn	owner 2026-12-01
 amiodarone	AH M IY OW D AH R OW N	uh-mee-oh-duh-rohn	owner 2026-12-01
@@ -13,16 +16,20 @@ atropen	AE T R OW P EH N	a-troh-pehn	owner 2026-12-01
 atropine	AE T R OW P IY N	a-troh-peen	owner 2026-12-01
 atrovent	AE T R OW V EH N T	a-troh-vehnt	owner 2026-12-01
 bicarb	B AY K AA R B	by-kahrb	owner 2026-12-01
+buprenorphine	B Y UW P R EH N AO R F IY N	byoo-preh-nawr-feen	owner 2026-12-03
 cordarone	K AO R D ER OW N	kawr-der-ohn	owner 2026-12-01
 cyanokit	S AY AE N AH K IH T	sy-a-nuh-kiht	owner 2026-12-01
 decadron	D EH K AH D R AA N	deh-kuh-drahn	owner 2026-12-01
+diltiazem	D IH L T AY AH Z EH M	dihl-ty-uh-zehm	owner 2026-12-03
 diphenhydramine	D AY F EH N HH AY D R AH M IY N	dy-fehn-hy-druh-meen	owner 2026-12-01
 droperidol	D R OW P EH R IH D AA L	droh-peh-rih-dahl	owner 2026-12-01
 epi	EH P IY	eh-pee	owner 2026-12-01
+epinephrine	EH P IH N EH F R IH N	eh-pih-neh-frihn	owner 2026-12-03
 fent	F EH N T	fehnt	owner 2026-12-01
 fentanyl	F EH N T AH N IH L	fehn-tuh-nihl	owner 2026-12-01
 fentanyl	F EH N T N IH L	fehnt-nihl	owner 2026-12-01
 glucagen	G L UW K AH JH EH N	gloo-kuh-jehn	owner 2026-12-01
+glucagon	G L UW K AH G AA N	gloo-kuh-gahn	owner 2026-12-03
 hydroxocobalamin	HH AY D R AA K S OW K OW B AE L AH M IH N	hy-drahk-soh-koh-ba-luh-mihn	owner 2026-12-01
 inapsine	IH N AE P S IY N	ih-nap-seen	owner 2026-12-01
 ipratropium	IH P R AH T R OW P IY AH M	ih-pruh-troh-pee-uhm	owner 2026-12-01

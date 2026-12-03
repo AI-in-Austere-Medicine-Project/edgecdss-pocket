@@ -17,15 +17,17 @@ cordarone cyanokit decadron diphenhydramine droperidol epi fent fentanyl glucage
 hydroxocobalamin inapsine ipratropium ketalar levophed lignocaine midaz narcan norepi
 norepinephrine ondansetron pralidoxime protopam proventil rocuronium subutex tranexamic
 ventolin versed xylocaine""".split())
+BY_EAR = set("acetaminophen adenosine buprenorphine diltiazem epinephrine glucagon".split())   # 2026-12-03
 
 
 def test_the_file_is_fit_to_build_from():
     assert problems() == []
 
 
-def test_the_37_signed_words_each_read_by_the_owner():
-    assert {r[0] for r in rows()} == SIGNED
-    assert {r[3] for r in rows()} == {"owner 2026-12-01"}
+def test_the_43_signed_words_each_read_by_the_owner():
+    assert {r[0] for r in rows()} == SIGNED | BY_EAR
+    assert {r[0]: r[3] for r in rows()} == {**dict.fromkeys(SIGNED, "owner 2026-12-01"),
+                                            **dict.fromkeys(BY_EAR, "owner 2026-12-03")}
     assert "Signed by the owner, Andrew Azelton, 2026-12-01" in TSV.read_text()
 
 
