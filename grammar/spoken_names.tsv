@@ -3,6 +3,7 @@
 # A word in grammar/pronunciations.tsv is said as its FIRST line there (tests/test_say_names.py). Its stress is
 # "owner" where the owner wrote it in capitals (2026-12-01, e.g. KET-uh-lar), else "proposed" until heard by ear.
 # A word not in that list is here only once the owner has ruled on how it sounds.
+# midazolam is said as "versed" (owner, 2026-12-03); the screen and the log keep "midazolam".
 # word	phones	phones from	stress from
 acetaminophen	AH0 S IY2 T AH0 M IH1 N AH0 F EH0 N	by ear 2026-12-03	owner
 acetylsalicylic	AH0 S IY2 T AH0 L S AE2 L IH0 S IH1 L IH0 K	signed 2026-12-01	owner
@@ -34,6 +35,7 @@ ketalar	K EH1 T AH0 L AA2 R	signed 2026-12-01	owner
 levophed	L IY1 V OW0 F EH2 D	signed 2026-12-01	proposed
 lignocaine	L IH1 G N AH0 K EY2 N	signed 2026-12-01	proposed
 midaz	M IH0 D AE1 Z	signed 2026-12-01	proposed
+midazolam	V ER0 S EH1 D	by ear 2026-12-03	owner
 narcan	N AA1 R K AE2 N	signed 2026-12-01	owner
 norepi	N AO2 R EH1 P IY0	signed 2026-12-01	owner
 norepinephrine	N AO2 R EH2 P AH0 N EH1 F R IH0 N	signed 2026-12-01	proposed
@@ -45,5 +47,5 @@ rocuronium	R OW2 K Y UH0 R OW1 N IY0 AH0 M	signed 2026-12-01	proposed
 subutex	S AH1 B Y AH0 T EH2 K S	signed 2026-12-01	proposed
 tranexamic	T R AE2 N EH0 K S AE1 M IH0 K	signed 2026-12-01	owner
 ventolin	V EH1 N T OW0 L IH0 N	signed 2026-12-01	proposed
-versed	V ER0 S EY1 D	signed 2026-12-01	proposed
+versed	V ER0 S EH1 D	by ear 2026-12-03	owner
 xylocaine	Z AY1 L AH0 K EY2 N	signed 2026-12-01	proposed

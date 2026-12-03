@@ -22,12 +22,22 @@ NAMES = {w: say_names.ipa(p) for w, p, *_ in ROWS}
 
 
 def test_every_signed_word_is_spoken_as_its_first_signed_line():
-    first = {}
+    """Or, where the owner ruled by ear since, as another of its signed lines (versed, 2026-12-03)."""
+    signed = {}
     for w, phones, _, _ in signed_rows():
-        first.setdefault(w, phones)
-    spoken = {w: re.sub(r"\d", "", p) for w, p, *_ in ROWS}
-    assert {w: spoken.get(w) for w in first} == first
-    assert len(ROWS) == len(spoken)
+        signed.setdefault(w, []).append(phones)
+    spoken = {w: (re.sub(r"\d", "", p), source) for w, p, source, _ in ROWS}
+    assert len(ROWS) == len(spoken) and set(signed) <= set(spoken)
+    for w, lines in signed.items():
+        said_as, source = spoken[w]
+        assert said_as in (lines if source.startswith("by ear") else lines[:1]), w
+
+
+def test_midazolam_is_said_versed_and_written_midazolam():
+    """Owner, 2026-12-03: "change it to simple versed (ver-said)"."""
+    assert NAMES["midazolam"] == NAMES["versed"] == "vɚsˈɛd"
+    turn = boot().handle("midazolam for fever iv eighty kilos", spoken=True)
+    assert turn.written_text == turn.text == "No signed dose of midazolam for fever."
 
 
 def test_every_line_is_well_formed_and_says_where_it_came_from():
@@ -43,7 +53,7 @@ def test_every_line_is_well_formed_and_says_where_it_came_from():
 
 def test_the_phones_as_the_voice_s_symbols():
     assert NAMES["ketalar"] == "kˈɛtəlˌɑːɹ"
-    assert NAMES["versed"] == "vɚsˈeɪd"
+    assert NAMES["versed"] == "vɚsˈɛd"
     assert NAMES["atropine"] == "ˈætɹoʊpˌiːn"
 
 
