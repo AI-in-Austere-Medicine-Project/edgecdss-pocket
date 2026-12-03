@@ -47,6 +47,16 @@ def test_the_phones_as_the_voice_s_symbols():
     assert NAMES["atropine"] == "ˈætɹoʊpˌiːn"
 
 
+def test_the_owner_s_readings_by_ear():
+    """Block 1, 2026-12-03: "uh-SEE-tuh-MIN-uh-fen", "uh-DEN-uh-seen", "byoo-preh-NOR-feen",
+    "dil-TYE-uh-zem", "ep-ih-NEF-rin", "GLOO-kuh-gon"."""
+    assert {w: NAMES[w] for w in ("acetaminophen", "adenosine", "buprenorphine", "diltiazem",
+                                  "epinephrine", "glucagon")} == {
+        "acetaminophen": "əsˌiːtəmˈɪnəfɛn", "adenosine": "ədˈɛnəsˌiːn",
+        "buprenorphine": "bjˌuːpɹɛnˈɔːɹfˌiːn", "diltiazem": "dɪltˈaɪəzˌɛm",
+        "epinephrine": "ˌɛpɪnˈɛfɹɪn", "glucagon": "ɡlˈuːkəɡˌɑːn"}
+
+
 class Voice:
     """Piper's shape: text -> sentences of symbols; every word is its letters."""
 
@@ -81,7 +91,7 @@ def piper():
     return PiperVoice.load(str(ONNX))
 
 
-FRAMES = ["No signed dose for {}.", "{} or epinephrine?", "Epinephrine or {}?", "Number one. {}.",
+FRAMES = ["No signed dose for {}.", "{} or ketamine?", "Ketamine or {}?", "Number one. {}.",
           "{}, eye vee, eighty kilos. Confirm?", "{} in ten mils.", "Say {} or ketamine.",
           "{} zero point four milligrams. Zero point four mils of five hundred per ten."]
 
@@ -98,6 +108,8 @@ def test_in_piper_every_name_is_the_owner_s_and_nothing_else_moves(piper):
                     changed = [(a, b) for a, b in zip(old, new) if a != b]
                     assert len(old) == len(new) and len(changed) <= 1, (text, changed)
                     assert any(x.strip(".,?") == want for x in new), (text, new)
+        both = "".join(sum(piper.phonemize("Epinephrine or norepinephrine?"), []))
+        assert both.split()[0] == NAMES["epinephrine"] and both.split()[-1] == NAMES["norepinephrine"] + "?"
         assert "ˈætɹoʊpˌɛn" in "".join(sum(piper.phonemize("Adult, eye em (AtroPen), page two."), []))
         # routes, numbers, units, procedures and commands: exactly as before
         for n, group, _, spoken in say_all.items():

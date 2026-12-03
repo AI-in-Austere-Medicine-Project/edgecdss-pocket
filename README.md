@@ -11,7 +11,7 @@ Roadmap: see [ROADMAP.md](ROADMAP.md) for the build order and where help is welc
 <p align="center"><img src="docs/pocket-board.jpg" alt="EdgeCDSS Pocket: Radxa Zero 3W with Shokz bone-conduction headset" width="320"></p>
 A wearable that gives a signed drug dose in millilitres by voice. No language model, no network, no screen.
 
-Say "fentanyl for pain, IV, twenty kilos." It says "Fentanyl, pain or fever, eye vee, child, twenty kilos. Confirm?" Say "confirm." It says "Fentanyl twenty micrograms. Zero point four mils of fifty micrograms per mil. Use a one mil syringe." It logs the time.
+Say "fentanyl for pain, IV, twenty kilos." It says "Fentanyl, Pain management, eye vee, child, twenty kilos. Confirm?" Say "confirm." It says "Fentanyl twenty micrograms. Zero point four mils of fifty micrograms per mil. Use a one mil syringe." It logs the time.
 
 That is the signed 1 mcg/kg for a child (EMS-103): 0.4 mL of the kit's 50 mcg/mL vial. Pocket carries one drug list, the EMS set (owner, 2026-11-23); the PFC set is retired, kept unchanged in `bank/retired/pfc/` and never loaded. Pocket never dilutes (owner rule, 2026-11-22): a volume under 0.5 mL is said to the nearest 0.01 mL with "Use a one mil syringe.", and under 0.05 mL it is too small to draw. Volumes are rounded by band (under 1 mL to 0.01, 1 to 10 mL to 0.1, from 10 mL to 1 mL, never above the signed maximum), and the strength is said as the vial's label reads ("fifty micrograms per mil").
 
@@ -85,7 +85,7 @@ For someone who has never used Pocket (owner, 2026-11-21). None of it ever speak
 ## Flow
 
 - "New patient" clears weight and age and says so.
-- A phrase with drug + indication (+ route, + weight) goes to the engine. A missing weight gets "Weight?"; a missing indication for a multi-indication drug gets "Which indication: pain or agitation?"; a name close to two drugs (ketamine / ketorolac) always asks.
+- A phrase with drug + indication (+ route, + weight) goes to the engine. A missing weight gets "Weight?"; a missing indication for a multi-indication drug gets "Which indication: ...?", which offers only that drug's own signed indications, as their entries word them; any other drug and indication holds ("No signed dose of midazolam for fever."); a name close to two drugs (ketamine / ketorolac) always asks.
 - A stated condition that a signed contraindication names holds the dose: no read-back, no dose. "Succinylcholine, RSI, eighty kilos, burns" → "Held. Succinylcholine is contraindicated with burns. Rocuronium is the signed alternative." The alternative is another signed drug for the same indication that this patient's conditions do not hold. A contraindication the signed text itself qualifies ("relative", "unless", "except") is spoken after the dose instead.
 - Read-back, then "confirm" → dose in mg and mL from the kit vial (under 0.5 mL: "Use a one mil syringe."). Dose first, then only the cautions that name a condition the medic stated. Logged.
 - "Why" speaks the source (quotes word for word), then every caution and contraindication. When no volume was given, a spoken caution leaves out what states a volume ("10 mL", "0.1 mL/kg"); concentrations ("1 mg/mL", "1:1,000") stay. The signed text in `bank.json` is unchanged.

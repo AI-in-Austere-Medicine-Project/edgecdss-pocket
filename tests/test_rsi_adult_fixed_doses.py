@@ -66,7 +66,7 @@ def test_step_six_says_the_fixed_ketamine_dose():
     t = _walk("rsi eighty kilos", *["next"] * 5)
     assert "Ketamine (First Line) eye vee or eye oh." in t.say and "per kilogram" not in t.say
     assert t.after == ["For the dose, say ketamine."]
-    assert _walk("rsi eighty kilos", *["next"] * 5, "ketamine").say == "Ketamine, RSI, eye vee, eighty kilos. Confirm?"
+    assert _walk("rsi eighty kilos", *["next"] * 5, "ketamine").say == "Ketamine, Rapid Sequence Induction, eye vee, eighty kilos. Confirm?"
     for kg in ("sixty", "eighty", "one hundred twenty"):
         dose = _walk(f"rsi {kg} kilos", *["next"] * 5, "ketamine", "confirm")
         assert dose.kind == "dose" and dose.say.startswith("Ketamine two hundred milligrams. Two mils"), (kg, dose.say)

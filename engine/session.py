@@ -22,7 +22,7 @@ import re
 import time
 from typing import Callable, Optional
 
-from engine import contracts, vials, words
+from engine import contracts, indications, vials, words
 from engine.bank import BANK_DIR, Bank, BankRefused, load_bank
 from engine.procedures import Procedure, ProceduresRefused, load_procedures
 from grammar.parser import Age, Parsed, parse
@@ -176,6 +176,8 @@ class Request:
     route: Optional[str] = None
     route_options: tuple = ()     # a confusable route pair heard: "IM or IN?" first
     labels: list = dataclasses.field(default_factory=list)
+    said: list = dataclasses.field(default_factory=list)   # the indication as said
+    asked: bool = False       # "Which indication" was just asked
     stated: list = dataclasses.field(default_factory=list)
     stated_vial: list = dataclasses.field(default_factory=list)
     # A drug said at a procedure step that names it: only the step's signed entries (Q5).
@@ -260,7 +262,7 @@ _PROVIDERS = re.compile(r"\s*(?:—\s*)?\b(?:ALS|BLS) PROVIDERS\b", re.I)
 def said_indication(label: str) -> str:
     """An indication as Pocket says it: without a provider group ("Anaphylaxis — ALS
     providers (infusion)" -> "Anaphylaxis (infusion)"), under the PL/OLMC rule."""
-    return _PROVIDERS.sub("", label).strip()
+    return _PROVIDERS.sub("", re.sub(r"\s*\([^()]*\bPL-?\s?\d[^()]*\)", "", label)).strip()
 
 
 def without_pl_olmc(text: str):
@@ -351,6 +353,12 @@ class Run:
 def _choice(items: list, joiner: str = " or ") -> str:
     items = list(items)
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + joiner + items[-1]
+
+
+def _say_label(label: str, own: bool = True) -> str:
+    """As the entry words it. Two indications stay two ("Anticonvulsant; EtOH withdrawal")."""
+    parts = re.split(r";| / ", said_indication(label)) if own else [said_indication(label)]
+    return ", ".join(words.say_name(part) for part in parts)
 
 
 def _say_class(cls: str) -> str:
@@ -619,6 +627,13 @@ class Session:
         if len(set(p.classes)) > 1:
             return Turn("ask", "One indication at a time.")
         req = self.req
+        # A condition is also what the drug is asked for when "for" comes before it, or when it
+        # answers "Which indication" with one of this drug's own.
+        mine = [e for e in self.bank.entries if e["drug"] == req.drug]
+        as_asked = [t for t, after_for in p.condition_terms
+                    if after_for or (req.asked and any(indications.answers(e, [t]) for e in mine))]
+        req.said = (p.indication if p.classes else req.said + p.indication) + as_asked
+        req.asked = False
         if p.classes:
             req.cls = p.classes[0]
         if p.routes:
@@ -650,7 +665,7 @@ class Session:
         if len(match.generics) > 1:
             kept = req.options and set(match.generics) <= set(req.options)
             if not kept:
-                self.req = req = Request(cls=req.cls if req.empty else None)
+                self.req = req = Request(cls=req.cls if req.empty else None, said=req.said if req.empty else [])
             req.options, req.heard, req.drug = match.generics, match.term, None
             return
         generic = match.generics[0]
@@ -658,7 +673,7 @@ class Session:
             req.options, req.drug, req.heard = (), generic, match.term
             return
         fresh = not (req.drug or req.options)
-        keep = dict(cls=req.cls if fresh else None, route=req.route if fresh else None,
+        keep = dict(cls=req.cls if fresh else None, said=req.said if fresh else [], route=req.route if fresh else None,
                     route_options=req.route_options if fresh else ())
         pair = self.vocab.confusable.get(generic) if self._spoken else None
         if pair:
@@ -803,8 +818,16 @@ class Session:
         cands = [e for e in self.bank.entries if e["drug"] == drug]
         if req.only:
             cands = [e for e in cands if _key(e) in req.only]
+        # The served set: only what the drug's own entries print (owner, 2026-12-02). The
+        # class is for a retired or test bank.
+        own = all(indications.ruled(e) for e in cands)
         for_cls = f" for {_say_class(req.cls)}" if req.cls else ""
-        if req.cls:
+        if own and req.said:
+            for_cls = f" for {' '.join(req.said)}"
+            cands = [e for e in cands if indications.answers(e, req.said)]
+            if not cands:
+                return self._hold(f"No signed dose of {name}{for_cls}.")
+        elif req.cls and not own:
             cands = [e for e in cands if e["indication_class"] == req.cls]
             if not cands:
                 return self._hold(f"No signed dose of {name}{for_cls}.")
@@ -812,7 +835,7 @@ class Session:
             cands = [e for e in cands if _on_route(e, req.route)]
             if not cands:
                 return self._hold(f"No signed {req.route} dose of {name}{for_cls}.")
-        if req.labels:
+        if req.labels and not own:
             printed = [e for e in cands if set(req.labels) <= label_tokens(e["indication"])]
             # none: the class's words too ("calcium channel blocker overdose", label "... OD")
             cands = printed or [e for e in cands if set(req.labels) <= label_tokens(e["indication"])
@@ -841,8 +864,12 @@ class Session:
         if patient.weight is None and any((e["rule"] or {}).get("per_kg") for e in fit):
             return Turn("ask", "Weight?")
 
+        labels = list(dict.fromkeys(e["indication"] for e in fit))
+        if own and not req.said and len(labels) > 1:
+            req.asked = True
+            return Turn("ask", f"Which indication: {_choice([_say_label(lb) for lb in labels], ', or ')}?")
         classes = list(dict.fromkeys(e["indication_class"] for e in fit))
-        if len(classes) > 1:
+        if len(classes) > 1 and not own:
             return Turn("ask", f"Which indication: {_choice([_say_class(c) for c in classes])}?")
         cls = classes[0]
 
@@ -862,11 +889,15 @@ class Session:
         labels = list(dict.fromkeys(e["indication"] for e in fit))
         several = _class_labels(self.bank, drug, cls, routes[0], patient, years)
         if len(labels) > 1:
-            said = set(req.labels) | {w for w in label_tokens(cls)}
-            exact = [lb for lb in labels if label_tokens(lb) == said]
+            if own:
+                said = set(indications.same(" ".join(req.said)))
+                exact = [lb for lb in labels if set(indications.same(lb)) == said]
+            else:
+                said = set(req.labels) | {w for w in label_tokens(cls)}
+                exact = [lb for lb in labels if label_tokens(lb) == said]
             if len(exact) != 1:
                 return Turn("ask", "Which one: "
-                            + _choice([words.say_name(said_indication(lb)) for lb in labels], ", or ") + "?")
+                            + _choice([_say_label(lb, own) for lb in labels], ", or ") + "?")
             labels = exact
         entry = [e for e in fit if e["indication"] == labels[0]]
         if len(entry) != 1:
@@ -876,7 +907,7 @@ class Session:
         held = holding_conditions(entry[0], patient.conditions)
         if held:
             return self._contraindicated(entry[0], name, held, years)
-        return self._read_back(entry[0], name, cls, several > 1, route_said)
+        return self._read_back(entry[0], name, cls, own or several > 1, route_said)
 
     def _contraindicated(self, entry, name, held, years) -> Turn:
         """A gate, as EdgeCDSS's A12: no read-back, no dose. Names the other signed drugs
@@ -903,7 +934,7 @@ class Session:
     def _read_back(self, entry, name, cls, name_label, route_said) -> Turn:
         self._pending = entry
         self._pending_at, self._misses = self._clock(), 0
-        what = words.say_name(said_indication(entry["indication"])) if name_label else _say_class(cls)
+        what = _say_label(entry["indication"], indications.ruled(entry)) if name_label else _say_class(cls)
         parts = [words.sentence(name), what, route_said, *self.patient.said()]
         say = ", ".join(parts) + "."
         if self.bank.test:
