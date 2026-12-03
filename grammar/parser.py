@@ -55,6 +55,10 @@ class Parsed:
     drugs: list = dataclasses.field(default_factory=list)
     classes: list = dataclasses.field(default_factory=list)
     labels: list = dataclasses.field(default_factory=list)
+    # The indication as it was said, in order ("chest", "pain"): engine/indications.py.
+    indication: list = dataclasses.field(default_factory=list, compare=False)
+    # Each condition as said, and whether "for" came before it ("aspirin for asthma").
+    condition_terms: list = dataclasses.field(default_factory=list, compare=False)
     routes: list = dataclasses.field(default_factory=list)
     # The words each route was said by ("i m", "intramuscular"): what was heard, not what
     # was asked for, so two phrases asking the same thing still compare equal.
@@ -206,12 +210,17 @@ def parse(text: str, vocab: Vocabulary) -> Parsed:
         term, n = _match(toks, i, CONDITIONS, 3)
         if term:
             p.conditions.append(CONDITIONS[term])
+            j = i - 1
+            while j >= 0 and toks[j] in FILLERS and toks[j] != "for":
+                j -= 1
+            p.condition_terms.append((term, j >= 0 and toks[j] == "for"))
             i += n
             continue
         term, n = _match(toks, i, vocab.drug_terms)
         cls, cn = _match(toks, i, vocab.class_terms, 4)
         if cls and cn > n:        # "calcium channel" (an indication) over "calcium" (a drug name)
             p.classes.append(vocab.class_terms[cls])
+            p.indication.append(cls)
             i += cn
             continue
         if term:
@@ -227,10 +236,12 @@ def parse(text: str, vocab: Vocabulary) -> Parsed:
         term, n = _match(toks, i, vocab.class_terms, 4)
         if term:
             p.classes.append(vocab.class_terms[term])
+            p.indication.append(term)
             i += n
             continue
         if t in vocab.label_words:
             p.labels.append(t)
+            p.indication.append(t)
         elif t not in FILLERS:
             p.unknown.append(t)
         i += 1
