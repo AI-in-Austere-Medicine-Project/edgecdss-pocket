@@ -1,0 +1,58 @@
+# How Pocket's voice says a name. The phones are the owner's; this file adds only the stress the voice needs.
+# Columns (tab-separated): word, phones (CMU; after a vowel 1 = main stress, 2 = lesser, 0 = none), phones from, stress from.
+# A word in grammar/pronunciations.tsv is said as its FIRST line there (tests/test_say_names.py). Its stress is
+# "owner" where the owner wrote it in capitals (2026-12-01, e.g. KET-uh-lar), else "proposed" until heard by ear.
+# A word not in that list is here only once the owner has ruled on how it sounds.
+# midazolam is said as "versed" (owner, 2026-12-03); the screen and the log keep "midazolam".
+# "by ear" lines are for the voice only and may differ from a signed hearing line (owner, 2026-12-05: pralidoxime, atropen).
+# tranexamic acid is said as the letters "T X A" (owner, 2026-12-05); "|" separates spoken words.
+# word	phones	phones from	stress from
+acetaminophen	AH0 S IY2 T AH0 M IH1 N AH0 F EH0 N	by ear 2026-12-03	owner
+acetylsalicylic	AH0 S IY2 T AH0 L S AE2 L IH0 S IH1 L IH0 K	signed 2026-12-01	owner
+adenocard	AH0 D EH1 N AH0 K AA2 R D	signed 2026-12-01	proposed
+adenosine	AH0 D EH1 N AH0 S IY2 N	by ear 2026-12-03	owner
+amio	AE1 M IY0 OW2	signed 2026-12-01	owner
+amiodarone	AE2 M IY0 OW1 D AH0 R OW2 N	signed 2026-12-01	owner
+asa	EY2 | EH2 S | EY1	by ear 2026-12-05	owner
+atropen	AE1 T R AH0 P EH2 N	by ear 2026-12-05	owner
+atropine	AE1 T R OW0 P IY2 N	signed 2026-12-01	owner
+atrovent	AE1 T R OW0 V EH2 N T	signed 2026-12-01	owner
+bicarb	B AY1 K AA2 R B	signed 2026-12-01	owner
+buprenorphine	B Y UW2 P R EH0 N AO1 R F IY2 N	by ear 2026-12-03	owner
+cordarone	K AO1 R D ER0 OW2 N	signed 2026-12-01	proposed
+cyanokit	S AY1 AE0 N OW0 K IH2 T	by ear 2026-12-05	owner
+decadron	D EH1 K AH0 D R AA2 N	signed 2026-12-01	owner
+diltiazem	D IH0 L T AY1 AH0 Z EH2 M	by ear 2026-12-03	owner
+diphenhydramine	D AY2 F EH0 N HH AY1 D R AH0 M IY2 N	signed 2026-12-01	owner
+droperidol	D R OW0 P EH1 R IH0 D AA2 L	signed 2026-12-01	owner
+epi	EH1 P IY0	signed 2026-12-01	proposed
+epinephrine	EH2 P IH0 N EH1 F R IH0 N	by ear 2026-12-03	owner
+fent	F EH1 N T	signed 2026-12-01	proposed
+fentanyl	F EH1 N T AH0 N IH2 L	signed 2026-12-01	proposed
+glucagen	G L UW1 K AH0 JH EH2 N	signed 2026-12-01	owner
+glucagon	G L UW1 K AH0 G AA2 N	by ear 2026-12-03	owner
+hydroxocobalamin	HH AY0 D R AA2 K S OW0 K OW0 B AE1 L AH0 M IH0 N	signed 2026-12-01	owner
+inapsine	IH0 N AE1 P S IY2 N	signed 2026-12-01	proposed
+ipratropium	IH2 P R AH0 T R OW1 P IY0 AH0 M	signed 2026-12-01	proposed
+ketalar	K EH1 T AH0 L AA2 R	signed 2026-12-01	owner
+levophed	L IY1 V OW0 F EH2 D	signed 2026-12-01	proposed
+lidocaine	L AY1 D OW0 K EY2 N	by ear 2026-12-05	owner
+lignocaine	L IH1 G N AH0 K EY2 N	signed 2026-12-01	proposed
+midaz	M IH0 D AE1 Z	signed 2026-12-01	proposed
+midazolam	V ER0 S EH1 D	by ear 2026-12-03	owner
+naloxone	N AE0 L AA1 K S OW2 N	by ear 2026-12-05	owner
+narcan	N AA1 R K AE2 N	signed 2026-12-01	owner
+norepi	N AO2 R EH1 P IY0	signed 2026-12-01	owner
+norepinephrine	N AO2 R EH2 P IH0 N EH1 F R IH0 N	by ear 2026-12-05	owner
+olanzapine	OW0 L AE1 N Z AH0 P IY2 N	by ear 2026-12-05	owner
+ondansetron	AA0 N D AE1 N S EH0 T R AA2 N	signed 2026-12-01	owner
+pralidoxime	P R AH0 L IH2 D AA1 K S IY2 M	by ear 2026-12-05	owner
+protopam	P R OW1 T AH0 P AE2 M	signed 2026-12-01	proposed
+proventil	P R OW0 V EH1 N T IH0 L	signed 2026-12-01	proposed
+rocuronium	R OW2 K Y UH0 R OW1 N IY0 AH0 M	signed 2026-12-01	proposed
+subutex	S AH1 B Y AH0 T EH2 K S	signed 2026-12-01	proposed
+tranexamic	T R AE2 N EH0 K S AE1 M IH0 K	signed 2026-12-01	owner
+tranexamic acid	T IY2 | EH2 K S | EY1	by ear 2026-12-05	owner
+ventolin	V EH1 N T OW0 L IH0 N	signed 2026-12-01	proposed
+versed	V ER0 S EH1 D	by ear 2026-12-03	owner
+xylocaine	Z AY1 L AH0 K EY2 N	signed 2026-12-01	proposed
