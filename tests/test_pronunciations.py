@@ -42,7 +42,7 @@ def test_the_owner_s_exact_phones():
                  "atropine AE T R OW P IY N", "epi EH P IY", "bicarb B AY K AA R B"):
         w, p = line.split(" ", 1)
         assert (w, p) in got
-    said_two_ways = {w for w in SIGNED if sum(r[0] == w for r in rows()) == 2}
+    said_two_ways = {w for w, *_ in rows() if sum(r[0] == w for r in rows()) == 2}
     assert said_two_ways == {"amiodarone", "epinephrine", "fentanyl", "levophed", "norepinephrine", "versed"}
 
 
