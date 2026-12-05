@@ -153,7 +153,7 @@ Every answer comes in two forms (owner, 2026-11-19): the spoken form for the voi
 - C2 unsigned drug speaks the hold and nothing else.
 - D1 read-back on 100 % of dose flows; only a confirm word proceeds ("confirm", "yes", "correct", "affirmative"), and only straight after that dose's own read-back (see Confirm step).
 - E1 unsigned or EXAMPLE bank: device announces it and refuses all dose flows.
-- G1 "why" speaks the source for every entry. At start-up Pocket says "Pocket ready." and logs the set's name, the full version and the hash (owner, 2026-11-21).
+- G1 "why" says the document and page for every entry, then the signed cautions; the full source line is shown and logged (owner, 2026-12-05). At start-up Pocket says "Pocket ready." and logs the set's name, the full version and the hash (owner, 2026-11-21).
 
 ## The EMS set
 
