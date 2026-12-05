@@ -29,7 +29,7 @@ def test_it_lists_every_drug_name_route_procedure_and_command_numbered():
     assert [r[0] for r in ROWS] == list(range(1, len(ROWS) + 1))
     ems = load_bank(BANK_DIR)                         # the one drug list (owner, 2026-11-23)
     assert len(groups["drug"]) == len(ems.signed_drugs | ems.silent_drugs) == 32
-    assert len(ROWS) == 328                          # 116, then 212 names with no signed dose
+    assert len(ROWS) == 325                          # 113, then 212 names with no signed dose
     assert {"narcan", "versed", "txa", "epi", "levophed", "benadryl", "zofran", "bicarb"} <= set(groups["drug name"])
     assert groups["route"] == ["IV", "IM", "IO", "IN", "PO", "NEB"]
     assert groups["procedure"] == ["rapid sequence intubation", "failed airway", "RSI"]
@@ -38,21 +38,21 @@ def test_it_lists_every_drug_name_route_procedure_and_command_numbered():
 
 def test_the_numbers_stay_the_same_from_run_to_run():
     assert say_all.items() == ROWS
-    assert ROWS[0][2] == "acetaminophen" and ROWS[83][2:] == ("IV", "eye vee")
+    assert ROWS[0][2] == "acetaminophen" and ROWS[80][2:] == ("IV", "eye vee")
 
 
 def test_each_word_is_said_numbered_as_pocket_says_it():
     sp, out = Speaker(), []
-    say_all.run(sp, say_all.pick(ROWS, only=[1, 31, 84, 92, 116]), pause=0, sleep=lambda s: None,
+    say_all.run(sp, say_all.pick(ROWS, only=[1, 31, 81, 89, 113]), pause=0, sleep=lambda s: None,
                 print=lambda line, **k: out.append(line))
     assert sp.said == ["Number one. acetaminophen.", "Number thirty-one. sodium bicarbonate.",
-                       "Number eighty-four. eye vee.", "Number ninety-two. R S I.",
-                       "Number one hundred and sixteen. what can i say."]
-    assert out[2].startswith(" 84. [route] IV  (said: eye vee)")
+                       "Number eighty-one. eye vee.", "Number eighty-nine. R S I.",
+                       "Number one hundred and thirteen. what can i say."]
+    assert out[2].startswith(" 81. [route] IV  (said: eye vee)")
 
 
 def test_from_restarts_part_way():
-    assert [r[0] for r in say_all.pick(ROWS, start=114)][:3] == [114, 115, 116]
+    assert [r[0] for r in say_all.pick(ROWS, start=111)][:3] == [111, 112, 113]
     assert [r[0] for r in say_all.pick(ROWS, start=21, to=23)] == [21, 22, 23]
 
 
@@ -64,7 +64,7 @@ def test_the_list_shows_how_a_signed_name_sounds():
 
 
 def test_names_with_no_signed_dose_come_last_so_the_numbers_above_never_move():
-    assert {r[1] for r in ROWS[116:]} == {"no signed dose"}
-    assert {"morphine", "succinylcholine", "propofol", "diprivan"} <= {r[2] for r in ROWS[116:]}
+    assert {r[1] for r in ROWS[113:]} == {"no signed dose"}
+    assert {"morphine", "succinylcholine", "propofol", "diprivan"} <= {r[2] for r in ROWS[113:]}
     said = [r[3].lower() for r in ROWS if r[1] in ("drug", "drug name", "no signed dose")]
     assert len(said) == len(set(said))

@@ -116,9 +116,13 @@ MEDIC_NAMES = {# the EMS set's drugs by the names medics use (owner, 2026-11-22:
                "benadryl": "diphenhydramine", "inapsine": "droperidol", "glucagen": "glucagon",
                "cyanokit": "hydroxocobalamin", "motrin": "ibuprofen", "advil": "ibuprofen",
                "atrovent": "ipratropium", "magnesium": "magnesium sulfate",
-               "magnesium sulphate": "magnesium sulfate", "mag sulfate": "magnesium sulfate",
+               "mag sulfate": "magnesium sulfate",
                "nitro": "nitroglycerin", "zyprexa": "olanzapine", "protopam": "pralidoxime",
-               "mag sulphate": "magnesium sulfate", "sodium bicarb": "sodium bicarbonate"}
+               "sodium bicarb": "sodium bicarbonate"}
+# The "sulphate" spellings were dropped (owner, 2026-12-05): they sound as "sulfate" does.
+# Names the owner took out of Pocket, though a signed entry lists them (owner, 2026-12-05:
+# "fent: remove it from Pocket entirely, speech and hearing. Say fentanyl in full.").
+REMOVED = {"fent"}
 # "two pam" (2-PAM) is left out: "two" is read as a number before any name.
 
 
@@ -236,7 +240,7 @@ def build(bank) -> Vocabulary:
         if generic in signed:
             groups[generic].add(said)
     for generic, aliases in sorted(groups.items(), key=lambda kv: kv[0] not in signed):
-        for term in [generic, *sorted(aliases)]:
+        for term in [generic, *sorted(aliases - REMOVED)]:
             said = _say_term(term)
             if said is None:
                 unspeakable.add(term)
