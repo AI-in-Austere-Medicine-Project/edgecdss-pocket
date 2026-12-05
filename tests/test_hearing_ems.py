@@ -93,3 +93,13 @@ def test_fent_and_the_sulphate_spellings_are_gone():
     assert not {"fent", "sulphate"} & set(GRAMMAR["words"])
     assert vocab.signed_terms()["mag sulfate"] == ("magnesium sulfate",)
     assert boot().handle("fent for pain in eighty kilos", spoken=True).kind == "unrecognised"
+
+
+def test_the_dry_run_drops_the_names_the_owner_took_out():
+    """Owner, 2026-12-05: "fent: remove it from Pocket entirely, speech and hearing." The
+    dry run read the bank's aliases directly and still tried "fent"."""
+    from grammar.vocabulary import REMOVED
+    from voice.tools.dryrun_drugs import names
+    assert not REMOVED & {r["name"] for r in names()}
+    d = json.loads((ROOT / "voice" / "dryrun_drugs.json").read_text())
+    assert not REMOVED & {r["name"] for r in d["rows"]}
