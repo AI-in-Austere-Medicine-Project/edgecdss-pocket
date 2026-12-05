@@ -200,6 +200,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_written_form.py` | The written form on screen shows the route letters (IV); the spoken form says words. | hand | T |
 | `test_why_source.py` | "Why" says only the document and page, then the signed cautions; the screen and the log keep the full source line. | hand | T |
 | `test_file_map.py` | This map names every file in the repo and nothing that is not there. | hand | T |
+| `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
 | `replay_corpus.json` | 72 conversations with the exact answers expected, read by hand against the list and the rulings. | hand | T, H (`voice/bench.py`, `latency_typed.py`) |
 | `latency_typed.py` | Times one typed phrase from text in to words out. It is not a test, despite the folder. **(PFC)** | hand | H |
 | `fixtures/gen_edgecdss_golden.py` | Makes `edgecdss_golden.json` by running EdgeCDSS's own dose code. Needs an EdgeCDSS checkout. | hand | H |
