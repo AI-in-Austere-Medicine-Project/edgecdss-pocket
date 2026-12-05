@@ -28,6 +28,7 @@ Every file in edgecdss-pocket, as of Pocket main `348d2e3` (2026-12-05). First m
 | `ROADMAP.md` | The planned sections of work and how to get involved. | hand | H |
 | `LICENSE` | MIT licence for the code. | hand | H |
 | `pytest.ini` | Tells the test runner the three test folders and to import from the repo root. | hand | T |
+| `conftest.py` | Ends a test run with a loud banner when the hearing tests on your voice were skipped (your clips not here). | hand | T |
 | `.gitignore` | Keeps out of the repo: caches, `bench-out/` (recordings, including your clips), `models/`, `replay-out/`. | hand | everything (git) |
 
 ## `bank/`: the signed drug list and procedures
@@ -202,6 +203,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_why_source.py` | "Why" says only the document and page, then the signed cautions; the screen and the log keep the full source line. | hand | T |
 | `test_file_map.py` | This map names every file in the repo and nothing that is not there. | hand | T |
 | `test_owner_clips.py` | The 4 hearing tests on your voice never skip quietly: a banner when they skip, a failure on the Jetson without your clips. | hand | T |
+| `owner_clips.py` | Where your recorded clips are, and what the 4 hearing tests on them do without them: skip with the banner, or fail on the Jetson. Not a test file. | hand | T |
 | `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
 | `replay_corpus.json` | 72 conversations with the exact answers expected, read by hand against the list and the rulings. | hand | T, H (`voice/bench.py`, `latency_typed.py`) |
 | `latency_typed.py` | Times one typed phrase from text in to words out. It is not a test, despite the folder. **(PFC)** | hand | H |

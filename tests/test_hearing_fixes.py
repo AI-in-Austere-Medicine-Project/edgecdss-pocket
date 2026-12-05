@@ -38,7 +38,7 @@ VOCAB = build(load_bank(BANK_DIR))
 GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
 CLIPS = sorted((ROOT / "tests" / "fixtures" / "clips").glob("w1_*.wav"))
-OWNER = pathlib.Path(os.getenv("POCKET_OWNER_CLIPS", ROOT / "bench-out" / "gate-radxa-usbmic-20261111"))
+from tests.owner_clips import OWNER  # noqa: E402  (POCKET_OWNER_CLIPS)
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
                                 / ADOPTED["name"]))
 
@@ -53,8 +53,9 @@ def _vosk():
 
 needs_model = pytest.mark.skipif(not (MODEL.exists() and _vosk()),
                                  reason=f"needs vosk and the model at {MODEL} (POCKET_VOSK_MODEL)")
-needs_owner = pytest.mark.skipif(not (OWNER / "results.jsonl").exists(),
-                                 reason=f"the owner's gate clips are not at {OWNER} (POCKET_OWNER_CLIPS)")
+# Never a quiet skip (owner, 2026-12-05): tests/owner_clips.py fails these on the Jetson
+# without the clips, and a skip anywhere else ends the run with a banner.
+needs_owner = pytest.mark.usefixtures("owner_clips")
 
 
 @pytest.fixture(scope="module")
@@ -231,7 +232,7 @@ def test_typed_text_cannot_be_misheard_so_it_does_not_ask():
 # ── the owner's clips ───────────────────────────────────────────────────────
 
 @pytest.fixture(scope="module")
-def owner_rows(hearing):
+def owner_rows(hearing, owner_clips):      # checked first: no quiet skip
     """The owner's clips decoded once per run (each pass takes about 12 s)."""
     return _owner_rows(hearing)
 
