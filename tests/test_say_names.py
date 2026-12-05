@@ -74,9 +74,10 @@ def test_block_2_by_ear():
     Pocket speaks tranexamic acid. Keep my signed hearing lines for 29, 32 and 39"."""
     assert {w: NAMES[w] for w in ("lidocaine", "naloxone", "olanzapine", "pralidoxime", "atropen",
                                   "asa", "tranexamic acid")} == {
-        "lidocaine": "lˈaɪdəkˌeɪn", "naloxone": "nælˈɑːksˌoʊn", "olanzapine": "oʊlˈænzəpˌiːn",
+        "lidocaine": "lˈaɪdoʊkˌeɪn", "naloxone": "nælˈɑːksˌoʊn", "olanzapine": "oʊlˈænzəpˌiːn",
         "pralidoxime": "pɹəlˌɪdˈɑːksˌiːm", "atropen": "ˈætɹəpˌɛn", "asa": "ˌeɪ ˌɛs ˈeɪ",
         "tranexamic acid": "tˌiː ˌɛks ˈeɪ"}
+    assert NAMES["cyanokit"] == "sˈaɪænoʊkˌɪt"    # block 3: "SYE-an-oh-kit"
     assert NAMES["norepinephrine"] == "nˌɔːɹˌɛpɪnˈɛfɹɪn"           # "to match epinephrine"
     hearing = {(w, p) for w, p, _, _ in signed_rows()}
     assert ("pralidoxime", "P R AE L IH D AA K S IY M") in hearing
