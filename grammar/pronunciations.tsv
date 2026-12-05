@@ -1,8 +1,10 @@
 # Pronunciations for Pocket's hearing model. Ruled content (owner): change only with the owner's reading.
 # Signed by the owner, Andrew Azelton, 2026-12-01: all 37 words read, as listed here.
+# Signed by the owner, Andrew Azelton, 2026-12-05: the readings ruled by ear on 2026-12-03 and 2026-12-05, as replayed.
 # Added on the owner's reading, 2026-12-03 (say_all block 1): acetaminophen, adenosine, buprenorphine, diltiazem, epinephrine, glucagon.
 # Added on the owner's reading, 2026-12-05 (say_all block 2): lidocaine, naloxone, olanzapine. Also epinephrine's second reading, ep-ih-NEF-reen, for hearing only.
 # 2026-12-05 (owner, block 3): fent taken out of Pocket; glucagen also said with "gon"; cardizem added. Lidocaine LY-doh-kayn only (LY-duh-kayn dropped); cyanokit also SYE-an-oh-kit.
+# Diltiazem also dil-TEE-uh-zem, for hearing only (owner, 2026-12-05).
 # Columns (tab-separated): word, phones (CMU, no stress), sounds like (made from the phones by
 # python3 -m model.lexicon respell; never typed), read. A word listed here loses every dictionary
 # pronunciation and has only these lines; two lines for one word: said both ways.
@@ -25,6 +27,7 @@ cyanokit	S AY AE N AH K IH T	sy-a-nuh-kiht	owner 2026-12-01
 cyanokit	S AY AE N OW K IH T	sy-a-noh-kiht	owner 2026-12-05
 decadron	D EH K AH D R AA N	deh-kuh-drahn	owner 2026-12-01
 diltiazem	D IH L T AY AH Z EH M	dihl-ty-uh-zehm	owner 2026-12-03
+diltiazem	D IH L T IY AH Z EH M	dihl-tee-uh-zehm	owner 2026-12-05
 diphenhydramine	D AY F EH N HH AY D R AH M IY N	dy-fehn-hy-druh-meen	owner 2026-12-01
 droperidol	D R OW P EH R IH D AA L	droh-peh-rih-dahl	owner 2026-12-01
 epi	EH P IY	eh-pee	owner 2026-12-01
