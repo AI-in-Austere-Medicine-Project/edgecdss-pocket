@@ -1,13 +1,13 @@
 {
- "grammar_sha256": "2d297fc07f832488df0d02d2030154d81b51837acb3befb6e6c985a09d34ddb0",
+ "grammar_sha256": "6e1daecbd9740add15675bbc620b7be199a2c84e1be7a08eed6fa1707ac7f738",
  "voices": [
   "af_nicole",
   "am_liam",
   "bf_lily"
  ],
- "names": 86,
- "clips": 258,
- "heard": 252,
+ "names": 84,
+ "clips": 252,
+ "heard": 245,
  "heard_as_another_drug": 0,
  "rows": [
   {
@@ -242,7 +242,7 @@
    "heard_as": [
     "albuterol"
    ],
-   "turn": "No signed dose of albuterol for that."
+   "turn": "No signed dose of albuterol for als."
   },
   {
    "drug": "albuterol",
@@ -1469,8 +1469,8 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "fent",
-   "decoder": "spelled",
+   "heard": "fentanyl",
+   "decoder": "base",
    "heard_as": [
     "fentanyl"
    ],
@@ -1482,12 +1482,10 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "am_liam",
-   "heard": "fent",
-   "decoder": "spelled",
-   "heard_as": [
-    "fentanyl"
-   ],
-   "turn": "Weight?"
+   "heard": "thousand",
+   "decoder": "base",
+   "heard_as": [],
+   "turn": "Say the number again."
   },
   {
    "drug": "fentanyl",
@@ -1495,7 +1493,7 @@
    "primary": "fentanyl",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "fent",
+   "heard": "fentanyl",
    "decoder": "spelled",
    "heard_as": [
     "fentanyl"
@@ -1508,7 +1506,7 @@
    "primary": "glucagon",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "glucagon",
+   "heard": "glucagen",
    "decoder": "spelled",
    "heard_as": [
     "glucagon"
@@ -1534,7 +1532,7 @@
    "primary": "glucagon",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "glucagon",
+   "heard": "glucagen",
    "decoder": "spelled",
    "heard_as": [
     "glucagon"
@@ -2011,7 +2009,7 @@
    "primary": "lidocaine",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "lidocaine",
+   "heard": "lignocaine",
    "decoder": "spelled",
    "heard_as": [
     "lidocaine"
@@ -2102,7 +2100,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "magnesium sulphate",
+   "heard": "magnesium sulfate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2115,7 +2113,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "am_liam",
-   "heard": "magnesium sulphate",
+   "heard": "magnesium sulfate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2128,7 +2126,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "magnesium sulphate",
+   "heard": "magnesium sulfate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2176,50 +2174,11 @@
   },
   {
    "drug": "magnesium sulfate",
-   "name": "magnesium sulphate",
-   "primary": "magnesium sulfate",
-   "asks": [],
-   "voice": "af_nicole",
-   "heard": "magnesium sulphate",
-   "decoder": "spelled",
-   "heard_as": [
-    "magnesium sulfate"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "magnesium sulfate",
-   "name": "magnesium sulphate",
-   "primary": "magnesium sulfate",
-   "asks": [],
-   "voice": "am_liam",
-   "heard": "magnesium sulphate",
-   "decoder": "spelled",
-   "heard_as": [
-    "magnesium sulfate"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "magnesium sulfate",
-   "name": "magnesium sulphate",
-   "primary": "magnesium sulfate",
-   "asks": [],
-   "voice": "bf_lily",
-   "heard": "magnesium sulphate",
-   "decoder": "spelled",
-   "heard_as": [
-    "magnesium sulfate"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "magnesium sulfate",
    "name": "mag sulfate",
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "mag sulphate",
+   "heard": "mag sulfate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2232,7 +2191,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "am_liam",
-   "heard": "mag sulphate",
+   "heard": "mag sulfate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"
@@ -2245,46 +2204,7 @@
    "primary": "magnesium sulfate",
    "asks": [],
    "voice": "bf_lily",
-   "heard": "mag sulphate",
-   "decoder": "spelled",
-   "heard_as": [
-    "magnesium sulfate"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "magnesium sulfate",
-   "name": "mag sulphate",
-   "primary": "magnesium sulfate",
-   "asks": [],
-   "voice": "af_nicole",
-   "heard": "mag sulphate",
-   "decoder": "spelled",
-   "heard_as": [
-    "magnesium sulfate"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "magnesium sulfate",
-   "name": "mag sulphate",
-   "primary": "magnesium sulfate",
-   "asks": [],
-   "voice": "am_liam",
-   "heard": "mag sulphate",
-   "decoder": "spelled",
-   "heard_as": [
-    "magnesium sulfate"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "magnesium sulfate",
-   "name": "mag sulphate",
-   "primary": "magnesium sulfate",
-   "asks": [],
-   "voice": "bf_lily",
-   "heard": "mag sulphate",
+   "heard": "mag sulfate",
    "decoder": "spelled",
    "heard_as": [
     "magnesium sulfate"

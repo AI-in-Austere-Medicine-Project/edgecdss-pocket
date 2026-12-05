@@ -27,7 +27,7 @@ def test_the_grammar_is_built_from_the_ems_set_and_every_signed_drug_can_be_said
     assert GRAMMAR["signed_drugs_not_sayable"] == []
     # 484 with the rebuilt model (2026-12-01: 59 names heard as themselves lost their spellings);
     # 738 before, 1,041 with both sets, 748 before the nine spellings went
-    assert len(GRAMMAR["words"]) == 484
+    assert len(GRAMMAR["words"]) == 482          # less "fent" and "sulphate" (owner, 2026-12-05)
 
 
 def test_no_word_only_a_retired_drug_used_is_in_the_grammar():
@@ -55,10 +55,11 @@ def test_a_signed_but_silent_drug_is_heard_and_says_it_cannot_say_its_dose():
 def test_the_dry_run_covers_the_ems_set_and_hears_no_drug_as_another():
     """Before, with both sets' grammar, the same 258 EMS clips: 246 heard, 0 as another drug.
     246 with the EMS grammar; 242 once the nine rule-breaking spellings were removed (owner
-    ruling, 2026-11-23): bicarb in all three voices and one diphenhydramine."""
+    ruling, 2026-11-23): bicarb in all three voices and one diphenhydramine. The rebuilt models:
+    252 of 258 (2026-12-01); 245 of 252 (2026-12-05, the sulphate names dropped)."""
     d = json.loads((ROOT / "voice" / "dryrun_drugs.json").read_text())
     assert {r["drug"] for r in d["rows"]} == VOCAB.signed
-    assert (d["names"], d["clips"]) == (86, 258)
+    assert (d["names"], d["clips"]) == (84, 252)          # less mag sulphate and magnesium sulphate (2026-12-05)
     assert d["heard"] >= 242 and d["heard_as_another_drug"] == 0
 
 
@@ -79,3 +80,16 @@ def test_every_indication_term_can_be_said():
     assert VOCAB.class_terms["phenobarbital overdose"] == "TCA / phenobarbital overdose, crush"
     assert VOCAB.class_terms["post intubation paralysis"] == "post-intubation paralysis"
     assert "crush" not in VOCAB.class_terms                  # one word: fentanyl's crush injury
+
+
+def test_fent_and_the_sulphate_spellings_are_gone():
+    """Owner, 2026-12-05: "fent: remove it from Pocket entirely, speech and hearing. Say
+    fentanyl in full." and "drop the sulphate spellings ... from the spoken and teach lists"."""
+    from engine.session import boot
+    from grammar.vocabulary import build
+    from engine.bank import BANK_DIR, load_bank
+    vocab = build(load_bank(BANK_DIR))
+    assert not {"fent", "mag sulphate", "magnesium sulphate"} & set(vocab.drug_terms)
+    assert not {"fent", "sulphate"} & set(GRAMMAR["words"])
+    assert vocab.signed_terms()["mag sulfate"] == ("magnesium sulfate",)
+    assert boot().handle("fent for pain in eighty kilos", spoken=True).kind == "unrecognised"
