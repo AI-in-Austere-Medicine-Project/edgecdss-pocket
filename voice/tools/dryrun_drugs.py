@@ -18,7 +18,7 @@ import wave
 
 from engine.bank import BANK_DIR, load_bank
 from engine.session import boot
-from grammar.vocabulary import MEDIC_NAMES, _say_term, build
+from grammar.vocabulary import MEDIC_NAMES, _say_term, build, REMOVED
 from voice import spoken
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -31,7 +31,7 @@ def names():
     groups = {}
     for e in bank.entries + bank.silent:
         groups.setdefault(e["drug"], [e["drug"]])
-        groups[e["drug"]] += [a for a in e["aliases"] if a not in groups[e["drug"]]]
+        groups[e["drug"]] += [a for a in e["aliases"] if a not in groups[e["drug"]] and a not in REMOVED]
     for said, generic in MEDIC_NAMES.items():
         if generic in groups:
             groups[generic].append(said)

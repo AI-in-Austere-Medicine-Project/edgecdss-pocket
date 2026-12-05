@@ -5,9 +5,9 @@
   "am_liam",
   "bf_lily"
  ],
- "names": 84,
- "clips": 252,
- "heard": 245,
+ "names": 83,
+ "clips": 249,
+ "heard": 243,
  "heard_as_another_drug": 0,
  "rows": [
   {
@@ -1453,43 +1453,6 @@
   {
    "drug": "fentanyl",
    "name": "fentanyl",
-   "primary": "fentanyl",
-   "asks": [],
-   "voice": "bf_lily",
-   "heard": "fentanyl",
-   "decoder": "spelled",
-   "heard_as": [
-    "fentanyl"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "fentanyl",
-   "name": "fent",
-   "primary": "fentanyl",
-   "asks": [],
-   "voice": "af_nicole",
-   "heard": "fentanyl",
-   "decoder": "base",
-   "heard_as": [
-    "fentanyl"
-   ],
-   "turn": "Weight?"
-  },
-  {
-   "drug": "fentanyl",
-   "name": "fent",
-   "primary": "fentanyl",
-   "asks": [],
-   "voice": "am_liam",
-   "heard": "thousand",
-   "decoder": "base",
-   "heard_as": [],
-   "turn": "Say the number again."
-  },
-  {
-   "drug": "fentanyl",
-   "name": "fent",
    "primary": "fentanyl",
    "asks": [],
    "voice": "bf_lily",
