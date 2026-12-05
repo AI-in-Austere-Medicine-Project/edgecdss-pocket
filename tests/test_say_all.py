@@ -58,7 +58,8 @@ def test_from_restarts_part_way():
 
 def test_the_list_shows_how_a_signed_name_sounds():
     assert say_all.sounds_like("atropine") == "a-troh-peen"
-    assert say_all.sounds_like("tranexamic acid") == "tra-nehk-sa-mihk acid"
+    assert say_all.sounds_like("tranexamic acid") == "tee ehks ay"          # owner, 2026-12-05
+    assert say_all.sounds_like("acetylsalicylic acid") == "uh-see-tuhl-sa-lih-sih-lihk acid"
     assert say_all.sounds_like("aspirin") == ""
 
 
