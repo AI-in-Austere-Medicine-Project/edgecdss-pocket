@@ -86,7 +86,8 @@ def test_an_indication_is_said_without_its_provider_group():
     s = boot()
     s.handle("epinephrine for anaphylaxis im child twenty kilos")
     t = s.handle("why")
-    assert "PROVIDERS" not in t.say.upper() and "Quote: Anaphylaxis | 0.01 mg/kg" in t.say
+    assert "PROVIDERS" not in t.text.upper() and "PROVIDERS" not in t.written.upper()
+    assert "Quote: Anaphylaxis | 0.01 mg/kg" in t.written
     from engine.session import said_indication
     assert said_indication("Anaphylaxis — ALS providers (infusion)") == "Anaphylaxis (infusion)"
     assert said_indication("Anaphylaxis — BLS providers") == "Anaphylaxis"

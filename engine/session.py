@@ -303,7 +303,21 @@ def caution_lines(e: dict, volume: bool, conditions=None) -> list:
     return cautions + out if conditions is None else out + cautions
 
 
+def why_said(e: dict) -> str:
+    """What "why" says (owner, 2026-12-05): the document and the page only, "Medication
+    Formulary, page thirty-six."; the signed cautions follow. No codes, dates, "page 1 of 3"
+    or table cells: those stay in why_text, shown and logged."""
+    document = e["source"].split(" — ")[0]
+    if "Medication Formulary" in document:          # the served set: one document
+        document = "Medication Formulary"
+    document = re.sub(r"\s*\([^)]*\)|,?\s*\d{4}-\d\d-\d\d|\s+v\d+(?:\.\d+)*", "", document).strip(" ,")
+    if e["page"] is None:
+        return f"{document}."
+    return f"{document}, page {words.number_words(str(e['page']))}."
+
+
 def why_text(e: dict) -> str:
+    """The full source line, as shown on a screen and written to the log."""
     parts = [f"Source: {e['source']}."]
     if e["page"] is not None:
         parts.append(f"Page {words.number_words(str(e['page']))}.")
@@ -324,7 +338,7 @@ def _said(turn: Turn) -> Turn:
         step = _say_menu
     return dataclasses.replace(turn, say=words.say_routes(step(turn.say)),
                                after=[words.say_routes(a) for a in turn.after],
-                               written=turn.say, written_after=list(turn.after))
+                               written=turn.data.get("written", turn.say), written_after=list(turn.after))
 
 
 def _say_menu(text: str) -> str:
@@ -610,7 +624,8 @@ class Session:
             if not entry:
                 return Turn("control", "No dose to explain.")
             volume = self._last_volume and not self._pending
-            return Turn("why", why_text(entry), caution_lines(entry, volume))
+            return Turn("why", why_said(entry), caution_lines(entry, volume),
+                        data={"written": why_text(entry)})
         if word == "log":
             return Turn("control", f"{words.sentence(words.num(self._logged))} doses logged.")
         return Turn("control", "Battery is not read on the bench.")
