@@ -247,7 +247,7 @@ def test_quotes_under_why_are_word_for_word():
     for e in BANK.entries:
         if e["quote"] and re.search(r"(?i)ml", e["quote"]):
             before, *_ = _dose_and_why_no_gate(e)
-            assert words.say_routes(e["quote"]) in before.say, key(e)   # routes as said
+            assert e["quote"] in before.written, key(e)   # shown and logged; not said (owner, 2026-12-05)
 
 
 def test_with_a_volume_the_signed_caution_is_spoken_whole(s):
