@@ -1,7 +1,7 @@
 # Pronunciations for Pocket's hearing model. Ruled content (owner): change only with the owner's reading.
 # Signed by the owner, Andrew Azelton, 2026-12-01: all 37 words read, as listed here.
 # Added on the owner's reading, 2026-12-03 (say_all block 1): acetaminophen, adenosine, buprenorphine, diltiazem, epinephrine, glucagon.
-# Added on the owner's reading, 2026-12-05 (say_all block 2): lidocaine, naloxone, olanzapine.
+# Added on the owner's reading, 2026-12-05 (say_all block 2): lidocaine, naloxone, olanzapine. Also epinephrine's second reading, ep-ih-NEF-reen, for hearing only.
 # Columns (tab-separated): word, phones (CMU, no stress), sounds like (made from the phones by
 # python3 -m model.lexicon respell; never typed), read. A word listed here loses every dictionary
 # pronunciation and has only these lines; two lines for one word: said both ways.
@@ -26,6 +26,7 @@ diphenhydramine	D AY F EH N HH AY D R AH M IY N	dy-fehn-hy-druh-meen	owner 2026-
 droperidol	D R OW P EH R IH D AA L	droh-peh-rih-dahl	owner 2026-12-01
 epi	EH P IY	eh-pee	owner 2026-12-01
 epinephrine	EH P IH N EH F R IH N	eh-pih-neh-frihn	owner 2026-12-03
+epinephrine	EH P IH N EH F R IY N	eh-pih-neh-freen	owner 2026-12-05
 fent	F EH N T	fehnt	owner 2026-12-01
 fentanyl	F EH N T AH N IH L	fehn-tuh-nihl	owner 2026-12-01
 fentanyl	F EH N T N IH L	fehnt-nihl	owner 2026-12-01
