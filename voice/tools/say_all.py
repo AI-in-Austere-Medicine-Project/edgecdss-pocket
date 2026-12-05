@@ -11,6 +11,9 @@ and the command words; then the names it knows but has no signed dose for (said 
 dose for morphine.", when typed or when a procedure step names one).
 A name in grammar/spoken_names.tsv is said from its phones (voice/say_names.py), as Pocket
 says it; the list shows them as "sounds like". The same list, with what is shown and what is said, is printed.
+The owner's listening pass covers 1 to 116, the names Pocket can dose and the routes,
+procedures and commands; 117 on keep Piper's reading until the owner hears one wrong in use
+(owner, 2026-12-05).
 The numbers do not move while the bank, the vocabulary and the spoken forms stay the
 same, so "7, 12" means the same words the next time.
 """

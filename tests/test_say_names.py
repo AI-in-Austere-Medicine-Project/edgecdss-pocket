@@ -77,6 +77,7 @@ def test_block_2_by_ear():
         "lidocaine": "lˈaɪdəkˌeɪn", "naloxone": "nælˈɑːksˌoʊn", "olanzapine": "oʊlˈænzəpˌiːn",
         "pralidoxime": "pɹəlˌɪdˈɑːksˌiːm", "atropen": "ˈætɹəpˌɛn", "asa": "ˌeɪ ˌɛs ˈeɪ",
         "tranexamic acid": "tˌiː ˌɛks ˈeɪ"}
+    assert NAMES["norepinephrine"] == "nˌɔːɹˌɛpɪnˈɛfɹɪn"           # "to match epinephrine"
     hearing = {(w, p) for w, p, _, _ in signed_rows()}
     assert ("pralidoxime", "P R AE L IH D AA K S IY M") in hearing
     assert ("atropen", "AE T R OW P EH N") in hearing
