@@ -5,7 +5,8 @@ on it."
 docs/FILE_MAP.md names every file git tracks, and nothing that is not there, so the map
 cannot drift as files are added or moved. A row names a file relative to the folder its
 heading names; a row such as `fixtures/clips/confirm/kokoro__*.wav` (30 files) stands for
-that many files.
+that many files. A row such as `log/*.md` (any number of files) stands for every file it
+matches, so adding one (a work-order entry) needs no change to the map.
 """
 import fnmatch
 import pathlib
@@ -16,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MAP = ROOT / "docs" / "FILE_MAP.md"
 MADE_BY = re.compile(r"\b(hand|generated|unused)\b")
 USED_BY = re.compile(r"\b[SIWTH]\b|unused|everything")
+ANY = -1                                           # a row for "any number of files"
 
 
 def tracked() -> set:
@@ -33,10 +35,11 @@ def rows() -> list:
             continue
         if line.startswith("## "):
             folder = None                             # a section that is not a folder
-        cell = re.match(r"\| `([^`]+)`( \((\d+) files\))? \|(.*)", line)
+        cell = re.match(r"\| `([^`]+)`( \((\d+|any number of) files\))? \|(.*)", line)
         if cell and folder is not None:
             cells = [c.strip() for c in cell.group(4).split("|")]
-            out.append((folder + cell.group(1), int(cell.group(3)) if cell.group(3) else None, cells))
+            n = cell.group(3)
+            out.append((folder + cell.group(1), None if n is None else ANY if not n.isdigit() else int(n), cells))
     return out
 
 
@@ -48,7 +51,7 @@ def test_every_tracked_file_is_on_the_map_and_every_row_is_a_file():
             named.add(path)
         else:
             hits = {f for f in files if fnmatch.fnmatchcase(f, path)}
-            assert len(hits) == count, f"{path}: the map says {count} files, the repo has {len(hits)}"
+            assert count == ANY or len(hits) == count, f"{path}: the map says {count} files, the repo has {len(hits)}"
             named |= hits
     missing = sorted(files - named)
     assert not missing, f"not on docs/FILE_MAP.md: {missing}"
