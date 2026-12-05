@@ -2,7 +2,7 @@
 # Signed by the owner, Andrew Azelton, 2026-12-01: all 37 words read, as listed here.
 # Added on the owner's reading, 2026-12-03 (say_all block 1): acetaminophen, adenosine, buprenorphine, diltiazem, epinephrine, glucagon.
 # Added on the owner's reading, 2026-12-05 (say_all block 2): lidocaine, naloxone, olanzapine. Also epinephrine's second reading, ep-ih-NEF-reen, for hearing only.
-# 2026-12-05 (owner, block 3): fent taken out of Pocket; glucagen also said with "gon"; cardizem added.
+# 2026-12-05 (owner, block 3): fent taken out of Pocket; glucagen also said with "gon"; cardizem added. Lidocaine LY-doh-kayn first (LY-duh-kayn kept); cyanokit also SYE-an-oh-kit.
 # Columns (tab-separated): word, phones (CMU, no stress), sounds like (made from the phones by
 # python3 -m model.lexicon respell; never typed), read. A word listed here loses every dictionary
 # pronunciation and has only these lines; two lines for one word: said both ways.
@@ -22,6 +22,7 @@ buprenorphine	B Y UW P R EH N AO R F IY N	byoo-preh-nawr-feen	owner 2026-12-03
 cardizem	K AA R D IH Z EH M	kahr-dih-zehm	owner 2026-12-05
 cordarone	K AO R D ER OW N	kawr-der-ohn	owner 2026-12-01
 cyanokit	S AY AE N AH K IH T	sy-a-nuh-kiht	owner 2026-12-01
+cyanokit	S AY AE N OW K IH T	sy-a-noh-kiht	owner 2026-12-05
 decadron	D EH K AH D R AA N	deh-kuh-drahn	owner 2026-12-01
 diltiazem	D IH L T AY AH Z EH M	dihl-ty-uh-zehm	owner 2026-12-03
 diphenhydramine	D AY F EH N HH AY D R AH M IY N	dy-fehn-hy-druh-meen	owner 2026-12-01
@@ -40,6 +41,7 @@ ipratropium	IH P R AH T R OW P IY AH M	ih-pruh-troh-pee-uhm	owner 2026-12-01
 ketalar	K EH T AH L AA R	keh-tuh-lahr	owner 2026-12-01
 levophed	L IY V OW F EH D	lee-voh-fehd	owner 2026-12-01
 levophed	L EH V OW F EH D	leh-voh-fehd	owner 2026-12-01
+lidocaine	L AY D OW K EY N	ly-doh-kayn	owner 2026-12-05
 lidocaine	L AY D AH K EY N	ly-duh-kayn	owner 2026-12-05
 lignocaine	L IH G N AH K EY N	lihg-nuh-kayn	owner 2026-12-01
 midaz	M IH D AE Z	mih-daz	owner 2026-12-01
