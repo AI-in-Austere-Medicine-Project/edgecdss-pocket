@@ -6,6 +6,8 @@ pauses and the sentence breaks cannot change. Piper's own [[phonemes]] in the te
 tried: they drop the punctuation after a name and change the words beside it.
 
 The text itself is never touched, so the screen and the log keep the written name.
+A listed name may be two words ("tranexamic acid", said "T X A", owner 2026-12-05), and
+"|" in its phones is the break between spoken words.
 """
 import pathlib
 import re
@@ -31,7 +33,9 @@ def rows(path=TSV) -> list:
 def ipa(phones: str) -> str:
     out = []
     for p in phones.split():
-        if p[-1] in _STRESS:
+        if p == "|":                                # between the words of a name said as letters
+            out.append(" ")
+        elif p[-1] in _STRESS:
             v, s = p[:-1], p[-1]
             out.append(_STRESS[s] + (_UNSTRESSED.get(v, _IPA[v]) if s == "0" else _IPA[v]))
         else:

@@ -22,18 +22,30 @@ NAMES = {w: say_names.ipa(p) for w, p, *_ in ROWS}
 
 
 def test_every_signed_word_is_spoken_as_its_first_signed_line():
-    first = {}
+    """Unless the owner ruled it by ear since: the voice only (versed 2026-12-03; pralidoxime,
+    atropen 2026-12-05: "Keep my signed hearing lines ... these changes are for speech only")."""
+    signed = {}
     for w, phones, _, _ in signed_rows():
-        first.setdefault(w, phones)
-    spoken = {w: re.sub(r"\d", "", p) for w, p, *_ in ROWS}
-    assert {w: spoken.get(w) for w in first} == first
-    assert len(ROWS) == len(spoken)
+        signed.setdefault(w, []).append(phones)
+    spoken = {w: (re.sub(r"\d", "", p), source) for w, p, source, _ in ROWS}
+    assert len(ROWS) == len(spoken) and set(signed) <= set(spoken)
+    for w, lines in signed.items():
+        said_as, source = spoken[w]
+        assert source.startswith("by ear") or said_as == lines[0], w
+
+
+def test_midazolam_is_said_versed_and_written_midazolam():
+    """Owner, 2026-12-03: "change it to simple versed (ver-said)"."""
+    assert NAMES["midazolam"] == NAMES["versed"] == "vɚsˈɛd"
+    turn = boot().handle("midazolam for fever iv eighty kilos", spoken=True)
+    assert turn.written_text == turn.text == "No signed dose of midazolam for fever."
 
 
 def test_every_line_is_well_formed_and_says_where_it_came_from():
     for w, phones, source, stress in ROWS:
-        assert w.isalpha() and w == w.lower()
-        ps = phones.split()
+        assert all(part.isalpha() for part in w.split(" ")) and w == w.lower()
+        ps = [p for p in phones.split() if p != "|"]
+        assert not phones.startswith("|") and not phones.endswith("|") and "| |" not in phones, w
         assert all(p.rstrip("012") in PHONES for p in ps), w
         assert all((p[-1] in "012") == (p.rstrip("012") in VOWELS) for p in ps), w
         assert sum(p.endswith("1") for p in ps) == 1, w              # one main stress
@@ -43,7 +55,7 @@ def test_every_line_is_well_formed_and_says_where_it_came_from():
 
 def test_the_phones_as_the_voice_s_symbols():
     assert NAMES["ketalar"] == "kˈɛtəlˌɑːɹ"
-    assert NAMES["versed"] == "vɚsˈeɪd"
+    assert NAMES["versed"] == "vɚsˈɛd"
     assert NAMES["atropine"] == "ˈætɹoʊpˌiːn"
 
 
@@ -55,6 +67,27 @@ def test_the_owner_s_readings_by_ear():
         "acetaminophen": "əsˌiːtəmˈɪnəfɛn", "adenosine": "ədˈɛnəsˌiːn",
         "buprenorphine": "bjˌuːpɹɛnˈɔːɹfˌiːn", "diltiazem": "dɪltˈaɪəzˌɛm",
         "epinephrine": "ˌɛpɪnˈɛfɹɪn", "glucagon": "ɡlˈuːkəɡˌɑːn"}
+
+
+def test_block_2_by_ear():
+    """Owner, 2026-12-05: "21A 24B 27A 29B 39A 38A. 32: say the letters "T X A" whenever
+    Pocket speaks tranexamic acid. Keep my signed hearing lines for 29, 32 and 39"."""
+    assert {w: NAMES[w] for w in ("lidocaine", "naloxone", "olanzapine", "pralidoxime", "atropen",
+                                  "asa", "tranexamic acid")} == {
+        "lidocaine": "lˈaɪdəkˌeɪn", "naloxone": "nælˈɑːksˌoʊn", "olanzapine": "oʊlˈænzəpˌiːn",
+        "pralidoxime": "pɹəlˌɪdˈɑːksˌiːm", "atropen": "ˈætɹəpˌɛn", "asa": "ˌeɪ ˌɛs ˈeɪ",
+        "tranexamic acid": "tˌiː ˌɛks ˈeɪ"}
+    hearing = {(w, p) for w, p, _, _ in signed_rows()}
+    assert ("pralidoxime", "P R AE L IH D AA K S IY M") in hearing
+    assert ("atropen", "AE T R OW P EH N") in hearing
+    assert ("tranexamic", "T R AE N EH K S AE M IH K") in hearing
+
+
+def test_tranexamic_acid_is_said_t_x_a_and_written_out():
+    assert said("tranexamic acid, eye vee. tranexamic.", {"tranexamic acid": "T X A", "tranexamic": "TRX"}) \
+        == ["T X A, eye vee.", "TRX."]
+    turn = boot().handle("txa iv eighty kilos", spoken=True)
+    assert turn.text.startswith("Tranexamic acid, ")
 
 
 class Voice:
@@ -104,13 +137,17 @@ def test_in_piper_every_name_is_the_owner_s_and_nothing_else_moves(piper):
         for w, want in NAMES.items():
             for frame in FRAMES:
                 for text in (frame.format(w), frame.format(w.capitalize())):
-                    old, new = (" | ".join("".join(s) for s in f(text)).split() for f in (plain, piper.phonemize))
+                    old, new = (" | ".join("".join(s) for s in f(text)) for f in (plain, piper.phonemize))
+                    if " " in want:                  # a name said as letters: one span, all of it
+                        assert want in new and new.replace(want, "N", 1).count(" ") == old.count(" ") - w.count(" "), (text, new)
+                        continue
+                    old, new = old.split(), new.split()
                     changed = [(a, b) for a, b in zip(old, new) if a != b]
                     assert len(old) == len(new) and len(changed) <= 1, (text, changed)
                     assert any(x.strip(".,?") == want for x in new), (text, new)
         both = "".join(sum(piper.phonemize("Epinephrine or norepinephrine?"), []))
         assert both.split()[0] == NAMES["epinephrine"] and both.split()[-1] == NAMES["norepinephrine"] + "?"
-        assert "ˈætɹoʊpˌɛn" in "".join(sum(piper.phonemize("Adult, eye em (AtroPen), page two."), []))
+        assert NAMES["atropen"] in "".join(sum(piper.phonemize("Adult, eye em (AtroPen), page two."), []))
         # routes, numbers, units, procedures and commands: exactly as before
         for n, group, _, spoken in say_all.items():
             if group in ("route", "procedure", "command"):

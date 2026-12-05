@@ -56,11 +56,15 @@ def items(bank_dir=None) -> list:
 
 
 def sounds_like(said: str) -> str:
-    """The name with each word of grammar/spoken_names.tsv respelled from its phones; "" if none."""
-    table = {w: respell(re.sub(r"\d", "", p)) for w, p, *_ in say_names.rows()}
-    if not set(said.lower().split()) & set(table):
-        return ""
-    return " ".join(table.get(w, w) for w in said.lower().split())
+    """The name with each name of grammar/spoken_names.tsv respelled from its phones (a
+    two-word name first; a name said as letters, letter by letter); "" if none."""
+    table = {w: " ".join(respell(re.sub(r"\d", "", part)) for part in p.split("|"))
+             for w, p, *_ in say_names.rows()}
+    out, hit = said.lower(), False
+    for w in sorted(table, key=len, reverse=True):
+        new = re.sub(rf"(?<![a-z\x00]){re.escape(w)}(?![a-z\x00])", lambda m: "\x00" + table[w] + "\x00", out)
+        hit, out = hit or new != out, new
+    return out.replace("\x00", "") if hit else ""
 
 
 def run(speaker, rows, pause=1.5, sleep=time.sleep, print=print) -> None:
