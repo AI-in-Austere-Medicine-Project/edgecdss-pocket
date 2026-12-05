@@ -1,6 +1,7 @@
 # Pronunciations for Pocket's hearing model. Ruled content (owner): change only with the owner's reading.
 # Signed by the owner, Andrew Azelton, 2026-12-01: all 37 words read, as listed here.
 # Added on the owner's reading, 2026-12-03 (say_all block 1): acetaminophen, adenosine, buprenorphine, diltiazem, epinephrine, glucagon.
+# Added on the owner's reading, 2026-12-05 (say_all block 2): lidocaine, naloxone, olanzapine.
 # Columns (tab-separated): word, phones (CMU, no stress), sounds like (made from the phones by
 # python3 -m model.lexicon respell; never typed), read. A word listed here loses every dictionary
 # pronunciation and has only these lines; two lines for one word: said both ways.
@@ -36,12 +37,15 @@ ipratropium	IH P R AH T R OW P IY AH M	ih-pruh-troh-pee-uhm	owner 2026-12-01
 ketalar	K EH T AH L AA R	keh-tuh-lahr	owner 2026-12-01
 levophed	L IY V OW F EH D	lee-voh-fehd	owner 2026-12-01
 levophed	L EH V OW F EH D	leh-voh-fehd	owner 2026-12-01
+lidocaine	L AY D AH K EY N	ly-duh-kayn	owner 2026-12-05
 lignocaine	L IH G N AH K EY N	lihg-nuh-kayn	owner 2026-12-01
 midaz	M IH D AE Z	mih-daz	owner 2026-12-01
+naloxone	N AE L AA K S OW N	na-lahk-sohn	owner 2026-12-05
 narcan	N AA R K AE N	nahr-kan	owner 2026-12-01
 norepi	N AO R EH P IY	naw-reh-pee	owner 2026-12-01
 norepinephrine	N AO R EH P AH N EH F R IH N	naw-reh-puh-neh-frihn	owner 2026-12-01
 norepinephrine	N AO R EH P IH N EH F R IY N	naw-reh-pih-neh-freen	owner 2026-12-01
+olanzapine	OW L AE N Z AH P IY N	oh-lan-zuh-peen	owner 2026-12-05
 ondansetron	AA N D AE N S EH T R AA N	ahn-dan-seh-trahn	owner 2026-12-01
 pralidoxime	P R AE L IH D AA K S IY M	pra-lih-dahk-seem	owner 2026-12-01
 protopam	P R OW T AH P AE M	proh-tuh-pam	owner 2026-12-01
