@@ -2,22 +2,28 @@
 that sound wrong (owner, 2026-11-21).
 
   sudo systemctl stop pocket          # the session holds the speaker and its button
-  ~/pocket-venv/bin/python -m voice.tools.say_all [--from N] [--only 3,7,12] [--pause S]
+  ~/pocket-venv/bin/python -m voice.tools.say_all [--from N] [--to N] [--only 3,7,12] [--pause S]
   sudo systemctl start pocket
 
 Says "Number N." then the word, as Pocket says it in its answers: the drug names (each
 signed drug, and every other name it is asked for by), the routes, the procedure names
-and the command words. The same list, with what is shown and what is said, is printed.
+and the command words; then the names it knows but has no signed dose for (said in "No signed
+dose for morphine.", when typed or when a procedure step names one).
+A name in grammar/spoken_names.tsv is said from its phones (voice/say_names.py), as Pocket
+says it; the list shows them as "sounds like". The same list, with what is shown and what is said, is printed.
 The numbers do not move while the bank, the vocabulary and the spoken forms stay the
 same, so "7, 12" means the same words the next time.
 """
 import argparse
 import pathlib
+import re
 import time
 
 from engine import words
 from engine.bank import BANK_DIR, load_bank
 from grammar.vocabulary import CONTROLS, PROCEDURE_TITLES, build
+from model.lexicon import respell
+from voice import say_names
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -42,30 +48,48 @@ def items(bank_dir=None) -> list:
     rows.append(("procedure", "RSI", "R S I"))
     for c in CONTROLS:
         rows.append(("command", c, c))
+    listed = {r[2].lower() for r in rows}            # last, so the numbers above never move
+    unsigned = {words.say_name(t).lower() for t, g in vocab.drug_terms.items() if len(g) == 1}
+    unsigned |= {words.say_name(n["drug"]).lower() for n in bank.no_signed_dose}
+    rows += [("no signed dose", t, t) for t in sorted(unsigned - listed)]
     return [(i, *r) for i, r in enumerate(rows, 1)]
+
+
+def sounds_like(said: str) -> str:
+    """The name with each name of grammar/spoken_names.tsv respelled from its phones (a
+    two-word name first; a name said as letters, letter by letter); "" if none."""
+    table = {w: " ".join(respell(re.sub(r"\d", "", part)) for part in p.split("|"))
+             for w, p, *_ in say_names.rows()}
+    out, hit = said.lower(), False
+    for w in sorted(table, key=len, reverse=True):
+        new = re.sub(rf"(?<![a-z\x00]){re.escape(w)}(?![a-z\x00])", lambda m: "\x00" + table[w] + "\x00", out)
+        hit, out = hit or new != out, new
+    return out.replace("\x00", "") if hit else ""
 
 
 def run(speaker, rows, pause=1.5, sleep=time.sleep, print=print) -> None:
     for n, group, written, said in rows:
-        said = words.say_as(said)
-        print(f"{n:3d}. [{group}] {written}" + (f"  (said: {said})" if said != written else ""), flush=True)
+        like = sounds_like(said)
+        print(f"{n:3d}. [{group}] {written}" + (f"  (said: {said})" if said != written else "")
+              + (f"  (sounds like: {like})" if like else ""), flush=True)
         speaker.say(f"Number {words.num(n)}. {said}.")
         sleep(pause)
 
 
-def pick(rows, start=1, only=None) -> list:
+def pick(rows, start=1, only=None, to=None) -> list:
     keep = set(only) if only else None
-    return [r for r in rows if r[0] >= start and (keep is None or r[0] in keep)]
+    return [r for r in rows if r[0] >= start and (to is None or r[0] <= to) and (keep is None or r[0] in keep)]
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--from", dest="start", type=int, default=1)
+    ap.add_argument("--to", type=int, help="stop after this number")
     ap.add_argument("--only", help="numbers, comma separated: just these")
     ap.add_argument("--pause", type=float, default=1.5)
     ap.add_argument("--list", action="store_true", help="print the list, say nothing")
     a = ap.parse_args(argv)
-    rows = pick(items(), a.start, [int(x) for x in a.only.split(",")] if a.only else None)
+    rows = pick(items(), a.start, [int(x) for x in a.only.split(",")] if a.only else None, a.to)
     if a.list:
         run(_Silent(), rows, 0, sleep=lambda s: None)
         return

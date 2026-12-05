@@ -16,6 +16,8 @@ import struct
 import subprocess
 import time
 
+from voice import say_names
+
 OUT_RATE = 44100
 LEAD_S = 0.15          # silence first: a Bluetooth speaker that has gone idle drops the start
 BEEP = (880.0, 0.12)   # "speak now"
@@ -66,7 +68,7 @@ def tone(rate: int, freq: float, seconds: float) -> bytes:
 class Speaker:
     def __init__(self, onnx, device=None, headset=None):
         from piper import PiperVoice
-        self.voice = PiperVoice.load(str(onnx))
+        self.voice = say_names.install(PiperVoice.load(str(onnx)))   # names the owner's way
         self.rate = self.voice.config.sample_rate
         self.device = device or play_device(headset)
         self.out_rate, self.out_channels = out_format(self.device)

@@ -202,7 +202,7 @@ Every drug name, route, procedure name and command word, numbered and one at a t
     cd ~/edgecdss-pocket && ~/pocket-venv/bin/python -m voice.tools.say_all
     sudo systemctl start pocket
 
-`--only 7,12` says just those again, `--from 40` starts part way, and `--list` prints the list without speaking. A word that sounds wrong gets a spoken spelling in `engine/words.SAY_AS`: it changes only what is said, never what is shown or logged.
+`--only 7,12` says just those again, `--from 40` starts part way, and `--list` prints the list without speaking. `--from 21 --to 40` says one block. A name that sounds wrong gets its phones in `grammar/spoken_names.tsv` (`voice/say_names.py`): it changes only what is said, never what is shown or logged.
 
 ## Power-up and power-off (2026-11-21)
 
