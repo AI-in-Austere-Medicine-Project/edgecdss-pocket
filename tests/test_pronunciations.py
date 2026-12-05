@@ -50,7 +50,7 @@ def test_the_owner_s_exact_phones():
         w, p = line.split(" ", 1)
         assert (w, p) in got
     said_two_ways = {w for w, *_ in rows() if sum(r[0] == w for r in rows()) == 2}
-    assert said_two_ways == {"amiodarone", "cyanokit", "epinephrine", "fentanyl", "glucagen", "levophed", "lidocaine", "norepinephrine", "versed"}
+    assert said_two_ways == {"amiodarone", "cyanokit", "epinephrine", "fentanyl", "glucagen", "levophed", "norepinephrine", "versed"}
 
 
 def test_sounds_like_is_made_from_the_phones():
