@@ -413,9 +413,9 @@
   "zofran",
   "zyprexa"
  ],
- "model": "vosk-model-small-en-us-0.15-pocket-df8291dbfacc",
+ "model": "vosk-model-small-en-us-0.15-pocket-08194adc54f9",
  "model_am_sha256": "75370a0137f9daf8f469dedd7daa4513ae7a621f03240c6e512e2b50b656a7b6",
- "model_sha256": "df8291dbfacc836201c6cee610903a91a8674b7f20a27dc40e312891fb570328",
+ "model_sha256": "08194adc54f9b596867d79adc9cbe53048fa075c4380085d028fa416f94564d1",
  "not_in_model": [
   "anticonvulsant",
   "atro",
