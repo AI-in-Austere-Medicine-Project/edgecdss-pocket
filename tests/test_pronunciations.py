@@ -27,7 +27,7 @@ def test_the_file_is_fit_to_build_from():
 
 def test_the_signed_words_each_read_by_the_owner():
     assert {r[0] for r in rows()} == SIGNED | BY_EAR | BY_EAR_2
-    assert [r[1] for r in rows() if r[0] == "lidocaine"] == ["L AY D OW K EY N", "L AY D AH K EY N"]
+    assert [r[1] for r in rows() if r[0] == "lidocaine"] == ["L AY D OW K EY N"]     # owner: "drop the second lido"
     assert [r[1:] for r in rows() if r[0] == "cyanokit"][1] == (
         "S AY AE N OW K IH T", "sy-a-noh-kiht", "owner 2026-12-05")      # "hearing takes both readings"
     assert [r[1:] for r in rows() if r[0] == "glucagen"][1] == (
