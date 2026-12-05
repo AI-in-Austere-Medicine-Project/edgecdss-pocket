@@ -241,14 +241,16 @@ def test_g1_boot_says_pocket_ready_and_logs_the_set_the_full_version_and_hash():
 
 
 def test_g1_why_speaks_the_source_of_the_dose_just_given(s):
+    from engine.session import why_said
     play(s, "ketamine for agitation iv eighty kilos", "confirm")
     entry = next(e for e in ENTRIES if e["drug"] == "ketamine" and e["route"] == "IV"
                  and e["population"] == "adult" and e["indication_class"] == "agitation")
     why = s.handle("why")
     assert why.kind == "why"
-    assert entry["source"] in why.say
-    assert entry["signer"] in why.say
-    assert entry["date"] in why.say
+    assert entry["source"] in why.written                 # shown and logged in full
+    assert why.say == why_said(entry)                     # said: document and page (owner, 2026-12-05)
+    assert entry["signer"] in why.written                 # who signed: shown and logged, not said
+    assert entry["date"] in why.written and entry["date"] not in why.say   # no dates said
 
 
 def test_g1_why_works_at_the_read_back_and_does_not_lose_it(s):

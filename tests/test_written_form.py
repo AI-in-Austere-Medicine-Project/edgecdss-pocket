@@ -19,7 +19,12 @@ BARE = re.compile(r"(?<![A-Za-z])(IV|IM|IO|IN|PO|NEB)(?![A-Za-z])")
 def _forms(turn):
     assert turn.written_text == " ".join([turn.written, *turn.written_after])
     assert len(turn.written_after) == len(turn.after)
-    for written, said in zip([turn.written, *turn.written_after], [turn.say, *turn.after]):
+    pairs = list(zip([turn.written, *turn.written_after], [turn.say, *turn.after]))
+    if "written" in turn.data:  # "why" (and its repeat): shown: the full source line; said: document and page (owner, 2026-12-05)
+        assert not SPOKEN_ROUTE.search(turn.written) and turn.written.startswith("Source: ")
+        assert not BARE.search(turn.say) and turn.say == words.say_routes(turn.say)
+        pairs = pairs[1:]
+    for written, said in pairs:
         assert not SPOKEN_ROUTE.search(written), written     # on screen: letters
         assert not BARE.search(said), said                    # in the voice: words
         assert words.say_routes(written) == said, (written, said)
