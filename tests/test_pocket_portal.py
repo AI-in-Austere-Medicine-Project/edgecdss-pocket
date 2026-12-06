@@ -1,0 +1,111 @@
+"""The portal's one interface (owner, 2026-12-05, code clean-up PR C): "one small module the
+portal imports instead". The web page (pi-cloud-cdss /pocket and /pocket/teach) imports
+`pocket_portal` and nothing else of Pocket, so Pocket can rename or move its own files
+without breaking the page at its next pin. These tests pin what the module offers; changing
+it means changing the portal in step (bump API_VERSION).
+
+The teach page's drug names and Pocket's drug dry run come from one list here, so a name
+the owner took out ("fent") is left out once, not once in each repo.
+"""
+import inspect
+import json
+
+import pytest
+
+import pocket_portal as pp
+from engine.bank import BANK_DIR, PFC_RETIRED
+from voice.tools import dryrun_drugs, dryrun_words
+
+BANK = pp.load_bank(BANK_DIR)
+PROCS = pp.load_procedures(BANK_DIR, BANK)
+VOCAB = pp.vocabulary(BANK)
+
+API = {"API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures",
+       "session", "start_up_line", "vocabulary", "read", "drug_names", "words",
+       "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names"}
+
+
+def test_the_interface_is_exactly_what_the_portal_uses():
+    assert set(pp.__all__) == API
+    assert pp.API_VERSION == 1
+    assert all(hasattr(pp, n) for n in API)
+
+
+def test_the_signed_ems_list_loads_and_names_its_set():
+    assert BANK.set == "EMS" and len(BANK.entries) == 178
+
+
+def test_the_retired_pfc_list_is_refused():
+    with pytest.raises(pp.BankRefused):
+        pp.load_bank(PFC_RETIRED)
+
+
+def test_load_bank_takes_no_test_switch():
+    assert list(inspect.signature(pp.load_bank).parameters) == ["directory"]
+
+
+def test_a_session_answers_as_the_engine_does():
+    log = []
+    s = pp.session(BANK, log.append, PROCS)
+    t = s.handle("fentanyl for pain iv twenty kilos")
+    assert t.kind == "readback"
+    assert t.written_text == "Fentanyl, Pain management, IV, child, twenty kilos. Confirm?"
+    assert s.handle("rsi eighty kilos").kind == "step"         # the procedures are loaded
+    assert [r.get("event") for r in log] == ["boot"]
+
+
+def test_heard_text_asks_a_confused_pair_first():
+    s = pp.session(BANK, lambda r: None, PROCS)
+    assert s.handle("fentanyl for pain i n eighty kilos", spoken=True).written_text.startswith("IM or IN?")
+
+
+def test_the_start_up_line_logs_nothing():
+    log = []
+    assert pp.start_up_line(BANK, PROCS, log=log.append) == pp.session(BANK, lambda r: None, PROCS).announce.written_text
+    assert pp.start_up_line(BANK, PROCS).startswith("Pocket ready.")
+
+
+def test_read_is_what_the_parser_makes_of_heard_text():
+    assert [d.generics for d in pp.read("versed", VOCAB).drugs] == [("midazolam",)]
+    assert pp.read("i v", VOCAB).routes == {"IV"}
+
+
+def test_drug_names_leave_out_what_the_owner_took_out():
+    names = pp.drug_names(BANK)
+    assert "fent" not in {n["name"] for n in names}
+    fentanyl = [n["name"] for n in names if n["drug"] == "fentanyl"]
+    assert fentanyl[0] == "fentanyl"
+    assert all(n["primary"] == next(m["name"] for m in names if m["drug"] == n["drug"]) for n in names)
+
+
+def test_the_teach_page_and_the_dry_run_use_one_list():
+    assert [{k: r[k] for k in ("drug", "name", "primary")} for r in dryrun_drugs.names()] == pp.drug_names(BANK)
+    assert dryrun_words.words() == pp.words()
+
+
+def test_words_are_routes_procedures_and_commands():
+    kinds = {w["kind"] for w in pp.words()}
+    assert kinds == {"route", "procedure", "command"}
+    said = [w["word"] for w in pp.words()]
+    assert "iv" in said and "i v" not in said and "rsi" in said and "new patient" in said
+
+
+def test_dry_run_misses_are_the_committed_results():
+    missed = pp.dry_run_misses(VOCAB)
+    drugs = json.loads((pp.ROOT / "voice" / "dryrun_drugs.json").read_text())["rows"]
+    words = json.loads((pp.ROOT / "voice" / "dryrun_words.json").read_text())["rows"]
+    assert {r["word"] for r in words if not r.get("ok")} <= set(missed)
+    assert set(missed) <= {r["name"] for r in drugs} | {r["word"] for r in words}
+    assert all(why == "missed in Pocket's dry run" for why in missed.values())
+
+
+def test_the_grammar_file_is_the_committed_one():
+    g = json.loads(pp.grammar_file().read_text())
+    assert g["bank_hash"] == BANK.hash and g["model_sha256"]
+
+
+def test_every_function_says_what_it_gives():
+    for name in pp.__all__:
+        obj = getattr(pp, name)
+        if callable(obj):
+            assert (obj.__doc__ or "").strip(), name
