@@ -85,6 +85,7 @@ Kept unchanged; never loaded on the device or the web. Pocket refuses it unless 
 | `pocket-board.jpg` | Photo of the board, shown in the README. | hand (photo) | H (README) |
 | `LAYOUT_PROPOSAL.md` | The folder layout proposed for the **layout** items below (2026-12-06): six batches, each one PR of moves only, in order. Nothing moves until you approve. | hand | H |
 | `FILE_MAP.md` | This map. | hand | H, T (`test_file_map.py`) |
+| `MISPRINTS.md` | The 20 lines of the formulary that look like misprints (2026-12-06): what each page prints, what Pocket says instead, and the ruling or declared strength that decides it; drip rates on "why". | hand | H |
 | `NEXT_SIGNING.md` | ✍ Changes to the signed list that wait for the next time you sign it for another reason (nothing waiting; "fent" left the list on 2026-12-06). | hand | H, T (`test_next_signing.py`) |
 | `log/*.md` (any number of files) | ✍ **The work-order log from 2026-12-05 on:** one file per ruling or change, named by date, so PRs do not collide. Read in name order after the log in `WORK_ORDER.md`. | hand | H, T (`test_work_order_log.py`) |
 
@@ -218,6 +219,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_dose_rulings_read.py` | Your dose rulings of 2026-12-06 (signed): eight entries individually read (EMS-024 already was), each record holding your ruling and, where the table disagrees, its disagreement; nothing else in the list changed. | hand | T |
 | `test_dose_check_read.py` | The dose check (2026-12-06): the 17 entries you read are marked individually read, "fent" left the list in the same signing, and nothing else in any entry changed. | hand | T |
 | `test_infusion_volume.py` | An entry signed as an infusion (its printed route says "infusion", or it states a time) gives its volume above 60 mL, under its signed cap; dextrose says "as an infusion" (owner, 2026-12-06). Exactly six entries change: EMS-004, 050, 051, 052, 113, 114. | hand | T |
+| `test_misprints.py` | Pocket carries none of the 20 misprints: each answer pinned word for word; no dose line says a drip rate; the four cautions that state one on "why" pinned (EMS-015's waits for a ruling, xfail). | hand | T |
 | `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
 | `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
 | `test_pocket_portal.py` | The portal's one interface: exactly what it offers, that a session and the lists are the engine's own, and that the teach page and the dry runs use one name list ("fent" left out once). | hand | T |
