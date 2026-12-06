@@ -44,7 +44,7 @@ READ_LATER = {"EMS-130", "EMS-201"}
 READ_DOSE_CHECK = {"EMS-%03d" % n for n in (44, 45, 46, 62, 63, 86, 102, 132, 133, 134, 135,
                                             141, 165, 166, 167, 168)}
 # Dose rulings, owner 2026-12-06 (signed): read against the page (EMS-024 was already read).
-READ_DOSE_RULINGS = {"EMS-081", "EMS-131", "EMS-114", "EMS-199", "EMS-103", "EMS-104"}
+READ_DOSE_RULINGS = {"EMS-081", "EMS-131", "EMS-114", "EMS-199", "EMS-103", "EMS-104", "EMS-052"}
 NO_STRENGTH = {"calcium chloride", "magnesium sulfate", "pralidoxime", "olanzapine"}
 
 
@@ -78,11 +78,11 @@ def test_the_record_never_claims_an_item_was_individually_read_unless_it_was():
     read = {r["ems_id"] for r in _records() if r["review"] == READ}
     assert read == RULED_2026_11_12 | BATCH_1 | set(RULED_RULE_3) | READ_LATER | READ_DOSE_CHECK | READ_DOSE_RULINGS
     bulk = [r for r in _records() if r["review"] == BULK]
-    assert len(bulk) == 138 and BULK == "bulk-signed by owner without item review"
+    assert len(bulk) == 137 and BULK == "bulk-signed by owner without item review"
     for r in _records():
         assert r["signoff"] is True and r["signed_by"] == "Andrew Azelton" and r["signer"] == "clinician"
         assert r["date"] == ("2026-11-12" if r["ems_id"] in RULED_2026_11_12 else "2026-11-22")
-    assert MANIFEST["counts"]["individually_read"] == 68 and MANIFEST["counts"]["bulk_signed"] == 138
+    assert MANIFEST["counts"]["individually_read"] == 69 and MANIFEST["counts"]["bulk_signed"] == 137
 
 
 def test_the_bank_refuses_an_ems_entry_that_does_not_say_how_it_was_signed(tmp_path):
