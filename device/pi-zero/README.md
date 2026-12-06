@@ -1,7 +1,7 @@
 # Pi Zero 2 W scripts: not maintained
 
 The Raspberry Pi Zero 2 W was Pocket's first board and was dropped: at 415 MB it is below
-Pocket's memory floor ([docs/BOARDS.md](../../docs/BOARDS.md)). These two scripts set it up.
+Pocket's memory floor ([device/BOARDS.md](../BOARDS.md)). These two scripts set it up.
 They are kept for the record, not deleted (owner, 2026-12-05, clean-up PR B), and nothing
 runs them. The Radxa is set up by [`device/install.sh`](../install.sh) alone
 ([device/RADXA.md](../RADXA.md)).
