@@ -103,10 +103,6 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 | `indications.py` | **Which signed entries a spoken indication matches:** only a drug's own; anything else holds. Reads `grammar/indications.tsv`. | hand | S, W, T |
 | `procedures.py` | **Loads the signed procedures or refuses them.** A procedure loads only if wholly signed: every step present, every dose link exact, a child hold complete with line, owner, date and why. | hand | S, W, T |
 | `session.py` | **One patient conversation.** It asks the missing questions (weight, indication, route, which entry), refuses what is not signed, reads back, waits for "confirm", gives the dose, then the cautions you ruled are said. It also covers "why", "repeat", the home menu and help, stepping through RSI, the child hold, and leaving out PL/OLMC text. ✍ The lines it speaks that you worded (home line, help, holds) are written here. | hand | S, W, T |
-| `tests/PORTED.md` | What was ported from EdgeCDSS's tests and what was not. | hand | H |
-| `tests/test_contracts_ported.py` | EdgeCDSS's dose-arithmetic tests, ported with their cases and values. Runs on the retired PFC list. | hand | T |
-| `tests/test_pregate_ported.py` | EdgeCDSS's question-asking and hold tests, ported. | hand | T |
-| `tests/test_vials_ported.py` | EdgeCDSS's dose-to-mL tests, ported. | hand | T |
 
 ## `grammar/`: which words Pocket knows and how it reads them
 
@@ -148,9 +144,6 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 | `bench.py` | Plays the replay phrases through the hearing model and scores them (used for the 2026-11-11 gate on your voice). | hand | H (`device/RADXA.md`) |
 | `dryrun_drugs.json` | **Result of the drug-name hearing check:** every signed drug name said by three synthetic voices; heard 243 of 249 (83 names), none as another drug (242 of 258 on the shipped model). The teach page stars what was missed. | generated: `voice/tools/dryrun_drugs.py score` | W (teach page), T |
 | `dryrun_words.json` | **Result of the hearing check for routes, procedures and commands:** 116 of 123 heard (111 on the shipped model, where "no" was missed in every voice). The teach page stars what was missed. | generated: `voice/tools/dryrun_words.py score` | W (teach page), T |
-| `tests/__init__.py` | Empty; marks the folder as code. | hand | T |
-| `tests/test_sounds_like.py` | The sound-alike spellings follow your rules: only words the model knows, never a word the parser would read as something else. | hand | T |
-| `tests/test_spoken.py` | Hearing pieces that need no microphone or model: the letter joining and the grammar contents. | hand | T |
 
 ### `voice/tools/`: developer tools (not on the device's path)
 
@@ -171,6 +164,12 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 
 | File | What it checks | Made by | Used by |
 |---|---|---|---|
+| `ported/PORTED.md` | What was ported from EdgeCDSS's tests and what was not. | hand | H |
+| `ported/test_contracts_ported.py` | EdgeCDSS's dose-arithmetic tests, ported with their cases and values. Runs on the retired PFC list. | hand | T |
+| `ported/test_pregate_ported.py` | EdgeCDSS's question-asking and hold tests, ported. | hand | T |
+| `ported/test_vials_ported.py` | EdgeCDSS's dose-to-mL tests, ported. | hand | T |
+| `voice/test_sounds_like.py` | The sound-alike spellings follow your rules: only words the model knows, never a word the parser would read as something else. | hand | T |
+| `voice/test_spoken.py` | Hearing pieces that need no microphone or model: the letter joining and the grammar contents. | hand | T |
 | `test_acceptance.py` | The README's acceptance tests (A1, B1, C1, C2, E1, G1), typed. **(PFC)** | hand | T |
 | `test_admin_time.py` | The administration time is said with the dose ("…over five minutes"). | hand | T |
 | `test_adopted_model.py` | Pocket hears with the model built from your signed pronunciations: one entry names it, the grammar and the device use it, and a changed pronunciation file without a rebuild fails. | hand | T |
@@ -195,14 +194,12 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_kit_vial_pinned.py` | An entry pinned to a vial says milligrams only. | hand | T |
 | `test_model_fingerprint.py` | The Vosk model's fingerprint covers every file in its folder; the board's start-up, install.sh and the Pi Zero's setup_voice.sh refuse a grammar made for another model: "Hearing is for another model." | hand | T |
 | `test_one_list.py` | One drug list: no set switching, the PFC list refused. | hand | T |
-| `test_one_mil_syringe.py` | Under 0.5 mL: the nearest 0.01 mL and "Use a one mil syringe."; no dilution. | hand | T |
 | `test_pl_olmc_ignored.py` | Provider levels and OLMC are never said or used to hold a dose. | hand | T |
 | `test_reachable.py` | Every signed entry can be reached by spoken words alone, and the dose logged is that entry's. **(PFC)** | hand | T |
 | `test_pronunciations.py` | Your 46 signed pronunciations: each read by you, the sounds-like column made from the phones, an unread line refused; the build's inputs pinned and its graph keeps the closed list. | hand | T |
-| `test_readme.py` | The README's worked example is the engine's own output, word for word. | hand | T |
-| `test_readme_header.py` | The README opens with the shared project header. | hand | T |
+| `test_readme.py` | The README's worked example is the engine's own output, word for word. Also: the README opens with the shared project header (was `test_readme_header.py`). | hand | T |
 | `test_replay.py` | The replay phrases (`replay_corpus.json`) give exactly the expected answers. **(PFC)** | hand | T |
-| `test_rounding_labels.py` | Volumes rounded by band; strengths said as the label reads ("five hundred per ten"). | hand | T |
+| `test_rounding_labels.py` | Volumes rounded by band; strengths said as the label reads ("five hundred per ten"). Also: under 0.5 mL, the nearest 0.01 mL and "Use a one mil syringe."; no dilution (was `test_one_mil_syringe.py`). | hand | T |
 | `test_rsi_adult_fixed_doses.py` | RSI 6 and 6b: ketamine 200 mg, rocuronium 100 mg, no succinylcholine, original text kept. | hand | T |
 | `test_rsi_child_holds.py` | RSI holds whole for a child, by age, weight or "child". | hand | T |
 | `test_rsi_fixes.py` | Fixes from your typed RSI run: "80kg", "repeat", "start over", the failed-airway question. | hand | T |
@@ -277,12 +274,12 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
 7. `bank/retired/pfc/procedures.json` and `bank/ems/procedures.json` both carry the RSI steps. The EMS file names the retired one as its source (`steps_from`), so the retired folder is part of the signed steps' paper trail. **keep**.
 8. Two files say how names sound: `grammar/pronunciations.tsv` (hearing; it rebuilds the model) and `grammar/spoken_names.tsv` (speech only). A test holds each signed word's speech to its first signed reading; your by-ear lines may differ on purpose (pralidoxime, AtroPen, ASA, T X A, Versed). **keep** both; **layout** names them so the split is plain.
 9. The portal rebuilds Pocket's lists itself: the teach page groups drug names with Pocket's private `_say_term` and had to leave out "fent" on its own, and reads the dry-run files by path. So the "fent" exclusion was written twice (portal #236 and Pocket #52). **Done in C:** `pocket_portal.drug_names` and `pocket_portal.words` are the one list; the teach page and both dry runs use them, so "fent" is left out in one place. `pocket_portal.dry_run_misses` reads the dry-run results, so the portal no longer reads them by path.
-10. Small volumes are tested in both `test_one_mil_syringe.py` and `test_rounding_labels.py`. The README is tested by two files. **layout**.
+10. Small volumes are tested in both `test_one_mil_syringe.py` and `test_rounding_labels.py`. The README is tested by two files. **layout**. **Done in layout batch 2 (2026-12-06):** `test_one_mil_syringe.py` merged into `test_rounding_labels.py`, `test_readme_header.py` into `test_readme.py`, every test kept.
 
 **Confusingly named or placed**
 11. "Grammar" means three things: `grammar/` (the word list and phrase reader); `voice/grammar.py` (the program that builds the hearing list); and `grammar/vosk_grammar.json` (that program's output, which sits in the other folder and is also rewritten by `teach_spellings.py`). **layout**.
 12. "Device" means two things: `device/` (setting up the board) and `voice/device.py` (the push-to-talk loop). **layout**.
-13. Tests live in three folders (`engine/tests`, `tests`, `voice/tests`). Two files in `tests/` are not tests: `latency_typed.py` (a timer) and `fixtures/gen_edgecdss_golden.py` (a generator). **layout**.
+13. Tests live in three folders (`engine/tests`, `tests`, `voice/tests`). Two files in `tests/` are not tests: `latency_typed.py` (a timer) and `fixtures/gen_edgecdss_golden.py` (a generator). **layout**. **Done in layout batch 2 (2026-12-06), tests part:** `engine/tests` is now `tests/ported/` and `voice/tests` is `tests/voice/`; the two non-tests move to `tools/` with batch 3.
 14. Hearing results (`voice/dryrun_*.json`) sit beside the hearing code, while the tools that make them are in `voice/tools/`. `say_all.py`, your listening tool, is among the developer tools. **layout**.
 15. Board notes are split between `device/RADXA.md` and `docs/BOARDS.md`. The roadmap is at the top level, the work order and its log in `docs/`. **layout**. **Done in layout batch 1 (2026-12-06):** `docs/BOARDS.md` is now `device/BOARDS.md` and `ROADMAP.md` is `docs/ROADMAP.md`.
 16. `bank/ems/manifest.json` says it was `converted_by` "EdgeCDSS export_pocket_bank.py (EMS-TEST, 2026-11-15)", although the list is the signed EMS set, not the test list. **Done in B** (you approved, 2026-12-05): now "(EMS set, 2026-11-15)"; the bank and kit fingerprints are unchanged (`test_manifest_label.py`).

@@ -71,7 +71,7 @@ def test_the_pfc_bank_is_retired_unchanged_and_never_loaded():
 
 def test_no_code_on_the_device_loads_a_retired_bank():
     code = subprocess.run(["git", "grep", "-l", "-e", "retired_ok=True", "-e", "PFC_RETIRED", "--",
-                           "*.py", "*.sh", ":!tests", ":!voice/tests", ":!engine/tests"],
+                           "*.py", "*.sh", ":!tests"],
                           cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert code == ["engine/bank.py"]
 

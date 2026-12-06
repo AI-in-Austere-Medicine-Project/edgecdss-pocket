@@ -116,7 +116,7 @@ def target(say: str, vocab):
 
 
 class Rules:
-    """What a candidate may not be (the rules voice/tests/test_sounds_like.py pins)."""
+    """What a candidate may not be (the rules tests/voice/test_sounds_like.py pins)."""
 
     def __init__(self, vocab, known, sounds: dict, bank=None):
         self.vocab, self.known, self.sounds = vocab, known, sounds     # sounds: {spelling: token}
