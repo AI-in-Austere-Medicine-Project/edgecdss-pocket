@@ -60,6 +60,9 @@ def test_no_dose_or_other_signed_text_changed():
         e.pop("review", None), e.pop("review_note", None)
         if e["ems_id"] in RULED:
             e.pop("disagreement", None), e.pop("ruling", None)
+        if e["ems_id"] == "EMS-004":                       # adult-dose cap, owner rule 2026-12-06
+            e["cap"] = {"max_cumulative": None, "max_single": None}
+            e.pop("ruling", None)
         e["aliases"] = [a for a in e.get("aliases") or [] if a != "fent"]
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],

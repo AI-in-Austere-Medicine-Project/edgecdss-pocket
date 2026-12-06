@@ -80,6 +80,9 @@ def _rest() -> str:
         if e["ems_id"] in RULED:
             for k in ("review", "review_note", "disagreement", "ruling"):
                 e.pop(k, None)
+        if e["ems_id"] == "EMS-004":                       # adult-dose cap, tests/test_adult_dose_cap.py
+            e["cap"] = {"max_cumulative": None, "max_single": None}
+            e.pop("ruling", None)
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],
                       b["unsigned_left_out"], b["bank_version"], b["set"], b["notice"]],

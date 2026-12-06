@@ -31,7 +31,7 @@ def test_the_words():
 
 @pytest.mark.parametrize("kg, years", [(67, 14), (80, 15), (120, 17)])
 def test_above_the_adult_dose_the_child_gets_one_gram(kg, years):
-    assert _said(kg, years) == ("Acetaminophen one gram. Capped at the adult dose. One hundred mils of "
+    assert _said(kg, years) == ("Acetaminophen one thousand milligrams. Capped at the adult dose. One hundred mils of "
                                 "one gram per one hundred. Over ten minutes.")
 
 

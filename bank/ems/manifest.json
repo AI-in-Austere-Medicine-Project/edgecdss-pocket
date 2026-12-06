@@ -17,7 +17,7 @@
  "notice": "Research prototype, not for patient care.",
  "set": "EMS",
  "sha256": {
-  "bank.json": "5c27899947e956460f446e51707acdd2efe1138483942bc1a1d0b3998773b9d7",
+  "bank.json": "af3c4fd7735d1c39416bad6805c9f9990877bebbdeebb0239313af4ec14b9e7e",
   "kit.json": "dc2ba5a1885784334e9f4c11eca7369cea0d44e45dc535bb372ce570b6b28aff"
  },
  "signature": {
