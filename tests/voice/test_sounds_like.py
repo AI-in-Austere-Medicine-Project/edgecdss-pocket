@@ -17,7 +17,7 @@ BANK = load_bank(BANK_DIR)          # the one drug list, the EMS set (owner, 202
 VOCAB = build(BANK)
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
 GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
-DRYRUN = json.loads((ROOT / "voice" / "dryrun_drugs.json").read_text())
+DRYRUN = json.loads((ROOT / "results" / "dryrun_drugs.json").read_text())
 MEDIC_FORMS = {"narcan": "naloxone", "versed": "midazolam", "benadryl": "diphenhydramine",
                "zofran": "ondansetron", "txa": "tranexamic acid"}
 
@@ -91,7 +91,7 @@ def test_the_dry_run_is_of_this_grammar():
 
 
 # The synthetic dry run missed 6 of 183 clips (3 drugs, 3 medic forms, see
-# voice/dryrun_drugs.json). The owner made the medic's own voice the gate instead (phase 2):
+# results/dryrun_drugs.json). The owner made the medic's own voice the gate instead (phase 2):
 # these stay as written, expected to fail on this record, and turn red if they pass.
 SYNTHETIC_GATE = pytest.mark.xfail(strict=True, reason="synthetic dry run 242/258; the owner's voice is the gate")
 

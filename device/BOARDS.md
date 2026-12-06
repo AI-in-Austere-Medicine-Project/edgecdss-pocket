@@ -10,7 +10,7 @@
 The floor: Vosk listening, Piper loaded, and the engine resident together, with at least
 100 MB free (MemAvailable) on the board. The Zero 2 W does not reach it.
 
-Measured 2026-11-09 with `voice/tools/memprobe.py` on the Pi (Debian 13 trixie, Raspberry
+Measured 2026-11-09 with `tools/memprobe.py` on the Pi (Debian 13 trixie, Raspberry
 Pi OS kernel, Python 3.13, vosk 0.3.45, piper-tts 1.8.0). Everything is in one process, the
 same way the pocket runs. Audio was a recorded 16 kHz clip: the headset had not reconnected
 after a reboot, so the arecord capture process (a few MB) is not counted. Swap was zram

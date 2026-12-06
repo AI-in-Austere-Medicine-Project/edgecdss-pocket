@@ -2,7 +2,7 @@
  "note": "Pairs the owner's clips or the sound-alike checks confuse (owner, 2026-11-15, hearing fixes): hearing either one always asks \"X or Y?\" before the read-back. A pair is asked only while both are signed; a pair with an unsigned member is listed under resolved, with why.",
  "drugs": [
   {"pair": ["epinephrine", "norepinephrine"],
-   "source": "sound-alike check (voice/tools/make_spellings.py): adrenaline and noradrenaline were both heard as \"adrenalin\" (sounds_like.json shared_spellings_dropped)"}
+   "source": "sound-alike check (tools/make_spellings.py): adrenaline and noradrenaline were both heard as \"adrenalin\" (sounds_like.json shared_spellings_dropped)"}
  ],
  "routes": [
   {"pair": ["IM", "IN"], "terms": ["i m", "im", "i n", "in"],

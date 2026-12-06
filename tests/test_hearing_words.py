@@ -3,7 +3,7 @@ hearing check to routes and commands in a separate PR, so "no" and "in the vein"
 starred on the page").
 Measured: "no" is missed in every voice; "in the vein" is heard by its meaning (see below).
 
-voice/tools/dryrun_words.py does for every route, procedure and command what
+tools/dryrun_words.py does for every route, procedure and command what
 dryrun_drugs.py does for drug names: each said alone in the three held-out synthetic
 voices, decoded with the committed grammar, and read by the parser. A clip is heard when
 the parser reads the word's own meaning (its route, command, or procedure) and nothing else.
@@ -13,10 +13,10 @@ import json
 import pathlib
 
 from grammar.vocabulary import CONTROLS, PROCEDURE_TERMS, ROUTES
-from voice.tools import dryrun_drugs, dryrun_words
+from tools import dryrun_drugs, dryrun_words
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-D = json.loads((ROOT / "voice" / "dryrun_words.json").read_text())
+D = json.loads((ROOT / "results" / "dryrun_words.json").read_text())
 
 
 def test_every_route_procedure_and_command_is_checked_once():

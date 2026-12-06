@@ -1,9 +1,9 @@
 """Dev tool: is every route, procedure and command heard? (owner, 2026-11-23) The same
 check as dryrun_drugs.py, for the words that are not drug names.
 
-  python3 -m voice.tools.dryrun_words jobs JOBS.json
-  ~/pi-cloud-cdss/.venv/bin/python voice/tools/synth_kokoro.py JOBS.json WAVDIR
-  python3 -m voice.tools.dryrun_words score MODEL_DIR WAVDIR     -> voice/dryrun_words.json
+  python3 -m tools.dryrun_words jobs JOBS.json
+  ~/pi-cloud-cdss/.venv/bin/python tools/synth_kokoro.py JOBS.json WAVDIR
+  python3 -m tools.dryrun_words score MODEL_DIR WAVDIR     -> results/dryrun_words.json
 
 Each route (letters and words), procedure name and command, said alone in the three
 held-out voices, is decoded with grammar/vosk_grammar.json and read by the parser. A clip is
@@ -22,9 +22,9 @@ from grammar.parser import parse
 from grammar.vocabulary import build
 from pocket_portal import words as portal_words
 from voice import spoken
-from voice.tools.dryrun_drugs import VOICES, clip_id
+from tools.dryrun_drugs import VOICES, clip_id
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def words() -> list:
@@ -73,7 +73,7 @@ def score(model_dir, wavdir):
     report = {"grammar_sha256": hashlib.sha256(gpath.read_bytes()).hexdigest(), "voices": list(VOICES),
               "words": len(rows) // len(VOICES), "clips": len(rows), "heard": sum(r["ok"] for r in rows),
               "rows": rows}
-    (ROOT / "voice" / "dryrun_words.json").write_text(json.dumps(report, indent=1) + "\n")
+    (ROOT / "results" / "dryrun_words.json").write_text(json.dumps(report, indent=1) + "\n")
     print(f"{report['heard']}/{len(rows)} clips heard as their word")
     for r in rows:
         if not r["ok"]:

@@ -80,7 +80,7 @@ For someone who has never used Pocket (owner, 2026-11-21). None of it ever speak
 
 ## Spellings from the teach page
 
-`python -m voice.tools.teach_spellings MODEL [--apply]` turns what the teach page saved into sound-alike spellings (owner, 2026-11-21), and can be run again after every session. A spelling is kept only when it was heard twice, or is how one of the owner's missed clips was heard. It must sound like the name, must not be everyday words only, and must hold no word that means something else to Pocket (another drug's name, signed or not, a number, a route, a unit, a command). It is kept only if no clip of the owner's, and no clip of the synthetic dry run, is then heard as another drug. The report goes to `bench-out/`; the clips stay out of the repo.
+`python -m tools.teach_spellings MODEL [--apply]` turns what the teach page saved into sound-alike spellings (owner, 2026-11-21), and can be run again after every session. A spelling is kept only when it was heard twice, or is how one of the owner's missed clips was heard. It must sound like the name, must not be everyday words only, and must hold no word that means something else to Pocket (another drug's name, signed or not, a number, a route, a unit, a command). It is kept only if no clip of the owner's, and no clip of the synthetic dry run, is then heard as another drug. The report goes to `bench-out/`; the clips stay out of the repo.
 
 ## Flow
 

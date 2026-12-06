@@ -1,6 +1,6 @@
 """The spelling step from the teach page, as one repeatable command (owner, 2026-11-21).
 
-  python3 -m voice.tools.teach_spellings MODEL_DIR [--clips DIR] [--gate DIR] [--apply]
+  python3 -m tools.teach_spellings MODEL_DIR [--clips DIR] [--gate DIR] [--apply]
 
   1. Reads what the teach page saved (--clips, default ~/pocket-web/owner-clips): every
      take of a drug or medic name, by every speaker. The owner's takes keep the WAV;
@@ -40,9 +40,9 @@ from grammar.parser import parse
 from grammar.vocabulary import CONTROLS, FILLERS, build, menu_only_words
 from voice import spoken
 from voice.grammar import grammar_words, model_id
-from voice.tools.make_spellings import MAX_WORDS, NOT_A_NAME, keep
+from tools.make_spellings import MAX_WORDS, NOT_A_NAME, keep
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOUNDS_LIKE = ROOT / "grammar" / "sounds_like.json"
 GRAMMAR = ROOT / "grammar" / "vosk_grammar.json"
 CLIPS = pathlib.Path.home() / "pocket-web" / "owner-clips"
@@ -324,7 +324,7 @@ def _apply(raw, kept, refused, model_dir, print) -> bool:
     """Writes the spellings and the grammar; scores the synthetic dry run; keeps nothing
     if it got worse."""
     old_sounds, old_grammar = SOUNDS_LIKE.read_text(), GRAMMAR.read_text()
-    dry_path = ROOT / "voice" / "dryrun_drugs.json"
+    dry_path = ROOT / "results" / "dryrun_drugs.json"
     old_dry = json.loads(dry_path.read_text())
     new = json.loads(old_sounds)
     for t, ss in kept.items():
@@ -332,14 +332,14 @@ def _apply(raw, kept, refused, model_dir, print) -> bool:
         new.setdefault("teach_added", {})[t] = sorted(set(new.get("teach_added", {}).get(t, [])) | set(ss))
     for t, rs in refused.items():
         new.setdefault("teach_refused", {}).setdefault(t, {}).update(rs)
-    new["teach_note"] = ("spellings from the teach page (voice/tools/teach_spellings.py): what Vosk heard "
+    new["teach_note"] = ("spellings from the teach page (tools/teach_spellings.py): what Vosk heard "
                          "for each name, owner and contributors, kept when safe; teach_refused says why not")
     SOUNDS_LIKE.write_text(json.dumps(new, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
     spoken._SPELLINGS = None
     from voice import grammar as vg
     g = vg.generate(model_dir)
     GRAMMAR.write_text(json.dumps(g, indent=1, sort_keys=True) + "\n")
-    from voice.tools import dryrun_drugs
+    from tools import dryrun_drugs
     wavs = pathlib.Path.home() / "projects" / "pocket-hearing" / "bench-out" / "dryrun-union"
     if not wavs.exists():
         print(f"dry run not scored: no clips at {wavs}")

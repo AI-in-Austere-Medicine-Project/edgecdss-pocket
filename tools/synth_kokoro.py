@@ -1,6 +1,6 @@
 """Dev tool, not the device: speak a list of texts with EdgeCDSS's Kokoro voice.
 
-  ~/pi-cloud-cdss/.venv/bin/python voice/tools/synth_kokoro.py JOBS.json OUTDIR
+  ~/pi-cloud-cdss/.venv/bin/python tools/synth_kokoro.py JOBS.json OUTDIR
 
 JOBS is [[id, text, voice, speed], ...]. Writes OUTDIR/<id>.wav at 16 kHz mono 16-bit.
 Synthetic speech: for building and checking spellings only, never a measurement.

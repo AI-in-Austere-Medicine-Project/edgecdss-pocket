@@ -1,5 +1,5 @@
 """The numbered list of every word Pocket says by name (owner, 2026-11-21):
-voice/tools/say_all.py. How a name sounds is grammar/spoken_names.tsv (tests/test_say_names.py).
+tools/say_all.py. How a name sounds is grammar/spoken_names.tsv (tests/test_say_names.py).
 
 Owner: "Give me one command on the board that speaks every drug name, route, procedure
 name and command word, one at a time, numbered, so I can note the ones that sound wrong.
@@ -8,7 +8,7 @@ Since 2026-12-02 a fix is the name's phones, not a spelling.
 """
 from engine.bank import BANK_DIR, load_bank
 from grammar.vocabulary import CONTROLS
-from voice.tools import say_all
+from tools import say_all
 
 ROWS = say_all.items()
 

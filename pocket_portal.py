@@ -113,12 +113,12 @@ def words() -> list:
 
 def dry_run_misses(vocab) -> dict:
     """{name or word: why} for what Pocket's committed synthetic dry runs did not hear every
-    time (voice/dryrun_drugs.json, voice/dryrun_words.json). A drug name heard as the pair
+    time (results/dryrun_drugs.json, results/dryrun_words.json). A drug name heard as the pair
     Pocket asks between counts as heard. Empty when the results are not there."""
     out = {}
     for name, key in (("dryrun_drugs.json", "drugs"), ("dryrun_words.json", "words")):
         try:
-            rows = json.loads((ROOT / "voice" / name).read_text())["rows"]
+            rows = json.loads((ROOT / "results" / name).read_text())["rows"]
         except (OSError, ValueError, KeyError):
             continue
         for r in rows:

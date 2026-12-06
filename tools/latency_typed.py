@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Time one typed phrase: text in, what to say out. Parser and engine, no audio.
 
-    python3 tests/latency_typed.py [rounds]
+    python3 tools/latency_typed.py [rounds]
 
 Every phrase in the replay corpus, replayed in order so each runs in its real state.
 Session setup is outside the per-phrase clock and reported as boot.

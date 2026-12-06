@@ -1962,7 +1962,7 @@
    "versed said"
   ]
  },
- "teach_note": "spellings from the teach page (voice/tools/teach_spellings.py): what Vosk heard for each name, owner and contributors, kept when safe; teach_refused says why not",
+ "teach_note": "spellings from the teach page (tools/teach_spellings.py): what Vosk heard for each name, owner and contributors, kept when safe; teach_refused says why not",
  "teach_refused": {
   "acetaminophen": {
    "a pseudonym of and": "holds 'a', which means something else to the parser",

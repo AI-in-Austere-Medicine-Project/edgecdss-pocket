@@ -14,7 +14,7 @@ import pytest
 
 import pocket_portal as pp
 from engine.bank import BANK_DIR, PFC_RETIRED
-from voice.tools import dryrun_drugs, dryrun_words
+from tools import dryrun_drugs, dryrun_words
 
 BANK = pp.load_bank(BANK_DIR)
 PROCS = pp.load_procedures(BANK_DIR, BANK)
@@ -91,8 +91,8 @@ def test_words_are_routes_procedures_and_commands():
 
 def test_dry_run_misses_are_the_committed_results():
     missed = pp.dry_run_misses(VOCAB)
-    drugs = json.loads((pp.ROOT / "voice" / "dryrun_drugs.json").read_text())["rows"]
-    words = json.loads((pp.ROOT / "voice" / "dryrun_words.json").read_text())["rows"]
+    drugs = json.loads((pp.ROOT / "results" / "dryrun_drugs.json").read_text())["rows"]
+    words = json.loads((pp.ROOT / "results" / "dryrun_words.json").read_text())["rows"]
     assert {r["word"] for r in words if not r.get("ok")} <= set(missed)
     assert set(missed) <= {r["name"] for r in drugs} | {r["word"] for r in words}
     assert all(why == "missed in Pocket's dry run" for why in missed.values())

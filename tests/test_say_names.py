@@ -13,7 +13,7 @@ from engine.session import boot
 from model.lexicon import PHONES, VOWELS
 from model.lexicon import rows as signed_rows
 from voice import say_names
-from voice.tools import say_all
+from tools import say_all
 
 ONNX = pathlib.Path(os.getenv("POCKET_PIPER", pathlib.Path.home() / "pocket-web" / "models" / "piper"
                               / "en_US-lessac-low.onnx"))
