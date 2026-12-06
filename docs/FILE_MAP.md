@@ -28,6 +28,7 @@ Every file in edgecdss-pocket, as of Pocket main `348d2e3` (2026-12-05). First m
 | `ROADMAP.md` | The planned sections of work and how to get involved. | hand | H |
 | `LICENSE` | MIT licence for the code. | hand | H |
 | `pytest.ini` | Tells the test runner the three test folders and to import from the repo root. | hand | T |
+| `conftest.py` | Ends a test run with a loud banner when the hearing tests on your voice were skipped (your clips not here). | hand | T |
 | `.gitignore` | Keeps out of the repo: caches, `bench-out/` (recordings, including your clips), `models/`, `replay-out/`. | hand | everything (git) |
 
 ## `bank/`: the signed drug list and procedures
@@ -171,6 +172,11 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_device.py` | The push-to-talk loop, with a stand-in mic, button and speaker. | hand | T |
 | `test_ems_procedures.py` | RSI and failed airway on the EMS list: step text kept, each dose linked or held. | hand | T |
 | `test_ems_set.py` | Every EMS entry signed, the record never claims an item review that did not happen, weight floors, silent entries, vials. | hand | T |
+| `test_ems_reachable.py` | Every signed EMS entry by typed words alone (170 of 178; the 8 that cannot be are named, with why): it reads back as that entry, and the dose spoken and logged is that entry's. | hand | T |
+| `test_ems_cautions.py` | The cautions rulings on the EMS list: nothing follows a dose unless a stated condition is named; no spoken mL without a computed volume; the quote under "why" word for word (less PL/OLMC text); holds name only signed alternatives. | hand | T |
+| `test_ems_vocabulary.py` | The word list on the EMS list: every signed drug and indication can be said, nothing outside it is recognised, no name is guessed, the names you took out are gone. | hand | T |
+| `test_ems_replay.py` | The EMS replay phrases (`ems_replay_corpus.json`) give exactly the expected answers. | hand | T |
+| `test_ems_printed_volume.py` | **The independent dose check:** where the signed formulary row prints a dose and a volume, Pocket's volume equals it (80 entries); where it prints a per-kg dose with a volume cap, Pocket never passes it (24 entries). | hand | T |
 | `test_golden.py` | Every dose and volume matches EdgeCDSS's own code at 13 weights. **(PFC)** | hand | T |
 | `test_hearing_ems.py` | The grammar is the EMS list: every signed drug can be said, no retired-only word is in it, and "fent" and the "sulphate" spellings are gone (also from the dry run). | hand | T |
 | `test_hearing_fixes.py` | Route words ("in the vein" = IV), the "i dvt kilos" clips, confusable pairs. Uses your saved gate clips when `POCKET_OWNER_CLIPS` points at them; skips otherwise. | hand | T |
@@ -201,8 +207,11 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_written_form.py` | The written form on screen shows the route letters (IV); the spoken form says words. | hand | T |
 | `test_why_source.py` | "Why" says only the document and page, then the signed cautions; the screen and the log keep the full source line. | hand | T |
 | `test_file_map.py` | This map names every file in the repo and nothing that is not there. | hand | T |
+| `test_owner_clips.py` | The 4 hearing tests on your voice never skip quietly: a banner when they skip, a failure on the Jetson without your clips. | hand | T |
+| `owner_clips.py` | Where your recorded clips are, and what the 4 hearing tests on them do without them: skip with the banner, or fail on the Jetson. Not a test file. | hand | T |
 | `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
 | `replay_corpus.json` | 72 conversations with the exact answers expected, read by hand against the list and the rulings. | hand | T, H (`voice/bench.py`, `latency_typed.py`) |
+| `ems_replay_corpus.json` | 31 conversations on the EMS list with the exact answers expected; each says what its answer was checked against by hand (the entry's printed dose and volume, the vial, or the ruling). | hand | T |
 | `latency_typed.py` | Times one typed phrase from text in to words out. It is not a test, despite the folder. **(PFC)** | hand | H |
 | `fixtures/gen_edgecdss_golden.py` | Makes `edgecdss_golden.json` by running EdgeCDSS's own dose code. Needs an EdgeCDSS checkout. | hand | H |
 | `fixtures/edgecdss_golden.json` | 1,404 doses and volumes computed by EdgeCDSS, for `test_golden.py`. **(PFC)** | generated: `fixtures/gen_edgecdss_golden.py` | T |
@@ -215,7 +224,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 
 **Not in the repo, but needed:**
 - The hearing model (`models/<name in model/adopted.json>`, built by `model/build.sh` from your pronunciations and published as a GitHub Release asset) and the Piper voice, downloaded by `install.sh` and checked by fingerprint.
-- Your recorded clips (`bench-out/…`, `~/pocket-web/owner-clips`). These stay out of the repo by rule; 4 tests (the hearing checks on your voice) skip without them.
+- Your recorded clips (`bench-out/…`, `~/pocket-web/owner-clips`). These stay out of the repo by rule; 4 tests (the hearing checks on your voice) need them: without them they fail on the Jetson and skip with a banner anywhere else.
 - The formulary, the signing packets and `sign_bulk.py`, in `~/formulary`.
 
 ---
@@ -274,8 +283,8 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
     - the word-list tests;
     - every dose matching EdgeCDSS (`test_golden.py`) and the ported dose-arithmetic tests.
 
-    The EMS list has its own checks (`test_ems_set.py`, `test_hearing_ems.py`, `test_indications.py` and the ruling tests), but none of the above. **A** adds EMS versions, and an independent dose check: where a formulary row prints both a dose and a volume, Pocket's volume must equal it.
-20. The 4 hearing tests on your own voice skip unless `POCKET_OWNER_CLIPS` points at your saved clips, so a run without them still looks green (3,709 passed, 4 skipped; with them, 3,713 passed, 0 skipped). That is how #36 broke three of them without anyone noticing (fixed in #40). **A**: a loud warning when they skip, and a failure on the Jetson without them.
+    **Done in A (2026-12-05):** EMS versions of the first four (`test_ems_reachable.py`, `test_ems_replay.py`, `test_ems_cautions.py`, `test_ems_vocabulary.py`), and in place of the EdgeCDSS match an independent dose check against the formulary's own printed volumes (`test_ems_printed_volume.py`). The PFC files stay, as tests of the code on fixture data.
+20. The 4 hearing tests on your own voice skip unless `POCKET_OWNER_CLIPS` points at your saved clips, so a run without them still looks green (3,709 passed, 4 skipped; with them, 3,713 passed, 0 skipped). That is how #36 broke three of them without anyone noticing (fixed in #40). **Done in A (2026-12-05):** a banner at the end of any run that skipped them, and a failure on the Jetson without them (`tests/owner_clips.py`).
 
 **Hidden links to other repos**
 21. The portal imports Pocket's internals by name: `grammar.vocabulary` (`_say_term`, `MEDIC_NAMES`, `CONTROLS`, `PROCEDURE_TERMS`, `ROUTES`, `REMOVED`, `build`), `voice.say_names`, `voice.hear`, `voice.grammar`, `voice.spoken`, `engine.bank`, `engine.procedures`, `engine.session`, `grammar.parser`, and `voice.tools.dryrun_drugs` (for its folder, to read `voice/dryrun_*.json`). Renaming or moving any of them breaks the web page at its next pin. **C**: one small module the portal imports instead, then the matching portal PR.

@@ -1,0 +1,521 @@
+[
+ {
+  "id": "rsi-ketamine-fixed",
+  "checked": "EMS-130 p.36: 200mg 2mL; vial 100 mg/mL",
+  "turns": [
+   [
+    "ketamine for rsi iv eighty kilos",
+    "readback",
+    "Ketamine, Rapid Sequence Induction, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Ketamine two hundred milligrams. Two mils of one hundred per mil.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "rsi-rocuronium-fixed",
+  "checked": "EMS-201 p.57: 100mg 10mL; vial 10 mg/mL",
+  "turns": [
+   [
+    "rocuronium for rsi iv eighty kilos",
+    "readback",
+    "Rocuronium, Rapid Sequence Induction, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Rocuronium one hundred milligrams. Ten mils of ten per mil.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "txa-adult",
+  "checked": "EMS-212: 2G 20mL; vial 1 g / 10 mL",
+  "turns": [
+   [
+    "tranexamic acid for hemorrhage iv eighty kilos",
+    "readback",
+    "Tranexamic acid, Acute obvious or suspected moderate to severe hemorrhage with or without hypotension, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Tranexamic acid two grams. Twenty mils of one gram per ten.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "txa-child-mg-only",
+  "checked": "EMS-216: 15mg/kg x 20 kg = 300 mg; pinned to a vial: milligrams only",
+  "turns": [
+   [
+    "txa for hemorrhage iv child twenty kilos six years",
+    "readback",
+    "Tranexamic acid, Acute obvious or suspected moderate to severe hemorrhage with or without hypotension, eye vee, child, six years, twenty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Tranexamic acid three hundred milligrams. Milligrams only, no volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "versed-name-im",
+  "checked": "EMS-159: 10mg 2mL; vial 5 mg/mL; Versed read as midazolam",
+  "turns": [
+   [
+    "versed for anticonvulsant im eighty kilos",
+    "readback",
+    "Midazolam, Anticonvulsant, EtOH withdrawal, eye em, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Midazolam ten milligrams. Two mils of five per mil.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "midazolam-child-one-mil",
+  "checked": "EMS-165: 0.1mg/kg x 20 = 2 mg = 0.4 mL of 5 mg/mL (Max 1mL); under 0.5 mL: one mil syringe",
+  "turns": [
+   [
+    "midazolam for anticonvulsant iv child twenty kilos six years",
+    "readback",
+    "Midazolam, Anticonvulsant, eye vee, child, six years, twenty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Midazolam two milligrams. Zero point four mils of five per mil. Use a one mil syringe.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "naloxone-child-capped",
+  "checked": "EMS-175: 0.1mg/kg x 40 = 4 mg, Max 2mL of 1 mg/mL = 2 mg",
+  "turns": [
+   [
+    "naloxone for opiate overdose iv child forty kilos twelve years",
+    "readback",
+    "Naloxone, Opiate overdose, eye vee, child, twelve years, forty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Naloxone two milligrams. Capped at the signed maximum. Two mils of one per mil.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "glucagon-child-capped",
+  "checked": "EMS-111: 0.1 mg/kg x 30 = 3 mg, MAX 1mg(1mL)",
+  "turns": [
+   [
+    "glucagon for hypoglycemia im child thirty kilos ten years",
+    "readback",
+    "Glucagon, Hypoglycemia, eye em, child, ten years, thirty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Glucagon one milligram. Capped at the signed maximum. One mil of one per mil.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "diphenhydramine-child",
+  "checked": "EMS-062: 1mg/kg x 20 = 20 mg = 0.4 mL of 50 mg/mL (Max 25mg 0.5mL)",
+  "turns": [
+   [
+    "diphenhydramine for allergic reaction iv child twenty kilos six years",
+    "readback",
+    "Diphenhydramine, Mild to severe allergic reaction, eye vee, child, six years, twenty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Diphenhydramine twenty milligrams. Zero point four mils of fifty per mil. Use a one mil syringe.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "ketamine-child-too-small",
+  "checked": "EMS-132: 0.4mg/kg x 8 = 3.2 mg = 0.032 mL of 100 mg/mL, under 0.05 mL: too small to draw",
+  "turns": [
+   [
+    "ketamine for pain im child eight kilos one years",
+    "readback",
+    "Ketamine, Pain, eye em, child, one years, eight kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Ketamine three point two milligrams. Too small to draw. No volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "fentanyl-range-low-end",
+  "checked": "EMS-090: 25-100mcg 0.5-2 mL; vial 50 mcg/mL; the low end, range said",
+  "turns": [
+   [
+    "fentanyl for pain iv eighty kilos",
+    "readback",
+    "Fentanyl, Pain management, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Fentanyl twenty-five micrograms. Zero point five mils of fifty micrograms per mil. Signed range twenty-five to one hundred micrograms.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "adenosine-adult",
+  "checked": "EMS-005: 12mg 4 mL; vial 12 mg / 4 mL",
+  "turns": [
+   [
+    "adenosine for svt iv eighty kilos",
+    "readback",
+    "Adenosine, Supraventricular Tachycardia, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Adenosine twelve milligrams. Four mils of twelve per four.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "amiodarone-arrest",
+  "checked": "EMS-011: 1st 300mg 6mL; vial 50 mg/mL",
+  "turns": [
+   [
+    "amiodarone for cardiac arrest iv eighty kilos",
+    "readback",
+    "Amiodarone, Cardiac Arrest V-Fib or Pulseless V-tach, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Amiodarone three hundred milligrams. Six mils of fifty per mil.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "calcium-hf-burn",
+  "checked": "EMS-031: 1G 10mL, slow over 3 min; vial 1 g / 10 mL",
+  "turns": [
+   [
+    "calcium chloride for hydrofluoric acid burn iv eighty kilos",
+    "readback",
+    "Calcium chloride, Hydrofluoric acid burn, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Calcium chloride one gram. Ten mils of one gram per ten. Over three minutes.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "epinephrine-im-mg-only",
+  "checked": "EMS-076: 0.3 mg (1:1,000) 0.3 mL; pinned to a vial: milligrams only",
+  "turns": [
+   [
+    "epinephrine for anaphylaxis im eighty kilos",
+    "readback",
+    "Epinephrine, Anaphylaxis or Respiratory Distress, eye em, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Epinephrine zero point three milligrams. Milligrams only, no volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "ondansetron-mg-only",
+  "checked": "EMS-188: 4mg 2mL; pinned to a vial: milligrams only",
+  "turns": [
+   [
+    "ondansetron for nausea iv eighty kilos",
+    "readback",
+    "Ondansetron, Moderate to severe nausea vomiting, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Ondansetron four milligrams. Milligrams only, no volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "norepinephrine-infusion",
+  "checked": "EMS-181: 2 - 20 mcg/min infusion: no single volume",
+  "turns": [
+   [
+    "norepinephrine for septic shock iv eighty kilos",
+    "readback",
+    "Norepinephrine, Hypotension or Septic shock or Persistent shock after volume replacement, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Norepinephrine two to twenty micrograms per minute. Infusion, no single volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "dextrose-bag-over-sixty",
+  "checked": "EMS-050: 25g 250mL; over the 60 mL bolus limit: an infusion, no volume",
+  "turns": [
+   [
+    "dextrose for hypoglycemia iv eighty kilos",
+    "readback",
+    "Dextrose, Hypoglycemia, altered mental status with glucose under fifty, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Dextrose twenty-five grams. Over sixty mils, an infusion. No volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "route-asked",
+  "checked": "ondansetron nausea is signed IV, IM and PO",
+  "turns": [
+   [
+    "ondansetron for nausea eighty kilos",
+    "ask",
+    "Which route: eye vee, eye em or pee oh?"
+   ],
+   [
+    "iv",
+    "readback",
+    "Ondansetron, Moderate to severe nausea vomiting, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Ondansetron four milligrams. Milligrams only, no volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "weight-asked",
+  "checked": "no weight: asked",
+  "turns": [
+   [
+    "ondansetron for nausea iv",
+    "ask",
+    "Weight?"
+   ],
+   [
+    "eighty kilos",
+    "readback",
+    "Ondansetron, Moderate to severe nausea vomiting, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Ondansetron four milligrams. Milligrams only, no volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "pounds",
+  "checked": "176 lb = 79.8 kg; fixed 4 mg",
+  "turns": [
+   [
+    "ondansetron for nausea iv one hundred seventy six pounds",
+    "readback",
+    "Ondansetron, Moderate to severe nausea vomiting, eye vee, one hundred and seventy-six pounds, seventy-nine point eight kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Ondansetron four milligrams. Milligrams only, no volume.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "cancel-at-readback",
+  "checked": "cancel drops the read-back; nothing to confirm",
+  "turns": [
+   [
+    "ondansetron for nausea iv eighty kilos",
+    "readback",
+    "Ondansetron, Moderate to severe nausea vomiting, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "cancel",
+    "control",
+    "Cancelled."
+   ],
+   [
+    "confirm",
+    "control",
+    "Nothing to confirm."
+   ]
+  ]
+ },
+ {
+  "id": "why-at-readback",
+  "checked": "why says document and page (owner, 2026-12-05); EMS-212 p.60",
+  "turns": [
+   [
+    "tranexamic acid for hemorrhage iv eighty kilos",
+    "readback",
+    "Tranexamic acid, Acute obvious or suspected moderate to severe hemorrhage with or without hypotension, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "why",
+    "why",
+    "Medication Formulary, page sixty."
+   ],
+   [
+    "confirm",
+    "dose",
+    "Tranexamic acid two grams. Twenty mils of one gram per ten.",
+    []
+   ]
+  ]
+ },
+ {
+  "id": "repeat-after-dose",
+  "checked": "repeat says the dose again",
+  "turns": [
+   [
+    "ondansetron for nausea iv eighty kilos",
+    "readback",
+    "Ondansetron, Moderate to severe nausea vomiting, eye vee, eighty kilos. Confirm?"
+   ],
+   [
+    "confirm",
+    "dose",
+    "Ondansetron four milligrams. Milligrams only, no volume.",
+    []
+   ],
+   [
+    "repeat",
+    "repeat",
+    "Ondansetron four milligrams. Milligrams only, no volume."
+   ]
+  ]
+ },
+ {
+  "id": "unsigned-pair-holds",
+  "checked": "owner bug, 2026-12-02: no midazolam entry for pain",
+  "turns": [
+   [
+    "midazolam for pain iv eighty kilos",
+    "hold",
+    "No signed dose of midazolam for pain."
+   ],
+   [
+    "confirm",
+    "control",
+    "Nothing to confirm."
+   ]
+  ]
+ },
+ {
+  "id": "no-signed-dose-drug",
+  "checked": "ketorolac has no signed EMS dose",
+  "turns": [
+   [
+    "ketorolac for pain iv eighty kilos",
+    "hold",
+    "No signed dose for ketorolac."
+   ]
+  ]
+ },
+ {
+  "id": "removed-name",
+  "checked": "owner, 2026-12-05: fent taken out",
+  "turns": [
+   [
+    "fent for pain iv eighty kilos",
+    "unrecognised",
+    "Not recognised."
+   ]
+  ]
+ },
+ {
+  "id": "contraindication-holds",
+  "checked": "EMS-187 contraindication: Long QT/QTc",
+  "turns": [
+   [
+    "ondansetron for nausea im eighty kilos long qt",
+    "hold",
+    "Held. Ondansetron is contraindicated with qt prolongation."
+   ]
+  ]
+ },
+ {
+  "id": "condition-said-first-holds",
+  "checked": "EMS-005 contraindication: History of long QT syndrome",
+  "turns": [
+   [
+    "long qt",
+    "noted",
+    "Noted: qt prolongation."
+   ],
+   [
+    "adenosine for svt iv eighty kilos",
+    "hold",
+    "Held. Adenosine is contraindicated with qt prolongation."
+   ]
+  ]
+ },
+ {
+  "id": "unknown-word",
+  "checked": "a word outside the list refuses the phrase",
+  "turns": [
+   [
+    "ketamine please",
+    "unrecognised",
+    "Not recognised."
+   ]
+  ]
+ },
+ {
+  "id": "confirm-without-readback",
+  "checked": "rule 2: no dose without a read-back",
+  "turns": [
+   [
+    "confirm",
+    "control",
+    "Nothing to confirm."
+   ]
+  ]
+ }
+]
