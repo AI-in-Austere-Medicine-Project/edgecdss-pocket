@@ -2,7 +2,7 @@
 the age and population tests of test_drug_contracts.py, keeping their cases and
 values. Real-entry tests read the exported bank; the rest use the same fixtures.
 EdgeCDSS's dose_range / max_single / min_single are `rule`, `cap.max_single` and
-`floor` here. What was not ported, and why: engine/tests/PORTED.md."""
+`floor` here. What was not ported, and why: tests/ported/PORTED.md."""
 import pathlib
 
 import pytest
