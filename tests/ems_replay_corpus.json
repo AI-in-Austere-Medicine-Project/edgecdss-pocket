@@ -289,8 +289,8 @@
   ]
  },
  {
-  "id": "dextrose-bag-over-sixty",
-  "checked": "EMS-050: 25g 250mL; over the 60 mL bolus limit: an infusion, no volume",
+  "id": "dextrose-bag-as-an-infusion",
+  "checked": "EMS-050: 25g 250mL, printed IV/IO Infusion; the volume is given above 60 mL, said as an infusion (owner, 2026-12-06)",
   "turns": [
    [
     "dextrose for hypoglycemia iv eighty kilos",
@@ -300,7 +300,7 @@
    [
     "confirm",
     "dose",
-    "Dextrose twenty-five grams. Over sixty mils, an infusion. No volume.",
+    "Dextrose twenty-five grams. Two hundred and fifty mils of twenty-five grams per two fifty, as an infusion.",
     []
    ]
   ]

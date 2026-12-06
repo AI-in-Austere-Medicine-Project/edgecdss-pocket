@@ -10,7 +10,7 @@ import pytest
 
 from engine import contracts, indications, vials, words
 from engine.bank import BANK_DIR, load_bank
-from engine.session import boot
+from engine.session import boot, signed_as_infusion
 from grammar.vocabulary import build, label_tokens
 
 BANK = load_bank(BANK_DIR)
@@ -74,7 +74,8 @@ def test_every_signed_entry_is_reachable_by_typed_words_and_is_that_entry(e):
     if want["dose_mg"] is not None:
         assert r["dose"] == f"{want['display_value']:g} {want['display_units']}"
     if r["volume_ml"] is not None:     # the volume is the signed vial's, for this dose
-        vol = vials.dose_volume(BANK.kit, e, round(want["dose_mg"], 4), contracts.signed_max_mg(e, kg))
+        vol = vials.dose_volume(BANK.kit, e, round(want["dose_mg"], 4), contracts.signed_max_mg(e, kg),
+                                signed_as_infusion(e))
         assert r["volume_ml"] == vol["volume_ml"]
 
 

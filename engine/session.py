@@ -237,6 +237,22 @@ def admin_time(e: dict):
     return None
 
 
+# Signed as an infusion (owner, 2026-12-06): the printed route says "infusion" or the entry
+# states an administration time. Its volume is given above 60 mL (the signed cap still
+# holds); where the printed route says "infusion" and states no time, the volume is said
+# "as an infusion". Only EMS-050, 051, 052, 113 and 114 change (tests/test_infusion_volume.py).
+def _route_cell(e: dict) -> str:
+    return e["quote"].split(" | ")[-1] if e.get("set") == "EMS" and e.get("quote") else ""
+
+
+def signed_as_infusion(e: dict) -> bool:
+    return "infusion" in _route_cell(e).lower() or admin_time(e) is not None
+
+
+def says_as_an_infusion(e: dict) -> bool:
+    return "infusion" in _route_cell(e).lower() and admin_time(e) is None
+
+
 # Owner rule, 2026-11-23, the whole EMS list: Pocket ignores provider levels (PL) and online
 # medical control (OLMC). It never gates a dose on them and never says them. The signed
 # text keeps them; a clause that names one is left out of what is said.
@@ -966,9 +982,9 @@ class Session:
                 parts.append(RAISED)
             pinned = entry.get("kit_vial") is not None
             vol = vials.dose_volume(self.bank.kit, entry, round(r["dose_mg"], 4),
-                                    contracts.signed_max_mg(entry, weight))
+                                    contracts.signed_max_mg(entry, weight), signed_as_infusion(entry))
             withheld = pinned or not self._stated_vial_is_signed(entry["drug"])
-            parts.append(PINNED_VIAL if pinned else _volume_words(vol, withheld))
+            parts.append(PINNED_VIAL if pinned else _volume_words(vol, withheld, says_as_an_infusion(entry)))
             timed = admin_time(entry)
             if timed:
                 parts.append(timed)
@@ -1044,12 +1060,13 @@ def _vial_phrasings(v: dict) -> set:
     return {_vial_words(s) for s in said}
 
 
-def _volume_words(vol: dict, withheld: bool) -> str:
+def _volume_words(vol: dict, withheld: bool, as_infusion: bool = False) -> str:
     if withheld:
         return "Stated vial not used, no volume."   # K1: not the signed vial
     if vol["volume_ml"] is not None:
         said = (f"{words.sentence(words.mils(vol['volume_ml']))} of "
-                f"{vol['strength'] or words.num(vol['concentration_mg_ml'])}.")   # as the label reads
+                f"{vol['strength'] or words.num(vol['concentration_mg_ml'])}"   # as the label reads
+                f"{', as an infusion' if as_infusion else ''}.")
         return f"{said} {ONE_MIL_SYRINGE}" if vol["volume_ml"] < vials.ONE_MIL_BELOW_ML else said
     if vol["refusal"] == vials.TOO_SMALL:
         return "Too small to draw. No volume."

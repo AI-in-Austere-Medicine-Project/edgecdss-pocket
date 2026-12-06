@@ -21,6 +21,7 @@ import pytest
 
 from engine import contracts, vials
 from engine.bank import BANK_DIR, load_bank
+from engine.session import signed_as_infusion
 
 BANK = load_bank(BANK_DIR)
 NUM = r"(\d+(?:\.\d+)?)"
@@ -49,7 +50,8 @@ CAPPED = [e for e in BANK.entries if CAP.search(printed(e)) and not pinned(e)]
 
 def pocket_ml(e, dose_mg, weight=None):
     return vials.dose_volume(BANK.kit, e, round(dose_mg, 4),
-                             contracts.signed_max_mg(e, weight) if weight else None)["volume_ml"]
+                             contracts.signed_max_mg(e, weight) if weight else None,
+                             signed_as_infusion(e))["volume_ml"]
 
 
 @pytest.mark.parametrize("e", PAIRED, ids=lambda e: e["ems_id"])

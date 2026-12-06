@@ -47,11 +47,12 @@ def draw_precision(true_volume_ml: float) -> int:
     return 4
 
 
-def drawable(volume_ml_value: float) -> tuple:
-    """(ok, TOO_SMALL | TOO_LARGE | "")."""
+def drawable(volume_ml_value: float, infusion: bool = False) -> tuple:
+    """(ok, TOO_SMALL | TOO_LARGE | ""). An entry signed as an infusion has no 60 mL limit
+    (owner, 2026-12-06); its signed cap still holds."""
     if volume_ml_value < MIN_DRAWABLE_ML:
         return False, TOO_SMALL
-    if volume_ml_value > MAX_BOLUS_ML:
+    if volume_ml_value > MAX_BOLUS_ML and not infusion:
         return False, TOO_LARGE
     return True, ""
 
@@ -79,13 +80,13 @@ def round_volume(true_vol: float, conc: float, max_mg: Optional[float] = None) -
 
 
 def volume_ml(kit: dict, drug: str, dose_mg: float, route: Optional[str] = None,
-              max_mg: Optional[float] = None) -> tuple:
+              max_mg: Optional[float] = None, infusion: bool = False) -> tuple:
     """(volume_ml, concentration) or (None, None)."""
     status, conc = resolve(kit, drug, route)
     if status != RESOLVED or not conc:
         return None, None
     true_vol = dose_mg / conc
-    if not drawable(true_vol)[0]:
+    if not drawable(true_vol, infusion)[0]:
         return None, None
     return round_volume(true_vol, conc, max_mg), conc
 
@@ -115,17 +116,18 @@ def label_words(vial: dict) -> str:
     return f"{_label_number(amount)}{unit_said} {per_said}"
 
 
-def dose_volume(kit: dict, entry: dict, dose_mg: float, max_mg: Optional[float] = None) -> dict:
+def dose_volume(kit: dict, entry: dict, dose_mg: float, max_mg: Optional[float] = None,
+                infusion: bool = False) -> dict:
     """{status, volume_ml, concentration_mg_ml, diluted, recipe, refusal}. diluted is
     always False and recipe always None: no dilution in Pocket (owner rule, 2026-11-22)."""
     drug = entry.get("drug")
     status, resolved = resolve(kit, drug, entry.get("route"))
     out = {"status": status, "volume_ml": None, "concentration_mg_ml": None,
            "diluted": False, "recipe": None, "refusal": None, "strength": None}
-    vol, conc = volume_ml(kit, drug, dose_mg, entry.get("route"), max_mg)
+    vol, conc = volume_ml(kit, drug, dose_mg, entry.get("route"), max_mg, infusion)
     if vol is None:
         if status == RESOLVED:
-            _ok, out["refusal"] = drawable(dose_mg / resolved)
+            _ok, out["refusal"] = drawable(dose_mg / resolved, infusion)
         return out
     vial = [v for v in kit.get(drug) or []
             if v.get("routes") is None or entry.get("route") in v["routes"]][0]
