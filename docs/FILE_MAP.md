@@ -39,7 +39,7 @@ The only drug content Pocket can speak. Nothing else in the repo holds a dose.
 
 | File | What it does | Made by | Used by |
 |---|---|---|---|
-| `bank.json` | ✍ **The drug entries.** 178 signed entries for 29 drugs: dose, route, indication, population, weight floor, cap, cautions, and the page and quote from the formulary. Also lists the entries signed but silent (28) and the rows with no signed dose (166). Each entry records how it was signed: individually read (46) or bulk-signed without item review (160). Fentanyl's entries still list the alias "fent", which you took out of Pocket (2026-12-05); the code leaves it out (`grammar/vocabulary.REMOVED`) so the signed file is unchanged. | generated: EdgeCDSS `export_pocket_bank.py`, then signed by `~/formulary/ems_full/sign_bulk.py` (kept outside the repo) | S, W, T |
+| `bank.json` | ✍ **The drug entries.** 178 signed entries for 29 drugs: dose, route, indication, population, weight floor, cap, cautions, and the page and quote from the formulary. Also lists the entries signed but silent (28) and the rows with no signed dose (166). Each entry records how it was signed: individually read (62) or bulk-signed without item review (144); 16 were marked read after the dose check (2026-12-06), when "fent" also left fentanyl's aliases. | generated: EdgeCDSS `export_pocket_bank.py`, then signed by `~/formulary/ems_full/sign_bulk.py` (kept outside the repo) | S, W, T |
 | `kit.json` | ✍ **The vials.** 26 vials (drug, strength, volume) that a volume in mL may be worked out from, plus the four strengths you declared as the standard product (owner-declared, not read from the kit). | generated (as above), with your declarations | S, W, T |
 | `manifest.json` | ✍ **The signature record.** Who signed and when, the counts, the EdgeCDSS commit the list came from, and fingerprints (sha256) of `bank.json` and `kit.json`, so Pocket refuses a list that was changed after signing. | generated (as above) | S, W, T |
 | `procedures.json` | ✍ **The signed procedures.** RSI and failed airway: every step's text, order, branches and dose links. Also your rulings Q1–Q10, struck and unspoken steps, the dated amendments (6 and 6b at fixed doses with the original JTS text kept), and the child hold ("No signed RSI steps for a child."). | hand (edited only to carry a signature or ruling) | S, W, T |
@@ -83,7 +83,7 @@ Kept unchanged; never loaded on the device or the web. Pocket refuses it unless 
 | `BOARDS.md` | Boards tried: why the Pi Zero 2 W was dropped and the Radxa chosen. | hand | H |
 | `pocket-board.jpg` | Photo of the board, shown in the README. | hand (photo) | H (README) |
 | `FILE_MAP.md` | This map. | hand | H, T (`test_file_map.py`) |
-| `NEXT_SIGNING.md` | ✍ Changes to the signed list that wait for the next time you sign it for another reason (now: take "fent" out of fentanyl's aliases). | hand | H, T (`test_next_signing.py`) |
+| `NEXT_SIGNING.md` | ✍ Changes to the signed list that wait for the next time you sign it for another reason (nothing waiting; "fent" left the list on 2026-12-06). | hand | H, T (`test_next_signing.py`) |
 | `log/*.md` (any number of files) | ✍ **The work-order log from 2026-12-05 on:** one file per ruling or change, named by date, so PRs do not collide. Read in name order after the log in `WORK_ORDER.md`. | hand | H, T (`test_work_order_log.py`) |
 
 ## `engine/`: the clinical logic (no audio)
@@ -216,6 +216,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_owner_clips.py` | The 4 hearing tests on your voice never skip quietly: a banner when they skip, a failure on the Jetson without your clips. | hand | T |
 | `owner_clips.py` | Where your recorded clips are, and what the 4 hearing tests on them do without them: skip with the banner, or fail on the Jetson. Not a test file. | hand | T |
 | `test_no_test_mode.py` | Pocket has no test mode: anything marked as a test list is refused, and `POCKET_TEST=1` changes nothing. | hand | T |
+| `test_dose_check_read.py` | The dose check (2026-12-06): the 17 entries you read are marked individually read, "fent" left the list in the same signing, and nothing else in any entry changed. | hand | T |
 | `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
 | `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
 | `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
@@ -266,7 +267,7 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
 5. `model_am_sha256` in `grammar/vosk_grammar.json` was kept "for one release" because the portal compared it. The portal now checks the full fingerprint (`model_sha256`) and no longer reads it. **Moved to the next model rebuild:** taking it out changes `grammar/vosk_grammar.json`, which the board and both dry runs carry by hash, so it goes with the next grammar change rather than alone.
 
 **Signed content that the code overrides**
-6. Fentanyl's signed entries still list the alias "fent", which you took out of Pocket on 2026-12-05. The code leaves it out (`grammar/vocabulary.REMOVED`, and the drug dry run), so the bank is unchanged and still signed. **Done in B, as you ruled (2026-12-05):** the code keeps leaving it out, and the list is not re-signed for an alias. `docs/NEXT_SIGNING.md` says to take it out the next time the list is signed for another reason, and `test_next_signing.py` fails if `bank.json` changes with "fent" still in it.
+6. Fentanyl's signed entries still list the alias "fent", which you took out of Pocket on 2026-12-05. The code leaves it out (`grammar/vocabulary.REMOVED`, and the drug dry run), so the bank is unchanged and still signed. **Done in B, as you ruled (2026-12-05):** the code keeps leaving it out, and the list is not re-signed for an alias. `docs/NEXT_SIGNING.md` says to take it out the next time the list is signed for another reason, and `test_next_signing.py` fails if `bank.json` changes with "fent" still in it. **Done 2026-12-06:** taken out of the list in the dose-check signing; `REMOVED` is empty.
 
 **Duplicated**
 7. `bank/retired/pfc/procedures.json` and `bank/ems/procedures.json` both carry the RSI steps. The EMS file names the retired one as its source (`steps_from`), so the retired folder is part of the signed steps' paper trail. **keep**.

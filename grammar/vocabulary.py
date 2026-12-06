@@ -120,10 +120,10 @@ MEDIC_NAMES = {# the EMS set's drugs by the names medics use (owner, 2026-11-22:
                "nitro": "nitroglycerin", "zyprexa": "olanzapine", "protopam": "pralidoxime",
                "sodium bicarb": "sodium bicarbonate"}
 # The "sulphate" spellings were dropped (owner, 2026-12-05): they sound as "sulfate" does.
-# Names the owner took out of Pocket, though a signed entry lists them (owner, 2026-12-05:
-# "fent: remove it from Pocket entirely, speech and hearing. Say fentanyl in full."). It
-# leaves the bank at the next signing (docs/NEXT_SIGNING.md).
-REMOVED = {"fent"}
+# Names the owner took out of Pocket while a signed entry still lists them, until the next
+# signing takes them out of the list too (docs/NEXT_SIGNING.md). Empty: "fent" (owner,
+# 2026-12-05: "remove it from Pocket entirely") left the list in the signing of 2026-12-06.
+REMOVED = set()
 # "two pam" (2-PAM) is left out: "two" is read as a number before any name.
 
 
