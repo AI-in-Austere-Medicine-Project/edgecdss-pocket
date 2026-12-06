@@ -1,7 +1,7 @@
 """The Vosk model's fingerprint covers every file in its folder (owner, 2026-12-01,
 ADOPTION.md part 4). A rebuilt graph keeps am/final.mdl byte-identical, so the old check
 (am/final.mdl only) passed a grammar made for one model against another. The board's
-start-up (voice/device.py, voice/autostart.py), install.sh and setup_voice.sh refuse a
+start-up (voice/device.py, voice/autostart.py), install.sh and the Pi Zero's setup_voice.sh refuse a
 grammar whose model_sha256 is not this folder's: "Hearing is for another model."
 """
 import json
@@ -99,7 +99,7 @@ def test_autostart_logs_the_refusal_and_stops(tmp_path, monkeypatch):
 
 
 def test_install_and_setup_check_the_whole_folder():
-    for script in ("device/install.sh", "device/setup_voice.sh"):
+    for script in ("device/install.sh", "device/pi-zero/setup_voice.sh"):
         text = (ROOT / script).read_text()
         assert "check_model(sys.argv[1], g)" in text
         assert 'g["model_am_sha256"] ==' not in text

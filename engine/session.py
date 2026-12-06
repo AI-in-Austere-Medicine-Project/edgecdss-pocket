@@ -9,10 +9,6 @@ whenever more than one is signed, an entry whenever a class holds more than one,
 Rule 1: every number spoken comes from the bank, or is the weight or age read back.
 Rule 2: a dose only after a read-back, on "confirm" alone.
 Rule 3: every confirmed dose goes to `log` with a time.
-
-A test bank (POCKET_TEST=1, owner ruling 2026-11-13) says TEST_NOTICE at boot and
-before every read-back, logs test:true on every line, and says "Unverified." before
-a dose whose entry is check_failed.
 """
 import dataclasses
 import datetime
@@ -42,9 +38,8 @@ SAY_CONFIRM_OR_CANCEL = "Say confirm or cancel."
 CANCELLED = "Cancelled."
 PENDING_S = 30.0     # a read-back not confirmed within this is cancelled
 MISSES_TO_CANCEL = 2
-TEST_NOTICE = "Test set. Not for patient use."
 # The start-up line and the home menu (owner, 2026-11-21): the set's name, version and
-# hash go to the log, not the speaker. The bank names no set, so the kit does.
+# hash go to the log, not the speaker.
 START_UP_LINE = ("Pocket ready. Research prototype, not for patient care. "
                  "Say drugs, procedures, or help.")
 # One drug list, the EMS set (owner, 2026-11-23): no set switching, and the start-up line
@@ -64,16 +59,14 @@ HELP_WRITTEN = (
     "Say yes to hear the dose, or no to cancel. For a procedure, say its name and the weight. For "
     "example: RSI, eighty kilos. Then say next, back or repeat. Say new patient to start again. "
     "Say drugs or procedures to hear what Pocket knows. Say what can I say at any time.")
-_MENU_LETTERS = {"RSI": "R S I", "PFC": "P F C", "EMS": "E M S"}
+_MENU_LETTERS = {"RSI": "R S I"}
 # "What can I say": only what works in the state Pocket is in.
 CAN_SAY_IDLE = "Say drugs, procedures, help, new patient, or a drug or procedure name."
 CAN_SAY_READBACK = "Say yes, no, repeat, or why."
 CAN_SAY_STEPS = "Say next, back, repeat, start over, failed airway, or home."
 CAN_SAY_WEIGHT = "Say the weight, for example eighty kilos."
-SET_NAMES = {"austere-deployment-default": "PFC set", "ems-formulary": "EMS set"}
 # Failed airway's question (owner, 2026-11-21): only "yes" or "no" answers it.
 SAY_YES_OR_NO = "Say yes or no."
-UNVERIFIED = "Unverified."
 # An entry that names its vial (kit_vial: a strength, or "none") gets no volume until
 # Pocket reads kit_vial: the drug's one signed vial is not necessarily the one the
 # entry names (owner, 2026-11-14). null (the vial question stays) and no kit_vial
@@ -244,12 +237,6 @@ def admin_time(e: dict):
     return None
 
 
-def _not_said(e: dict, line: str) -> bool:
-    """Signed text Pocket keeps in the record and does not say (owner ruling, 2026-11-22):
-    the PFC ketamine dilution cautions, since there is no dilution in Pocket."""
-    return e.get("drug") == "ketamine" and e.get("set", "PFC") != "EMS" and "dilution" in line.lower()
-
-
 # Owner rule, 2026-11-23, the whole EMS list: Pocket ignores provider levels (PL) and online
 # medical control (OLMC). It never gates a dose on them and never says them. The signed
 # text keeps them; a clause that names one is left out of what is said.
@@ -299,7 +286,7 @@ def caution_lines(e: dict, volume: bool, conditions=None) -> list:
         out.append("Contraindicated: " + "; ".join(ci) + ".")
     elif conditions is None:
         out.append(NO_CONTRAINDICATIONS)
-    cautions = ["Caution: " + c for c in pick([x for x in e["serve_cautions"] if not _not_said(e, x)])]
+    cautions = ["Caution: " + c for c in pick(e["serve_cautions"])]
     return cautions + out if conditions is None else out + cautions
 
 
@@ -413,14 +400,10 @@ class Session:
         if self.refused:
             return Turn("refused", f"Bank refused: {self.refused}. No doses.")
         bank, short = self.bank, self.bank.hash[:8]
-        name = set_name(bank.kit_id)
         say = START_UP_LINE
-        if bank.test:
-            say = f"{TEST_NOTICE} {say}"
-        self._log({"event": "boot", "time": self._now(), "set": name, "bank_version": bank.version,
-                   "bank_hash": bank.hash, "kit_id": bank.kit_id, "test": bank.test})
-        return Turn("boot", say, data={"bank_version": bank.version, "hash": short,
-                                       "test": bank.test})
+        self._log({"event": "boot", "time": self._now(), "set": f"{bank.set} set" if bank.set else "no set named", "bank_version": bank.version,
+                   "bank_hash": bank.hash, "kit_id": bank.kit_id})
+        return Turn("boot", say, data={"bank_version": bank.version, "hash": short})
 
     def parse(self, text: str) -> Parsed:
         return parse(text, self.vocab)
@@ -480,10 +463,6 @@ class Session:
         if len(p.controls) == 1 and p.controls[0] in MENU_CONTROLS and not (p.unknown or p.has_slots()):
             return MENU_OF.get(p.controls[0], p.controls[0])
         return None
-
-    @property
-    def set_name(self) -> str:
-        return set_name(self.bank.kit_id) if self.bank else ""
 
     def _menu(self, word: str) -> Turn:
         if word == "home":                    # from anywhere; the patient stays
@@ -952,8 +931,6 @@ class Session:
         what = _say_label(entry["indication"], indications.ruled(entry)) if name_label else _say_class(cls)
         parts = [words.sentence(name), what, route_said, *self.patient.said()]
         say = ", ".join(parts) + "."
-        if self.bank.test:
-            say = f"{TEST_NOTICE} {say}"
         stated = self.req.stated + self.req.stated_vial
         if stated:
             say += f" You said {_choice(stated, ', ')}."
@@ -983,11 +960,10 @@ class Session:
             return self._hold(f"No signed dose of {words.say_name(entry['drug'])} can be worked out.")
         else:
             parts = [f"{name} {words.amount(r['display_value'], r['display_units'])}."]
-            signed = "test-set" if self.bank.test else "signed"
             if r["capped"] and not r["floor_applied"]:
-                parts.append(CAPPED.replace("signed", signed))
+                parts.append(CAPPED)
             if r["floor_applied"]:
-                parts.append(RAISED.replace("signed", signed))
+                parts.append(RAISED)
             pinned = entry.get("kit_vial") is not None
             vol = vials.dose_volume(self.bank.kit, entry, round(r["dose_mg"], 4),
                                     contracts.signed_max_mg(entry, weight))
@@ -997,17 +973,13 @@ class Session:
             if timed:
                 parts.append(timed)
             if rule["min"] != rule["max"]:
-                parts.append(f"{'Test range' if self.bank.test else 'Signed range'} {words.span(rule['min'], rule['max'], rule['units'])}.")
+                parts.append(f"Signed range {words.span(rule['min'], rule['max'], rule['units'])}.")
             say = " ".join(parts)
             record["dose"] = f"{r['display_value']:g} {r['display_units']}"
             if not withheld:
                 record.update(volume_ml=vol["volume_ml"], diluted=vol["diluted"],
                               concentration_mg_ml=vol["concentration_mg_ml"])
 
-        if self.bank.test:
-            if entry["check_failed"]:
-                say = f"{UNVERIFIED} {say}"
-            record.update(test=True, check_failed=list(entry["check_failed"]))
         if req.step:
             record.update(procedure=req.step[0], step=req.step[1])
         record.update(time=self._now(), drug=entry["drug"], indication=entry["indication"],
@@ -1031,13 +1003,6 @@ class Session:
             return True
         signed = {p for v in self.bank.kit.get(drug) or [] for p in _vial_phrasings(v)}
         return all(_vial_words(s) in signed for s in stated)
-
-
-def set_name(kit_id: str) -> str:
-    for prefix, name in SET_NAMES.items():
-        if kit_id.startswith(prefix):
-            return name
-    return "Drug set"
 
 
 def _key(e: dict) -> tuple:

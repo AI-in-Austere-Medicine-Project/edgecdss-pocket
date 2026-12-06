@@ -14,7 +14,7 @@ Measured 2026-11-09 with `voice/tools/memprobe.py` on the Pi (Debian 13 trixie, 
 Pi OS kernel, Python 3.13, vosk 0.3.45, piper-tts 1.8.0). Everything is in one process, the
 same way the pocket runs. Audio was a recorded 16 kHz clip: the headset had not reconnected
 after a reboot, so the arecord capture process (a few MB) is not counted. Swap was zram
-(415 MB) with a 512 MB file under it (`device/memory.sh`). The table shows the third of three
+(415 MB) with a 512 MB file under it (`device/pi-zero/memory.sh`, now not maintained). The table shows the third of three
 runs; the others agree within the noise of swap.
 
 | Stage | Resident | In swap | Available on the Pi |
@@ -34,7 +34,7 @@ runs; the others agree within the noise of swap.
   slower than real time: the Vosk pages come back from swap as they are needed.
 - Piper took 3.4–5.6 s to say "Ketamine. Twenty milligrams. Four millilitres of the dilution."
 - **Memory limit.** The firmware puts `cgroup_disable=memory` on the kernel command line of
-  low-RAM Pis, so a cgroup memory ceiling (`device/memory.sh`, pocket.slice) is not
+  low-RAM Pis, so a cgroup memory ceiling (`device/pi-zero/memory.sh`, pocket.slice) is not
   enforced. The owner ruled not to enable it on this board.
 - **Lost log.** During `setup_voice.sh` (which then loaded the model a second time to
   generate the grammar) the board stopped answering, and it later rebooted. The journal is

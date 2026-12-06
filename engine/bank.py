@@ -1,14 +1,13 @@
 """Load the exported bank, or refuse. EdgeCDSS already gated every entry at export;
 this is the device's own check that what it holds is what was signed (rule 1, E1).
 
-A test bank (EMS-TEST, owner ruling 2026-11-13) is bench testing only: unsigned
-entries, status "test", in bank-ems-test.json with test:true in its manifest. It
-loads only when Pocket is started with POCKET_TEST=1, and then nothing else does;
-without it, anything marked test is refused, under any file name."""
+Pocket has no test mode. Anything marked as a bench test list (an entry with status
+"test" or set "EMS-TEST", or a bank or manifest marked test) is refused, under any file
+name. The switch that once loaded such a list (POCKET_TEST=1, 2026-11-13) was removed in
+the code clean-up (PR B, 2026-12-05): no test list ships."""
 import dataclasses
 import hashlib
 import json
-import os
 import pathlib
 import re
 
@@ -35,20 +34,13 @@ RETIRED_DIR = ROOT / "bank" / "retired"
 PFC_RETIRED = RETIRED_DIR / "pfc"
 RETIRED_FILE = "RETIRED.json"
 SIGNED_NAMES = {"bank": "bank.json", "kit": "kit.json", "manifest": "manifest.json"}
-TEST_NAMES = {"bank": "bank-ems-test.json", "kit": "kit-ems-test.json",
-              "manifest": "manifest-ems-test.json"}
-NOT_TESTING = "this is a test set; it loads only with POCKET_TEST=1"
+NOT_TESTING = "this is a test set; Pocket does not load test sets"
 # How an EMS entry was signed (owner, 2026-11-22): the record never claims an item was
 # individually read when it was not.
 READ = "individually read by owner"
 BULK = "bulk-signed by owner without item review"
 REVIEWS = (READ, BULK)
 VIAL_ROUTES = ("IV", "IM", "IN", "PO", "NEB")
-
-
-def testing() -> bool:
-    """POCKET_TEST=1 exactly: any other value is not a request for the test bank."""
-    return os.environ.get("POCKET_TEST") == "1"
 
 
 class BankRefused(Exception):
@@ -63,8 +55,8 @@ class Bank:
     version: str
     hash: str
     commit: str
-    test: bool = False
     kit_id: str = ""
+    set: str = ""                 # the set its manifest names ("EMS"); the retired PFC files name none
     silent: list = dataclasses.field(default_factory=list)
 
     @property
@@ -77,26 +69,10 @@ class Bank:
         return {s["drug"] for s in self.silent} - self.signed_drugs
 
 
-def _test_entry_problem(e: dict):
-    if e.get("status") != "test" or e.get("set") != TEST_SET:
-        return "not a test entry"
-    if e.get("signoff") is True:
-        return "a test entry marked signed"
-    cf = e.get("check_failed")
-    if not isinstance(cf, list) or not all(isinstance(x, str) and x.strip() for x in cf):
-        return "check_failed is not a list of reasons"
-    return None
-
-
-def entry_problem(e: dict, test: bool = False):
+def entry_problem(e: dict):
     missing = [f for f in _REQUIRED if f not in e]
     if missing:
         return f"missing {', '.join(missing)}"
-    if test:
-        why = _test_entry_problem(e)
-        if why:
-            return why
-        return _shape_problem(e)
     if e.get("status") == "test" or e.get("set") == TEST_SET:
         return NOT_TESTING
     if e["signoff"] is not True:
@@ -177,20 +153,13 @@ def retired(directory) -> dict:
     return _json(_read(path), "retired marker") if path.exists() else {}
 
 
-def load_bank(directory, test=None, retired_ok=False) -> Bank:
-    """test: None reads POCKET_TEST. True loads the test bank and nothing else.
-    A retired bank is refused unless retired_ok (tests only)."""
-    test = testing() if test is None else test
+def load_bank(directory, retired_ok=False) -> Bank:
+    """A retired bank is refused unless retired_ok (tests only)."""
     d = pathlib.Path(directory)
     mark = retired(d)
     if mark and not retired_ok:
         raise BankRefused(f"this bank was retired on {mark.get('date')}")
-    names = TEST_NAMES if test else SIGNED_NAMES
-    if not test and not (d / "manifest.json").exists() and (d / TEST_NAMES["manifest"]).exists():
-        raise BankRefused(NOT_TESTING)
-    if test and not (d / TEST_NAMES["manifest"]).exists():
-        raise BankRefused(f"POCKET_TEST=1 loads a test set only, and "
-                          f"{TEST_NAMES['manifest']} is missing")
+    names = SIGNED_NAMES
     manifest = _json(_read(d / names["manifest"]), "manifest")
     bank_blob, kit_blob = _read(d / names["bank"]), _read(d / names["kit"])
     sums = manifest.get("sha256") or {}
@@ -200,11 +169,8 @@ def load_bank(directory, test=None, retired_ok=False) -> Bank:
     bank, kit = _json(bank_blob, "bank"), _json(kit_blob, "kit")
     marked_test = (manifest.get("test") is True or bank.get("test") is True
                    or TEST_SET in (manifest.get("set"), bank.get("set")))
-    if marked_test and not test:
+    if marked_test:
         raise BankRefused(NOT_TESTING)
-    if test and not (manifest.get("test") is True and bank.get("test") is True
-                     and manifest.get("set") == bank.get("set") == TEST_SET):
-        raise BankRefused("POCKET_TEST=1 loads a test set only; this one is not marked test")
 
     version = str(manifest.get("bank_version") or "")
     if not version or bank.get("bank_version") != version:
@@ -218,9 +184,9 @@ def load_bank(directory, test=None, retired_ok=False) -> Bank:
 
     entries = bank.get("entries") or []
     if not entries:
-        raise BankRefused("no test entries" if test else "no signed entries")
+        raise BankRefused("no signed entries")
     for e in entries:
-        why = entry_problem(e, test)
+        why = entry_problem(e)
         if why:
             raise BankRefused(f"{e.get('drug')} {e.get('route')}: {why}")
     for name in bank.get("no_signed_dose") or []:
@@ -241,5 +207,6 @@ def load_bank(directory, test=None, retired_ok=False) -> Bank:
         vials.setdefault(v["drug"], []).append(v)
 
     return Bank(entries=entries, kit=vials, no_signed_dose=bank.get("no_signed_dose") or [],
-                version=version, hash=sums[names["bank"]], commit=commit, test=test,
-                kit_id=str(manifest.get("kit_id") or ""), silent=silent)
+                version=version, hash=sums[names["bank"]], commit=commit,
+                kit_id=str(manifest.get("kit_id") or ""), silent=silent,
+                set=str(manifest.get("set") or ""))

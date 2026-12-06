@@ -15,7 +15,7 @@ import shutil
 import pytest
 
 from engine.procedures import ProceduresRefused, load_procedures
-from engine.session import TEST_NOTICE, boot
+from engine.session import boot
 from grammar.parser import parse
 from grammar.vocabulary import build
 from engine.bank import load_bank
@@ -301,9 +301,9 @@ def test_the_full_version_and_hash_go_to_the_log():
     man = json.loads((BANK / "manifest.json").read_text())
     records = []
     s = boot(BANK, retired_ok=True, log=records.append, now=lambda: "2026-11-21T12:00:00Z")
-    assert records == [{"event": "boot", "time": "2026-11-21T12:00:00Z", "set": "PFC set",
+    assert records == [{"event": "boot", "time": "2026-11-21T12:00:00Z", "set": "no set named",
                         "bank_version": man["bank_version"], "bank_hash": man["sha256"]["bank.json"],
-                        "kit_id": man["kit_id"], "test": False}]
+                        "kit_id": man["kit_id"]}]
     assert _doses(s) == []
     assert s.handle("log").written == "Zero doses logged."
 

@@ -114,7 +114,7 @@ Signed steps are read one at a time (owner, 2026-11-20). They come from `bank/em
   - unsigned drugs (etomidate, vecuronium);
   - the struck pretreat step;
   - any dose at step 10.
-- **What holds:** a procedure that is not wholly signed holds as a whole: "No signed steps for rapid sequence intubation." This covers a missing or unsigned step file, and a step naming an entry that is not in the bank. A test bank (POCKET_TEST=1) has no steps.
+- **What holds:** a procedure that is not wholly signed holds as a whole: "No signed steps for rapid sequence intubation." This covers a missing or unsigned step file, and a step naming an entry that is not in the bank.
 - **Spoken and written forms:** the written form is the signed text. The spoken form says its symbols, units and lone numbers in words ("≈" is "about", "mg/kg" is "milligrams per kilogram", "IV/IO" is "eye vee or eye oh").
 
 ## Build order
@@ -157,21 +157,15 @@ Every answer comes in two forms (owner, 2026-11-19): the spoken form for the voi
 
 ## The EMS set
 
-`bank/ems/` holds the EMS set: the agency formulary's entries, signed by the owner on 2026-11-22 (dose, short quote and page only; the formulary itself is not in the repository). Each entry says how it was signed: `review` is "individually read by owner" or "bulk-signed by owner without item review", and Pocket refuses an EMS entry that says neither. Entries Pocket cannot say yet (mEq, topical) are in `signed_silent`: signed, never spoken as a dose. A weight band the formulary gives no dose is a weight floor (`min_weight`): below it Pocket says "No signed dose at this weight." A drug whose strength is missing or contradicted on its page says milligrams only, with no volume; `kit.json` holds the owner's declared strengths (`review`: "owner-declared, industry standard, not read from kit"); a vial with `routes` serves only those routes. Try it at the bench with `python3 -m engine bank/ems`. On the device, say "E M S set" or "P F C set" to choose the set; the start-up line names the one loaded, and the board remembers it across a power cut.
+`bank/ems/` holds the EMS set: the agency formulary's entries, signed by the owner on 2026-11-22 (dose, short quote and page only; the formulary itself is not in the repository). Each entry says how it was signed: `review` is "individually read by owner" or "bulk-signed by owner without item review", and Pocket refuses an EMS entry that says neither. Entries Pocket cannot say yet (mEq, topical) are in `signed_silent`: signed, never spoken as a dose. A weight band the formulary gives no dose is a weight floor (`min_weight`): below it Pocket says "No signed dose at this weight." A drug whose strength is missing or contradicted on its page says milligrams only, with no volume; `kit.json` holds the owner's declared strengths (`review`: "owner-declared, industry standard, not read from kit"); a vial with `routes` serves only those routes. Try it at the bench with `python3 -m engine bank/ems`. It is the only list Pocket loads (owner, 2026-11-23); the start-up line names no set, and the set is logged.
 
-## Test bank (bench only)
+## No test mode
 
-A test bank is never a bank for patients. EdgeCDSS writes one only with `export_pocket_bank.py --test`: `bank-ems-test.json`, `kit-ems-test.json` and `manifest-ems-test.json` with `"test": true`. Its entries are unsigned and have status "test". The kit is the signed EMS kit. Pocket loads it only when started with `POCKET_TEST=1` (exactly `1`), and then it loads nothing else. Without that, anything marked test is refused, whatever its file names.
+Pocket has no test mode. Anything marked as a bench test list (an entry with status "test" or set "EMS-TEST", or a bank or manifest marked test) is refused, whatever its file names. The switch that once loaded one (`POCKET_TEST=1`) was removed in the code clean-up (2026-12-05); no test list ships.
 
-In test mode Pocket:
-- says "Test set. Not for patient use." at boot and at the start of every read-back;
-- puts `test: true` and the entry's `check_failed` reasons on every log record;
-- says "Unverified." before a dose whose entry failed a transcription check or contradicts its own card;
-- calls a test entry's range, cap and floor "test", never "signed".
+## Vials
 
-Pocket does not read an entry's `kit_vial` yet. Until it does, an entry that names its vial (a strength, or "none") speaks milligrams only: "Milligrams only, no volume." An entry with a null `kit_vial`, and every PFC entry (they carry none), takes its volume from the drug's one signed vial, as before. This applies in any bank, test or signed.
-
-    POCKET_TEST=1 python3 -m engine <dir holding bank-ems-test.json>
+Pocket does not read an entry's `kit_vial` yet. Until it does, an entry that names its vial (a strength, or "none") speaks milligrams only: "Milligrams only, no volume." An entry with a null `kit_vial`, and every PFC entry (they carry none), takes its volume from the drug's one signed vial, as before.
 
 ## Repo layout
 

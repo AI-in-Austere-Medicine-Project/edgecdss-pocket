@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
+# NOT MAINTAINED (clean-up PR B, 2026-12-05). The Pi Zero 2 W was dropped: it is below
+# Pocket's memory floor (docs/BOARDS.md). Kept for the record, not deleted. On the Radxa,
+# device/install.sh does this job; do not run this script there.
 # Phase 2 on the Pi Zero 2 W: Vosk, the small English model, the grammar from the bank,
 # and a report of the headset's audio and button. Safe to run again.
-#   bash device/setup_voice.sh
+#   bash device/pi-zero/setup_voice.sh
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 adopted() { python3 -c "import json,sys; print(json.load(open('model/adopted.json'))[sys.argv[1]])" "$1"; }
 MODEL="$(adopted name)"          # model/adopted.json

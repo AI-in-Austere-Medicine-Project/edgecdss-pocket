@@ -4,7 +4,6 @@ Only signed entries speak. A procedure loads only when it is wholly signed: a na
 signer and a date; every step it orders exists and has text; every dose a step names is
 exactly one signed entry in the loaded bank (drug, indication, population). Anything
 else refuses the whole file, and every procedure then holds ("No signed steps for ...").
-A test bank (POCKET_TEST=1) never loads steps: no RSI step is signed for it (Q9).
 
 Steps are read as signed, one at a time. A step with doses names its signed drugs; the
 medic says which, and that one entry is read back and confirmed like any other dose (Q5).
@@ -149,7 +148,7 @@ def load_procedures(bank_dir, bank=None, retired_ok=False) -> dict:
     from engine.bank import load_bank
     bank = bank if bank is not None else load_bank(bank_dir, retired_ok=retired_ok)
     path = pathlib.Path(bank_dir) / FILE
-    if bank.test or not path.exists():
+    if not path.exists():
         return {}
     try:
         raw = json.loads(path.read_text())

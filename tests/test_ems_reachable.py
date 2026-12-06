@@ -19,8 +19,7 @@ ADULT = ("eighty kilos adult", 80.0)
 CHILD = (("child twenty kilos six years", 20.0), ("child eight kilos one years", 8.0))
 NOT_SAYABLE = {"EMS-147"}                    # "OB Seizures": "ob" is not in the word list
 TWO_ALIKE = {"EMS-017", "EMS-019", "EMS-169", "EMS-170"}   # same label, route and population
-AS_BEFORE = {"EMS-053", "EMS-054",          # diltiazem first and second dose: "Which one" keeps asking
-             "EMS-131"}                     # ketamine, child, pain, IV: "No signed dose at this weight."
+AS_BEFORE = {"EMS-053", "EMS-054"}         # diltiazem first and second dose: "Which one" keeps asking
 UNREACHABLE = NOT_SAYABLE | TWO_ALIKE | AS_BEFORE
 LOG = []
 S = boot(log=LOG.append)      # one session, "new patient" between requests (a boot is 70 ms)
@@ -36,6 +35,10 @@ def phrases(e):
     """(first phrase, answer to "Which one", patient words, weight) to try, in order."""
     more = " ".join(sorted(label_tokens(e["indication"]) & VOCAB.label_words))
     who = [ADULT] if e["population"] == "adult" else list(CHILD)
+    floor = e.get("min_weight")
+    if floor and e["population"] != "adult":    # a child at the signed weight floor (EMS-131 starts at 24 kg)
+        kg = int(floor["kg"]) + (1 if floor["exclusive"] else 0)
+        who.append((f"child {kg} kilos six years", float(kg)))
     for a in indications.TABLE[(e["drug"], e["indication"])]:
         for w, kg in who:
             for first in (f"{words.say_name(e['drug'])} for {a} {e['route'].lower()} {w}",
@@ -84,4 +87,4 @@ def test_the_named_exceptions_are_still_the_only_ones(ems_id):
 
 def test_every_entry_is_either_reached_or_named():
     assert UNREACHABLE <= {e["ems_id"] for e in BANK.entries}
-    assert len(BANK.entries) - len(UNREACHABLE) == 170
+    assert len(BANK.entries) - len(UNREACHABLE) == 171
