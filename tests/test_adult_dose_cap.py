@@ -5,7 +5,7 @@ change only EMS-004 for now."
 
 EMS-004 (15 mg/kg, "over ten minutes") passes EMS-002's 1 g above 66.7 kg. Its single cap is
 now the adult dose, marked as such, and Pocket says so in place of "Capped at the signed
-maximum." No other entry carries an adult-dose cap.
+maximum." Ten more child entries carry one since 2026-12-06 (tests/test_child_cap.py).
 """
 import pytest
 
@@ -48,5 +48,6 @@ def test_the_record_holds_the_rule_and_only_ems_004_has_it():
     assert (cap["value"], cap["units"], cap["adult_dose"]) == (1.0, "g", "EMS-002")
     assert BY_ID["EMS-002"]["rule"] == {"max": 1.0, "min": 1.0, "per_kg": False, "units": "g"}
     assert "never exceeds the adult dose" in BY_ID["EMS-004"]["ruling"]
-    assert [e["ems_id"] for e in BANK.entries + BANK.silent
-            if ((e.get("cap") or {}).get("max_single") or {}).get("adult_dose")] == ["EMS-004"]
+    from tests.test_child_cap import CAPS                  # the owner's ruling of 2026-12-06 adds ten
+    assert sorted(e["ems_id"] for e in BANK.entries + BANK.silent
+                  if ((e.get("cap") or {}).get("max_single") or {}).get("adult_dose")) == sorted(["EMS-004", *CAPS])

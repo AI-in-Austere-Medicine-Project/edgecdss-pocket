@@ -63,7 +63,8 @@ def test_the_cap_is_the_adult_maximum_the_top_of_a_range(ems_id):
     cap = child["cap"]["max_single"]
     assert cap["adult_dose"] == adult["ems_id"]
     assert (cap["value"], cap["units"]) == (adult["rule"]["max"], adult["rule"]["units"])
-    assert "never exceeds the adult" in child["ruling"]
+    assert "never exceeds the adult's signed maximum" in cap["rule"]
+    assert "never exceeds the adult" in child["ruling"] or ems_id in ("EMS-037", "EMS-103", "EMS-104")   # their own ruling stays
 
 
 def test_only_these_and_ems_004_carry_an_adult_cap():

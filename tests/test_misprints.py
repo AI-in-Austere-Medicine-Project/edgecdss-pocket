@@ -5,10 +5,9 @@ the repository; docs/MISPRINTS.md gives each line, what the page prints, what Po
 what decides it.
 
 Each test pins Pocket's whole answer, word for word, and checks the misprinted figure is not
-in it. Drip rates (lines 4, 16, 17, 18): Pocket never says one in a dose line. On "why" it
-reads the signed cautions, and four of those state a drip rate (EMS-015, 144, 145, 146);
-EMS-015's "150 gtt/min" with "over 20 min" is line 16's own contradiction, and waits for the
-owner's ruling (marked xfail, strict: it fails the day it is fixed, so this file is updated).
+in it. Drip rates (lines 4, 16, 17, 18): Pocket never says one, in a dose line or on "why" (owner
+ruling 2026-12-06: the time only). Four signed cautions state a drip rate (EMS-015, 144, 145,
+146); "why" says them without it and logs them as signed (tests/test_no_drip_rate.py).
 """
 import re
 
@@ -137,16 +136,16 @@ SAYS_A_RATE_ON_WHY = {"EMS-015", "EMS-144", "EMS-145", "EMS-146"}
 
 
 def test_only_these_signed_cautions_state_a_drip_rate():
-    """"why" reads an entry's served cautions aloud; these four state a drip rate. Pinned so
-    a new one cannot appear unseen."""
+    """These four signed cautions state a drip rate; "why" says them without it. Pinned so a
+    new one cannot appear unseen."""
     assert {e["ems_id"] for e in BANK.entries if any(RATE.search(c) for c in e["serve_cautions"])} == SAYS_A_RATE_ON_WHY
 
 
-def test_why_says_magnesiums_row_rate_never_the_tables():
-    """EMS-144 to 146 (adult): "200 gtt/min, 10 gtt set", the row's rate, which gives the row's
-    five minutes; never the table's 600 gtt/min (line 18)."""
+def test_why_says_magnesiums_time_and_no_rate():
+    """EMS-144 to 146 (adult): the row's five minutes, and no drip rate, neither the row's
+    200 gtt/min nor the table's 600 gtt/min (line 18)."""
     _e, _k, _t, why = ask("magnesium sulfate for wide complex tachycardia iv eighty kilos adult")
-    assert "200 gtt/min, 10 gtt set" in why and "600" not in why
+    assert "over 5 min" in why and "gtt" not in why and "600" not in why
 
 
 @pytest.mark.parametrize("line, phrases", [
@@ -158,8 +157,7 @@ def test_why_says_no_drip_rate(line, phrases):
     assert not RATE.search(ask(*phrases)[3])
 
 
-@pytest.mark.xfail(strict=True, reason="line 16: EMS-015's signed caution says '150 gtt/min' on 'why' "
-                                       "(100 mL at 150 gtt/min with a 60 gtt set is 40 minutes, not 20); "
-                                       "awaiting the owner's ruling")
 def test_why_says_no_drip_rate_for_amiodarone_child():
-    assert not RATE.search(ask("amiodarone for post resuscitation care iv child twenty kilos six years")[3])
+    """Line 16 (owner ruling 2026-12-06): the time only, "In 100 cc over 20 min."."""
+    why = ask("amiodarone for post resuscitation care iv child twenty kilos six years")[3]
+    assert not RATE.search(why) and "In 100 cc over 20 min." in why

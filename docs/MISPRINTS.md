@@ -19,14 +19,15 @@ The owner's list of 20 lines in the formulary that look like misprints (2026-12-
 | 13 | Pralidoxime, 56 | Table: "Concentration = 30mg.mL" | 2 kg: "Pralidoxime thirty milligrams. Zero point six mils of fifty per mil." | The kit's 50 mg/mL (IM), declared by the owner. |
 | 14 | Diphenhydramine, 21 | Header: "1 Tablet = 25mL" | Adult PO: "Diphenhydramine twenty-five milligrams. Milligrams only, no volume." | No tablet is in the kit; Pocket says milligrams. |
 | 15 | Dextrose, 18 | First column "500mg" (500 g) | 0.5 kg: "Dextrose zero point five grams. Five mils of twenty-five grams per two fifty, as an infusion." | 1 g/kg (10 mL/kg) and the kit's D10W 25 g / 250 mL. |
-| 16 | Amiodarone, 6 | Child: "100cc bag, 60gtts set, 150gtts/min", "over 20min" (it is 40 minutes) | Dose: "…Two mils of fifty per mil. Over twenty minutes." **"Why" says "Caution: In 100 cc over 20 min at 150 gtt/min."** | The row's time. **"Why" carries the contradiction: awaiting a ruling** (test marked xfail). |
+| 16 | Amiodarone, 6 | Child: "100cc bag, 60gtts set, 150gtts/min", "over 20min" (it is 40 minutes) | Dose: "…Two mils of fifty per mil. Over twenty minutes." "Why" says "Caution: In 100 cc over 20 min." | The row's time. Owner ruling 2026-12-06: Pocket never speaks a drip rate; "why" logs the signed line in full. |
 | 17 | Calcium chloride, 15 | "60 gtts set. Infuse @ 300 gtts/min" under "over 10 Minutes" (it is 20) | Child: "…Four mils of one gram per ten. Over ten minutes." "Why" states no rate. | Owner ruling 2026-11-22: the row's time, 10 minutes. |
-| 18 | Magnesium sulfate, 42 | "60 gtts set, then infuse at 600 gtts/min" under "over 5 Minutes" (it is 10) | Child: "Magnesium sulfate one thousand milligrams. Two mils… Over five minutes." Adult "why": "In 100 mL NS over 5 min (200 gtt/min, 10 gtt set)", which is the row's rate and gives 5 minutes. | Owner ruling 2026-11-22: the row's time, 5 minutes. The table's 600 gtt/min is never said. |
+| 18 | Magnesium sulfate, 42 | "60 gtts set, then infuse at 600 gtts/min" under "over 5 Minutes" (it is 10) | Child: "Magnesium sulfate one thousand milligrams. Two mils… Over five minutes." Adult "why": "In 100 mL NS over 5 min." | Owner ruling 2026-11-22: the row's time, 5 minutes. Owner ruling 2026-12-06: no drip rate is said, neither the row's 200 gtt/min nor the table's 600. |
 | 19 | Ondansetron, 52–53 | Table: 0.3 mL at 6 kg; row: "Only if >6kg" | 6 kg, IV or IM: "No signed dose at this weight." | Owner ruling 2026-12-06: the floor is above 6 kg, as the row prints. |
 | 20 | Acetaminophen, 1 | Table: "No IV dose" 2 to 8–9 kg; the row has no floor | 4 and 8 kg, IV: "No signed dose at this weight." | The signed floor, 10 kg, from the table. |
 
-**Drip rates.** Pocket never says a drip rate in a dose line; a test checks every entry's dose line. On "why", Pocket reads an entry's served cautions aloud. Four of them state a drip rate:
-- EMS-144, 145 and 146 (magnesium, adult) say "200 gtt/min, 10 gtt set". That is the row's rate and agrees with its five minutes.
-- EMS-015 (amiodarone, child) says "150 gtt/min" with "over 20 min". That is line 16's contradiction, and it waits for the owner's ruling.
+**Drip rates.** Owner ruling 2026-12-06: Pocket never speaks a drip rate, in a dose line or on "why"; it says the time only. Five signed cautions state one, and "why" says each without it:
+- EMS-015 (amiodarone, child): "In 100 cc over 20 min." (signed: "… at 150 gtt/min", line 16).
+- EMS-144, 145 and 146 (magnesium, adult): "In 100 mL NS over 5 min." (signed: "(200 gtt/min, 10 gtt set)").
+- EMS-012 (amiodarone, adult): "Infusion over 10 min." (signed: "…, 60 gtt set wide open").
 
-A test pins these four, so a fifth cannot appear unseen.
+The signed lines are unchanged in the list, and "why" logs each in full ("Caution as signed: …"). EMS-075 (epinephrine infusion, adult) names a "60 gtt set" with no rate; it is said as signed.

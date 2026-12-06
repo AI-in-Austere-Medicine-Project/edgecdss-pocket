@@ -83,6 +83,10 @@ def _rest() -> str:
         if e["ems_id"] == "EMS-004":                       # adult-dose cap, tests/test_adult_dose_cap.py
             e["cap"] = {"max_cumulative": None, "max_single": None}
             e.pop("ruling", None)
+        if e["ems_id"] in ("EMS-003", "EMS-036", "EMS-037", "EMS-102", "EMS-103", "EMS-104", "EMS-105", "EMS-106", "EMS-107", "EMS-108"):   # child cap, tests/test_child_cap.py
+            e["cap"]["max_single"] = None
+            if (e.get("ruling") or "").startswith("Owner ruling 2026-12-06: a child's dose never"):
+                e.pop("ruling", None)
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],
                       b["unsigned_left_out"], b["bank_version"], b["set"], b["notice"]],
