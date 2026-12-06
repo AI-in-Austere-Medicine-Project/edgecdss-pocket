@@ -17,9 +17,10 @@ def test_the_manifest_names_the_ems_set_not_the_test_list():
 
 def test_the_label_left_the_fingerprints_alone():
     """The label changed no fingerprint. The bank's moved once since, with the dose-check
-    signing of 2026-12-06 (tests/test_dose_check_read.py); the kit's has not."""
+    signing of 2026-12-06 (tests/test_dose_check_read.py), then with the dose rulings of the same day
+    (tests/test_dose_rulings_read.py); the kit's has not."""
     for name in ("bank.json", "kit.json"):
         assert hashlib.sha256((BANK_DIR / name).read_bytes()).hexdigest() == MANIFEST["sha256"][name]
     assert MANIFEST["sha256"] == {
-        "bank.json": "e0804f92a489c8f8982862a65c9445a918d0d7b60d9f93c45677ae69f7031c3a",   # 2026-12-06
+        "bank.json": "715c3d7d061a34a60651e21174e16008d47a230e09cef1de9e75c1f6810e3e9a",   # 2026-12-06, dose rulings
         "kit.json": "dc2ba5a1885784334e9f4c11eca7369cea0d44e45dc535bb372ce570b6b28aff"}
