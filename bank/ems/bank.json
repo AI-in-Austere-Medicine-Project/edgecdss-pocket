@@ -4441,7 +4441,7 @@
    "population": "peds",
    "quote": "Allergic Reaction/Anaphylaxis | 0.6mg/kg Max: 1mL | IV/IO/IM/PO",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 0.6,
@@ -4471,7 +4471,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [],
@@ -4529,7 +4530,7 @@
    "population": "peds",
    "quote": "Allergic Reaction/Anaphylaxis | 0.6mg/kg Max: 1mL | IV/IO/IM/PO",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IM",
    "rule": {
     "max": 0.6,
@@ -4559,7 +4560,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [],
@@ -4617,7 +4619,7 @@
    "population": "peds",
    "quote": "Allergic Reaction/Anaphylaxis | 0.6mg/kg Max: 1mL | IV/IO/IM/PO",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "PO",
    "rule": {
     "max": 0.6,
@@ -4647,7 +4649,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [],
@@ -6077,7 +6080,7 @@
    "population": "peds",
    "quote": "Mild to severe allergic reaction | 1mg/kg Max: 25mg (0.5mL) | IM/IV/IO",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 1.0,
@@ -6107,7 +6110,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [],
@@ -6177,7 +6181,7 @@
    "population": "peds",
    "quote": "Mild to severe allergic reaction | 1mg/kg Max: 25mg (0.5mL) | IM/IV/IO",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IM",
    "rule": {
     "max": 1.0,
@@ -6207,7 +6211,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [],
@@ -7570,7 +7575,7 @@
    "repeat": [
     "Repeat: OLMC for repeat IM doses."
    ],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IM",
    "rule": {
     "max": 0.01,
@@ -7601,7 +7606,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -7770,9 +7776,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -7861,9 +7865,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -7952,9 +7954,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8043,9 +8043,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8136,9 +8134,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8229,9 +8225,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8322,9 +8316,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8417,9 +8409,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8512,9 +8502,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8607,9 +8595,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8703,9 +8689,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8799,9 +8783,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 300 mcg total",
@@ -8895,9 +8877,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": null,
     "max_single": null
@@ -8947,7 +8927,7 @@
    "population": "peds",
    "quote": "Pain management | 1.5-2mcg/kg | IN",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IN",
    "rule": {
     "max": 2.0,
@@ -8977,12 +8957,11 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 2 mcg/kg total",
@@ -9081,9 +9060,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 2 mcg/kg total",
@@ -9182,9 +9159,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 2 mcg/kg total",
@@ -9288,9 +9263,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 2 mcg/kg total",
@@ -9394,9 +9367,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 2 mcg/kg total",
@@ -9500,9 +9471,7 @@
    "version": "1.0.0"
   },
   {
-   "aliases": [
-    "fent"
-   ],
+   "aliases": [],
    "cap": {
     "max_cumulative": {
      "rule": "max 2 mcg/kg total",
@@ -11175,7 +11144,7 @@
    "population": "peds",
    "quote": "Pain | 0.4mg/kg Max: 0.25mL | IM",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IM",
    "rule": {
     "max": 0.4,
@@ -11205,7 +11174,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -11270,7 +11240,7 @@
    "repeat": [
     "Repeat: q 10–20 min to effect."
    ],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 1.0,
@@ -11300,7 +11270,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -11370,7 +11341,7 @@
    "population": "peds",
    "quote": "Procedural Sedation / lifesaving procedure | 4mg/kg Max: 4mL | IM",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IM",
    "rule": {
     "max": 4.0,
@@ -11399,7 +11370,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -11458,7 +11430,7 @@
    "population": "peds",
    "quote": "Rapid Sequence Induction | 2mg/kg Max: 2mL | IV/IO",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 2.0,
@@ -11487,7 +11459,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -11624,7 +11597,7 @@
    "population": "peds",
    "quote": "IO Flush | 0.5mg/kg Max:2mL | Slow IO push",
    "repeat": [],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 0.5,
@@ -11653,7 +11626,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [],
@@ -13756,7 +13730,7 @@
    "repeat": [
     "Repeat: PRN to effect."
    ],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 0.1,
@@ -13787,7 +13761,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -13870,7 +13845,7 @@
    "repeat": [
     "Repeat: PRN to effect."
    ],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IM",
    "rule": {
     "max": 0.1,
@@ -13901,7 +13876,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -13984,7 +13960,7 @@
    "repeat": [
     "Repeat: PRN to effect."
    ],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IN",
    "rule": {
     "max": 0.1,
@@ -14015,7 +13991,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
@@ -14090,7 +14067,7 @@
    "repeat": [
     "Repeat: PRN to effect."
    ],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 0.05,
@@ -14120,7 +14097,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
   },
   {
    "aliases": [
