@@ -20,14 +20,14 @@ BANK = pp.load_bank(BANK_DIR)
 PROCS = pp.load_procedures(BANK_DIR, BANK)
 VOCAB = pp.vocabulary(BANK)
 
-API = {"API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures",
+API = {"API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures", "menu", "choices",
        "session", "start_up_line", "vocabulary", "read", "drug_names", "words",
        "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names"}
 
 
 def test_the_interface_is_exactly_what_the_portal_uses():
     assert set(pp.__all__) == API
-    assert pp.API_VERSION == 1
+    assert pp.API_VERSION == 2      # 2: menu and choices, for taps (owner, 2026-12-06)
     assert all(hasattr(pp, n) for n in API)
 
 
