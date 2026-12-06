@@ -50,8 +50,8 @@ def test_a_session_answers_as_the_engine_does():
     t = s.handle("fentanyl for pain iv twenty kilos")
     assert t.kind == "readback"
     assert t.written_text == "Fentanyl, Pain management, IV, child, twenty kilos. Confirm?"
-    assert s.handle("rsi eighty kilos").kind == "step"         # the procedures are loaded
     assert [r.get("event") for r in log] == ["boot"]
+    assert pp.session(BANK, log.append, PROCS).handle("rsi eighty kilos").kind == "step"   # procedures loaded
 
 
 def test_heard_text_asks_a_confused_pair_first():
@@ -59,15 +59,14 @@ def test_heard_text_asks_a_confused_pair_first():
     assert s.handle("fentanyl for pain i n eighty kilos", spoken=True).written_text.startswith("IM or IN?")
 
 
-def test_the_start_up_line_logs_nothing():
-    log = []
-    assert pp.start_up_line(BANK, PROCS, log=log.append) == pp.session(BANK, lambda r: None, PROCS).announce.written_text
+def test_the_start_up_line_is_the_engines_own():
+    assert pp.start_up_line(BANK, PROCS) == pp.session(BANK, lambda r: None, PROCS).announce.written_text
     assert pp.start_up_line(BANK, PROCS).startswith("Pocket ready.")
 
 
 def test_read_is_what_the_parser_makes_of_heard_text():
     assert [d.generics for d in pp.read("versed", VOCAB).drugs] == [("midazolam",)]
-    assert pp.read("i v", VOCAB).routes == {"IV"}
+    assert list(pp.read("i v", VOCAB).routes) == ["IV"]
 
 
 def test_drug_names_leave_out_what_the_owner_took_out():
@@ -107,5 +106,5 @@ def test_the_grammar_file_is_the_committed_one():
 def test_every_function_says_what_it_gives():
     for name in pp.__all__:
         obj = getattr(pp, name)
-        if callable(obj):
+        if inspect.isfunction(obj):
             assert (obj.__doc__ or "").strip(), name

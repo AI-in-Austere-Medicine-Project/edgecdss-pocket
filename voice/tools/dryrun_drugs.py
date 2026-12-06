@@ -18,7 +18,8 @@ import wave
 
 from engine.bank import BANK_DIR, load_bank
 from engine.session import boot
-from grammar.vocabulary import MEDIC_NAMES, _say_term, build, REMOVED
+from grammar.vocabulary import build
+from pocket_portal import drug_names
 from voice import spoken
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -26,22 +27,14 @@ VOICES = ("af_nicole", "am_liam", "bf_lily")
 
 
 def names():
+    """Every sayable name of every signed drug (pocket_portal.drug_names: the same list the
+    teach page uses), with the drugs Pocket asks between when a name is heard."""
     bank = load_bank(BANK_DIR)       # the EMS set, the one drug list (owner, 2026-11-23)
     vocab = build(bank)
-    groups = {}
-    for e in bank.entries + bank.silent:
-        groups.setdefault(e["drug"], [e["drug"]])
-        groups[e["drug"]] += [a for a in e["aliases"] if a not in groups[e["drug"]] and a not in REMOVED]
-    for said, generic in MEDIC_NAMES.items():
-        if generic in groups:
-            groups[generic].append(said)
     out = []
-    for drug, raw in sorted(groups.items()):
-        said = [s for s in dict.fromkeys(_say_term(n) for n in raw) if s]
-        for name in said:
-            options = vocab.drug_terms.get(name, ())
-            out.append({"drug": drug, "name": name, "primary": said[0],
-                        "asks": list(options) if len(options) > 1 else []})
+    for row in drug_names(bank):
+        options = vocab.drug_terms.get(row["name"], ())
+        out.append({**row, "asks": list(options) if len(options) > 1 else []})
     return out
 
 
