@@ -219,6 +219,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `owner_clips.py` | Where your recorded clips are, and what the 4 hearing tests on them do without them: skip with the banner, or fail on the Jetson. Not a test file. | hand | T |
 | `test_no_test_mode.py` | Pocket has no test mode: anything marked as a test list is refused, and `POCKET_TEST=1` changes nothing. | hand | T |
 | `test_dose_check_read.py` | The dose check (2026-12-06): the 17 entries you read are marked individually read, "fent" left the list in the same signing, and nothing else in any entry changed. | hand | T |
+| `test_infusion_volume.py` | An entry signed as an infusion (its printed route says "infusion", or it states a time) gives its volume above 60 mL, under its signed cap; dextrose says "as an infusion" (owner, 2026-12-06). Exactly six entries change: EMS-004, 050, 051, 052, 113, 114. | hand | T |
 | `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
 | `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
 | `test_pocket_portal.py` | The portal's one interface: exactly what it offers, that a session and the lists are the engine's own, and that the teach page and the dry runs use one name list ("fent" left out once). | hand | T |

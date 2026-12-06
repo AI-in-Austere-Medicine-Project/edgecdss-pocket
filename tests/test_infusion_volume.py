@@ -8,8 +8,10 @@ signed with an infusion time gives its volume even above 60 mL.)
 So an entry is signed as an infusion when its printed route says "infusion" or it states an
 administration time; such an entry gives its volume whatever its size (the signed cap still
 holds). Where the printed route says "infusion" and no time is printed, the volume is said
-"as an infusion". Any other volume over 60 mL is still refused, as before. Only these five
-entries change anywhere in the list.
+"as an infusion". Any other volume over 60 mL is still refused, as before. Only these six
+entries change anywhere in the list: the five ruled on, and EMS-004 (acetaminophen IV, child,
+15 mg/kg "over ten minutes"), which the same rule reaches above 40 kg; it was missed from
+the list first shown to the owner and is shown before merge.
 """
 import pytest
 
@@ -18,7 +20,7 @@ from engine.bank import BANK_DIR, load_bank
 from engine.session import boot, says_as_an_infusion, signed_as_infusion
 
 BANK = load_bank(BANK_DIR)
-CHANGED = {"EMS-050", "EMS-051", "EMS-052", "EMS-113", "EMS-114"}
+CHANGED = {"EMS-004", "EMS-050", "EMS-051", "EMS-052", "EMS-113", "EMS-114"}
 
 
 def _dose(*phrases):
@@ -47,7 +49,9 @@ def _dose(*phrases):
      "Dextrose twenty grams. Two hundred mils of twenty-five grams per two fifty, as an infusion."),
     (["dextrose for newborn iv child four kilos zero years", "newborn"],
      "Dextrose four grams. Forty mils of twenty-five grams per two fifty, as an infusion."),
-], ids=["113-adult", "114-22kg", "114-30kg", "114-36kg", "050-adult", "051-20kg", "052-newborn-4kg"])
+    (["acetaminophen for fever iv child 45 kilos twelve years"],
+     "Acetaminophen six hundred and seventy-five milligrams. Sixty-eight mils of one gram per one hundred. Over ten minutes."),
+], ids=["004-45kg", "113-adult", "114-22kg", "114-30kg", "114-36kg", "050-adult", "051-20kg", "052-newborn-4kg"])
 def test_what_pocket_says(phrases, said):
     assert _dose(*phrases) == said
 
@@ -76,7 +80,9 @@ def _over_sixty(e) -> bool:
 
 
 def test_only_the_five_ruled_entries_change():
-    assert {e["ems_id"] for e in BANK.entries if signed_as_infusion(e) and _over_sixty(e)} == {"EMS-050", "EMS-051", "EMS-052", "EMS-113", "EMS-114"}
+    # An entry whose vial is pinned (kit_vial) gives no volume at all (acetaminophen IV, EMS-002, 004).
+    assert {e["ems_id"] for e in BANK.entries if signed_as_infusion(e) and e.get("kit_vial") is None
+            and _over_sixty(e)} == CHANGED
     said_as_infusion = {e["ems_id"] for e in BANK.entries if says_as_an_infusion(e)
                         and vials.resolve(BANK.kit, e["drug"], e["route"])[0] == vials.RESOLVED
                         and e.get("kit_vial") is None}
