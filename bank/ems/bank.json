@@ -1945,7 +1945,12 @@
    ],
    "cap": {
     "max_cumulative": null,
-    "max_single": null
+    "max_single": {
+     "rule": "the adult dose, 1 g (EMS-002): a child's dose never exceeds the adult dose (owner rule 2026-12-06; the page prints no cap)",
+     "units": "g",
+     "value": 1.0,
+     "adult_dose": "EMS-002"
+    }
    },
    "cautions": [
     {
@@ -2034,7 +2039,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "ruling": "Owner rule 2026-12-06: a child's dose never exceeds the adult dose, here 1 g (EMS-002), since the page prints no cap. Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [],

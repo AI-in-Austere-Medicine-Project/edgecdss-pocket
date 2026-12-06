@@ -29,6 +29,9 @@ PEDIATRIC_WEIGHT_CEILING_KG = 40.0  # EdgeCDSS openai_client: not spoken, a gate
 ROUTE_ORDER = ("IV", "IM", "IN", "PO", "NEB")
 NO_SIGNED_VIAL = "No signed vial, no volume."
 CAPPED = "Capped at the signed maximum."
+# A child's dose never exceeds the adult dose (owner rule, 2026-12-06): a cap that is the adult
+# dose names the adult entry ("adult_dose") and is said this way. Only EMS-004 has one.
+CAPPED_ADULT = "Capped at the adult dose."
 RAISED = "Raised to the signed minimum."
 ASK_ADULT = "Adult? Say adult, or give the age or the weight."  # ADULT_CONFIRM_ASK
 ASK_ESTIMATE = "I only have an estimate. Say the weight to confirm it."  # WEIGHT_CONFIRM_ASK
@@ -977,7 +980,8 @@ class Session:
         else:
             parts = [f"{name} {words.amount(r['display_value'], r['display_units'])}."]
             if r["capped"] and not r["floor_applied"]:
-                parts.append(CAPPED)
+                adult = (((entry.get("cap") or {}).get("max_single")) or {}).get("adult_dose")
+                parts.append(CAPPED_ADULT if adult else CAPPED)
             if r["floor_applied"]:
                 parts.append(RAISED)
             pinned = entry.get("kit_vial") is not None
