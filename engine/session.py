@@ -390,6 +390,17 @@ class Run:
         return bool(self.proc.branch) and self.steps is not None and self.i == len(self.steps)
 
 
+# The words a route tap sends (typed "in" is read as a route only in some places).
+ROUTE_TAP = {"IV": "iv", "IM": "im", "IO": "io", "IN": "intranasal", "PO": "po", "NEB": "neb"}
+
+
+def _tap(label: str, say: str, entries=None) -> dict:
+    out = {"label": label, "say": say}
+    if entries is not None:
+        out["entries"] = list(entries)
+    return out
+
+
 def _choice(items: list, joiner: str = " or ") -> str:
     items = list(items)
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + joiner + items[-1]
@@ -467,7 +478,69 @@ class Session:
         return _said(self._turn(text, spoken))
 
     def _turn(self, text: str, spoken: bool) -> Turn:
-        return self._child_held(self._turn_for(text, spoken))
+        return self._tag(self._child_held(self._turn_for(text, spoken)))
+
+    # ── taps (owner, 2026-12-06, the v2.0 web page) ────────────────────────
+    # Each question says what it asks for (data["asks"]) and, when the answer is one of a
+    # few, the choices: [{"label": shown, "say": the words a tap sends, "entries": ems ids
+    # the choice keeps}]. A tap is the same as typing its words; nothing here decides.
+
+    def _tag(self, turn: Turn) -> Turn:
+        if "asks" in turn.data or turn.kind not in ("ask", "readback", "step"):
+            return turn
+        say = turn.say
+        if turn.kind == "readback" or say.endswith(SAY_CONFIRM_OR_CANCEL):
+            turn.data.update(asks="confirm", choices=[_tap("Yes", "confirm"), _tap("No", "cancel")])
+        elif turn.kind == "step":
+            step = self._run.steps[self._run.i] if (self._run and self._run.steps
+                                                    and self._run.i < len(self._run.steps)) else None
+            drugs = [self._drug_tap(d) for d in (step.drugs if step else ())]
+            turn.data.update(asks="step", choices=[_tap("Next", "next"), _tap("Back", "back"),
+                                                   _tap("Repeat", "repeat"), *drugs])
+        elif say.endswith(SAY_YES_OR_NO):
+            turn.data.update(asks="yes_no", choices=[_tap("Yes", "yes"), _tap("No", "no")])
+        elif say.endswith(("Weight?", ASK_ADULT, ASK_ESTIMATE, "Kilos or pounds?", "Say the number again.")):
+            turn.data.update(asks="patient", choices=[])
+        elif say.endswith("Age in years?"):
+            turn.data.update(asks="age", choices=[])
+        elif say.endswith("Which drug?"):
+            turn.data.update(asks="drug", choices=self.drug_taps())
+        return turn
+
+    def _drug_tap(self, generic: str) -> dict:
+        return _tap(words.sentence(generic), self.vocab.listed_name(generic),
+                    [e["ems_id"] for e in self.bank.entries if e["drug"] == generic and e.get("ems_id")])
+
+    def drug_taps(self) -> list:
+        """Every signed drug, by name, as a tap."""
+        return [self._drug_tap(d) for d in sorted(self.bank.signed_drugs)]
+
+    def _said_after(self, p: Parsed, req) -> list:
+        """What req.said becomes when `p` answers (as _slots works it out)."""
+        mine = [e for e in self.bank.entries if e["drug"] == req.drug]
+        as_asked = [t for t, after_for in p.condition_terms
+                    if after_for or (req.asked and any(indications.answers(e, [t]) for e in mine))]
+        return (p.indication if p.classes else req.said + p.indication) + as_asked
+
+    def _use_tap(self, label: str, fit: list) -> dict:
+        """The words that answer the question with this use and no other: its printed
+        phrases, then the owner's words, then its label's own words."""
+        req, drug = self.req, self.req.drug
+        mine = [e for e in fit if e["indication"] == label]
+        own_words = " ".join(sorted(label_tokens(label) & self.vocab.label_words))
+        phrases = [*indications.TABLE.get((drug, label), ()), *indications.accepted().get((drug, label), ())]
+        tries = [*phrases, own_words, *(f"{x} {own_words}" for x in phrases)]
+        for said in dict.fromkeys(x.strip() for x in tries if x.strip()):
+            p = self.parse(said)
+            if (p.unknown or p.drugs or p.routes or p.controls or p.weight or p.age or p.procedures
+                    or p.bare_number or p.stated or p.stated_vial or self._procedure_named(p)):
+                continue
+            after = self._said_after(p, req)
+            left = list(dict.fromkeys(e["indication"] for e in fit if indications.answers(e, after)))
+            exact = [lb for lb in left if set(indications.same(lb)) == set(indications.same(" ".join(after)))]
+            if left == [label] or (label in left and exact == [label]):
+                return _tap(_say_label(label), said, [e.get("ems_id") for e in mine])
+        return _tap(_say_label(label), own_words, [e.get("ems_id") for e in mine])
 
     def _child_held(self, turn: Turn) -> Turn:
         """A procedure held whole for a child (RSI, owner, 2026-11-23): once the patient
@@ -850,7 +923,8 @@ class Session:
         req, patient = self.req, self.patient
         if req.options:
             names = [words.say_name(o) for o in req.options]
-            return Turn("ask", words.sentence(_choice(names)) + "?")
+            return Turn("ask", words.sentence(_choice(names)) + "?",
+                        data={"asks": "drug", "choices": [self._drug_tap(o) for o in req.options]})
         drug = req.drug
         if req.step_held:
             return self._hold(STEP_HELD.format(name=words.say_name(req.step_held)))
@@ -859,7 +933,8 @@ class Session:
                 return self._hold(SIGNED_SILENT.format(name=words.say_name(drug).capitalize()))
             return self._hold(f"No signed dose for {req.heard}.")
         if req.route_options:
-            return Turn("ask", _choice(list(req.route_options)) + "?")
+            return Turn("ask", _choice(list(req.route_options)) + "?",
+                        data={"asks": "route", "choices": [_tap(r, ROUTE_TAP[r]) for r in req.route_options]})
 
         name = words.say_name(drug)
         cands = [e for e in self.bank.entries if e["drug"] == drug]
@@ -918,7 +993,8 @@ class Session:
         labels = list(dict.fromkeys(e["indication"] for e in fit))
         if own and not req.said and len(labels) > 1:
             req.asked = True
-            return Turn("ask", f"Which indication: {_choice([_say_label(lb) for lb in labels], ', or ')}?")
+            return Turn("ask", f"Which indication: {_choice([_say_label(lb) for lb in labels], ', or ')}?",
+                        data={"asks": "use", "choices": [self._use_tap(lb, fit) for lb in labels]})
         classes = list(dict.fromkeys(e["indication_class"] for e in fit))
         if len(classes) > 1 and not own:
             return Turn("ask", f"Which indication: {_choice([_say_class(c) for c in classes])}?")
@@ -926,7 +1002,8 @@ class Session:
 
         routes = [r for r in ROUTE_ORDER if any(e["route"] == r for e in fit)]
         if len(routes) > 1:
-            return Turn("ask", f"Which route: {_choice(routes)}?")
+            return Turn("ask", f"Which route: {_choice(routes)}?", data={"asks": "route", "choices": [
+                _tap(r, ROUTE_TAP[r], [e.get("ems_id") for e in fit if e["route"] == r]) for r in routes]})
         route_said = req.route or routes[0]
 
         if any(contracts.age_band(e) for e in fit):
@@ -944,7 +1021,10 @@ class Session:
             if len(fit) > 1:
                 req.asked = True
                 return Turn("ask", "Which one: "
-                            + _choice([indications.TELL[e["ems_id"]][0] for e in fit], ", or ") + "?")
+                            + _choice([indications.TELL[e["ems_id"]][0] for e in fit], ", or ") + "?",
+                            data={"asks": "one", "choices": [_tap(indications.TELL[e["ems_id"]][0],
+                                                                  indications.TELL[e["ems_id"]][1][0],
+                                                                  [e["ems_id"]]) for e in fit]})
         labels = list(dict.fromkeys(e["indication"] for e in fit))
         several = _class_labels(self.bank, drug, cls, routes[0], patient, years)
         if len(labels) > 1:
@@ -956,7 +1036,9 @@ class Session:
                 exact = [lb for lb in labels if label_tokens(lb) == said]
             if len(exact) != 1:
                 return Turn("ask", "Which one: "
-                            + _choice([_say_label(lb, own) for lb in labels], ", or ") + "?")
+                            + _choice([_say_label(lb, own) for lb in labels], ", or ") + "?",
+                            data={"asks": "one", "choices": [self._use_tap(lb, fit) for lb in labels]}
+                            if own else {})
             labels = exact
         entry = [e for e in fit if e["indication"] == labels[0]]
         if len(entry) != 1:

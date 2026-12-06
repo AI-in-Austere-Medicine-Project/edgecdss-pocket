@@ -28,7 +28,7 @@ Every file in edgecdss-pocket, as of Pocket main `0013df3` (2026-12-06), with cl
 | `LICENSE` | MIT licence for the code. | hand | H |
 | `pytest.ini` | Tells the test runner the three test folders and to import from the repo root. | hand | T |
 | `conftest.py` | Ends a test run with a loud banner when the hearing tests on your voice were skipped (your clips not here). | hand | T |
-| `pocket_portal.py` | **The one module the web portal imports** (clean-up PR C): the list, the engine session, the start-up line, the word lists (drug names, routes, procedures, commands), the dry-run misses, the grammar file, hearing and the signed name voice. Renaming Pocket's other files cannot break the web page; changing this one means changing the portal too (`API_VERSION`). The drug dry run and the words dry run take their lists from it. | hand | W, T (`test_pocket_portal.py`), H (the dry-run tools) |
+| `pocket_portal.py` | **The one module the web portal imports** (clean-up PR C): the list, the engine session, the start-up line, the tap menu and each question's choices (API 2, 2026-12-06), the word lists (drug names, routes, procedures, commands), the dry-run misses, the grammar file, hearing and the signed name voice. Renaming Pocket's other files cannot break the web page; changing this one means changing the portal too (`API_VERSION`). The drug dry run and the words dry run take their lists from it. | hand | W, T (`test_pocket_portal.py`), H (the dry-run tools) |
 | `.gitignore` | Keeps out of the repo: caches, `bench-out/` (recordings, including your clips), `models/`, `replay-out/`. | hand | everything (git) |
 
 ## `bank/`: the signed drug list and procedures

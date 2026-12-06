@@ -46,8 +46,8 @@ def test_a_procedure_tap_starts_it():
     for p in pp.menu(BANK, PROCS)["procedures"]:
         s = pp.session(BANK, lambda r: None, PROCS)
         t = s.handle(p["say"])
-        assert pp.choices(t)["asks"] == "patient", t.written_text
-        t = s.handle("adult 80 kilos")
+        if pp.choices(t)["asks"] == "patient":          # RSI asks the weight; failed airway does not
+            t = s.handle("adult 80 kilos")
         assert t.kind == "step", t.written_text
         assert [c["say"] for c in pp.choices(t)["choices"]][:3] == ["next", "back", "repeat"]
 
