@@ -50,7 +50,7 @@ def _declared(rec):
 
 
 def _volume(eid, dose_mg):
-    kit = load_bank(EMS, test=False).kit
+    kit = load_bank(EMS).kit
     return V.dose_volume(kit, ENTRIES[eid], dose_mg)["volume_ml"]
 
 
@@ -144,4 +144,4 @@ def test_a_vial_route_that_is_not_a_route_is_refused(tmp_path):
     man["sha256"]["kit.json"] = hashlib.sha256(blob).hexdigest()
     (tmp_path / "b" / "manifest.json").write_text(json.dumps(man))
     with pytest.raises(BankRefused, match="routes"):
-        load_bank(tmp_path / "b", test=False)
+        load_bank(tmp_path / "b")

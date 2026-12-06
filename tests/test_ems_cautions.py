@@ -13,7 +13,7 @@ import re
 import pytest
 
 from engine.bank import BANK_DIR, load_bank
-from engine.session import boot, holding_conditions, without_pl_olmc
+from engine.session import NO_DOSE_AT_WEIGHT, boot, holding_conditions, without_pl_olmc
 from engine.words import say_name
 from grammar.vocabulary import CONDITIONS, CONDITION_PATTERNS, build
 from tests.test_ems_reachable import UNREACHABLE, fresh, phrases
@@ -25,7 +25,10 @@ VOLUME = re.compile(r"(?i)(?<![a-z/])(ml|cc)(?![a-z])")
 
 
 def walk(e, conditions=""):
-    """(why before the dose, the dose, why after it) for e, with conditions said first."""
+    """(why before the dose, the dose, why after it) for e, with conditions said first. A hold
+    is returned only when no phrase reads e back (a child under its weight floor holds, and
+    the next weight is tried)."""
+    held = None
     for first, more, _kg in phrases(e):
         s = fresh()
         if conditions:
@@ -38,7 +41,10 @@ def walk(e, conditions=""):
             dose = s.handle("confirm")
             return before, dose, s.handle("why")
         if t.kind == "hold":
-            return t, None, None
+            if held is None or held.say == NO_DOSE_AT_WEIGHT:   # a weight floor yields to any other hold
+                held = t
+    if held:
+        return held, None, None
     raise AssertionError(f"{e['ems_id']} not reached")
 
 

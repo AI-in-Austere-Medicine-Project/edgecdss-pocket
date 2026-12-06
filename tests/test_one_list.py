@@ -27,7 +27,7 @@ def test_pocket_loads_the_ems_set_and_nothing_else():
     assert BANK_DIR == ROOT / "bank" / "ems"
     s = boot()
     assert s.bank.kit_id.startswith("ems-formulary") and len(s.bank.entries) == 178
-    assert s.set_name == "EMS set" and sorted(s.procedures) == ["failed airway", "rsi"]
+    assert s.records[0]["set"] == "EMS set" and sorted(s.procedures) == ["failed airway", "rsi"]
     assert not (ROOT / "bank" / "bank.json").exists()          # nothing left where the PFC set was
 
 
@@ -43,7 +43,7 @@ def test_the_set_words_are_gone(said):
     assert "ems set" not in CONTROLS and "pfc set" not in CONTROLS
     s = boot()
     t = s.handle(spoken.normalise(said), spoken=True)
-    assert t.kind == "unrecognised" and s.set_name == "EMS set"
+    assert t.kind == "unrecognised"
 
 
 @pytest.mark.parametrize("name", ["artesunate", "keppra", "succinylcholine", "sux", "lorazepam"])

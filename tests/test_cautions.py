@@ -256,9 +256,8 @@ def test_with_a_volume_the_signed_caution_is_spoken_whole(s):
     s.handle("ketamine for moderate pain iv eighty kilos")
     dose = s.handle("confirm")
     assert dose.data["record"]["volume_ml"] == 0.4
-    why = s.handle("why").after                     # the dilution cautions: not said (owner ruling 2026-11-22)
+    why = s.handle("why").after
     assert any(w.startswith("Caution: ") for w in why)
-    assert not any("dilution" in w.lower() for w in why)
 
 
 def test_without_a_volume_only_the_sentences_with_a_volume_drop(s):

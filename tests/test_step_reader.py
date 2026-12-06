@@ -149,15 +149,6 @@ def test_with_no_step_file_rsi_holds(tmp_path):
     assert boot(d).handle("rsi eighty kilos").kind == "hold"
 
 
-def test_the_ems_test_bank_has_no_rsi_steps(tmp_path, monkeypatch):
-    from tests.test_test_bank import make_test_bank
-    d = make_test_bank(tmp_path)
-    shutil.copy(BANK / "procedures.json", d / "procedures.json")
-    monkeypatch.setenv("POCKET_TEST", "1")
-    s = boot(d)
-    assert s.handle("rsi eighty kilos").text == "No signed steps for rapid sequence intubation."
-
-
 # ── reading the steps ───────────────────────────────────────────────────────
 
 def test_rsi_asks_the_weight_once_at_the_start_and_never_the_access():

@@ -1,6 +1,6 @@
 {
  "bank_version": "1.5.0+2026-11-22.ems-signed",
- "converted_by": "EdgeCDSS export_pocket_bank.py (EMS-TEST, 2026-11-15); signed in Pocket",
+ "converted_by": "EdgeCDSS export_pocket_bank.py (EMS set, 2026-11-15); signed in Pocket",
  "counts": {
   "bulk_signed": 160,
   "drugs": 29,

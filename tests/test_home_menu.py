@@ -32,7 +32,7 @@ from voice.grammar import ADOPTED
 from engine import words
 from engine.bank import load_bank
 from engine.procedures import load_procedures
-from engine.session import (HELP_SPOKEN, HELP_WRITTEN, HOME_LINE, START_UP_LINE, TEST_NOTICE, Session, boot)
+from engine.session import (HELP_SPOKEN, HELP_WRITTEN, HOME_LINE, START_UP_LINE, Session, boot)
 from grammar.parser import NUMBERS, parse
 from grammar.vocabulary import (CONTROLS, MENU_CONTROLS, PROCEDURE_TERMS, ROUTES, CONDITIONS, build)
 from engine.bank import BANK_DIR, PFC_RETIRED  # the retired PFC set: fixture data (2026-11-23)
@@ -98,7 +98,7 @@ def test_1_start_up_says_pocket_ready_and_logs_the_set_version_and_hash():
     assert s.announce.text == s.announce.written_text == START_UP_LINE   # names no set (owner, 2026-11-23)
     for not_said in ("PFC", "EMS", "set", "version", "one point four", man["sha256"]["bank.json"][:8]):
         assert not_said not in s.announce.text
-    assert records[0]["event"] == "boot" and records[0]["set"] == "PFC set"
+    assert records[0]["event"] == "boot" and records[0]["set"] == "no set named"   # the retired PFC files name no set
     assert records[0]["bank_version"] == man["bank_version"]
     assert records[0]["bank_hash"] == man["sha256"]["bank.json"]
 
@@ -370,11 +370,3 @@ def test_7_no_menu_list_or_help_output_contains_a_dose(state, said):
     assert not _DOSE.search(s.announce.text)
 
 
-def test_7_a_test_bank_says_its_notice_before_pocket_ready(tmp_path):
-    from tests.test_test_bank import make_test_bank
-    os.environ["POCKET_TEST"] = "1"
-    try:
-        s = boot(make_test_bank(tmp_path))
-    finally:
-        del os.environ["POCKET_TEST"]
-    assert s.announce.text == f"{TEST_NOTICE} {START_UP_LINE}"

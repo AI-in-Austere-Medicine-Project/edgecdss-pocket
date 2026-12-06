@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
+# NOT MAINTAINED (clean-up PR B, 2026-12-05). The Pi Zero 2 W was dropped: it is below
+# Pocket's memory floor (docs/BOARDS.md). Kept for the record, not deleted. On the Radxa,
+# device/install.sh does this job; do not run this script there.
+# Its pocket.slice was never used: pocket.service has no Slice= line, and install.sh puts
+# no swap on the card.
 # Memory guard on the Pi Zero 2 W (415 MB). Safe to run again.
-#   bash device/memory.sh
+#   bash device/pi-zero/memory.sh
 #
 # 1. A 512 MB swap file on the SD card, so a spike slows the board instead of the kernel
 #    killing whatever it picks. Raspberry Pi OS already swaps to zram (compressed, in RAM,
@@ -10,7 +15,6 @@
 #    ceiling (MemoryMax) and a small swap allowance (MemorySwapMax). A runaway process
 #    is killed by its own cgroup at the ceiling, before the OS runs short.
 #    Run under it:  systemd-run --user --scope --slice=pocket.slice -- <command>
-#    A later pocket.service sets Slice=pocket.slice.
 set -euo pipefail
 
 SWAPFILE=/swapfile

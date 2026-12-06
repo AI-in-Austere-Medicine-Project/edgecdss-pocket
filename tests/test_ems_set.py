@@ -21,7 +21,7 @@ import shutil
 import pytest
 
 from engine.bank import BULK, READ, REVIEWS, BankRefused, load_bank
-from engine.session import NO_DOSE_AT_WEIGHT, PINNED_VIAL, SIGNED_SILENT, boot, set_name
+from engine.session import NO_DOSE_AT_WEIGHT, PINNED_VIAL, SIGNED_SILENT, boot
 
 EMS = pathlib.Path(__file__).resolve().parents[1] / "bank" / "ems"
 RAW = json.loads((EMS / "bank.json").read_text())
@@ -91,7 +91,7 @@ def test_the_bank_refuses_an_ems_entry_that_does_not_say_how_it_was_signed(tmp_p
             bank["entries"][5]["review"] = review
         _write(d, bank)
         with pytest.raises(BankRefused, match="how it was signed"):
-            load_bank(d, test=False)
+            load_bank(d)
     assert set(REVIEWS) == {READ, BULK}
 
 
@@ -101,11 +101,11 @@ def test_a_silent_entry_must_be_signed_too(tmp_path):
     bank["signed_silent"][0]["signoff"] = False
     _write(tmp_path / "b", bank)
     with pytest.raises(BankRefused, match="unsigned"):
-        load_bank(tmp_path / "b", test=False)
+        load_bank(tmp_path / "b")
 
 
 def test_a_signed_but_silent_drug_is_named_and_says_no_dose():
-    b = load_bank(EMS, test=False)
+    b = load_bank(EMS)
     assert b.silent_drugs == {"nitroglycerin", "olanzapine", "sodium bicarbonate"}
     assert not {s["drug"] for s in b.silent} & {"nitroglycerin", "olanzapine", "sodium bicarbonate"} - b.silent_drugs
     for said, name in (("sodium bicarbonate", "Sodium bicarbonate"), ("nitroglycerin", "Nitroglycerin")):
@@ -115,7 +115,7 @@ def test_a_signed_but_silent_drug_is_named_and_says_no_dose():
 
 
 def test_silent_entries_carry_no_dose_pocket_could_serve():
-    b = load_bank(EMS, test=False)
+    b = load_bank(EMS)
     keys = {(e["drug"], e["population"], e["route"], e["indication"]) for e in b.entries}
     for s in b.silent:
         assert s["silent_because"]
@@ -173,9 +173,9 @@ def test_the_research_prototype_notice_stays_on_everything():
 def test_the_ems_bank_is_its_hash_and_loads_as_the_ems_set():
     for name in ("bank.json", "kit.json"):
         assert hashlib.sha256((EMS / name).read_bytes()).hexdigest() == MANIFEST["sha256"][name]
-    b = load_bank(EMS, test=False)
+    b = load_bank(EMS)
     assert b.kit_id.startswith("ems-formulary") and len(b.entries) == 178
-    assert set_name(b.kit_id) == "EMS set"
+    assert b.set == "EMS"
 
 
 def _write(d, bank):
@@ -235,4 +235,4 @@ def test_a_weight_floor_that_is_not_a_weight_is_refused(tmp_path):
         bank["entries"][5]["min_weight"] = bad
         _write(d, bank)
         with pytest.raises(BankRefused, match="weight floor"):
-            load_bank(d, test=False)
+            load_bank(d)

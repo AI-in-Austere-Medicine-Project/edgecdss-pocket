@@ -43,8 +43,7 @@ def _dose(s):
 
 
 @pytest.mark.parametrize("pin", [50.0, 100.0, "none"])
-def test_an_entry_pinned_to_a_vial_speaks_milligrams_only(tmp_path, pin, monkeypatch):
-    monkeypatch.delenv("POCKET_TEST", raising=False)
+def test_an_entry_pinned_to_a_vial_speaks_milligrams_only(tmp_path, pin):
     dose = _dose(boot(_bank_with(tmp_path, pin)))
     assert dose.kind == "dose", dose.text
     assert "milligrams" in dose.say
@@ -55,15 +54,13 @@ def test_an_entry_pinned_to_a_vial_speaks_milligrams_only(tmp_path, pin, monkeyp
     assert rec["diluted"] is False
 
 
-def test_a_null_kit_vial_keeps_the_volume(tmp_path, monkeypatch):
-    monkeypatch.delenv("POCKET_TEST", raising=False)
+def test_a_null_kit_vial_keeps_the_volume(tmp_path):
     dose = _dose(boot(_bank_with(tmp_path, None)))
     assert "mils of five hundred per ten" in dose.say, dose.say
     assert PINNED_VIAL not in dose.say
 
 
-def test_an_entry_with_no_kit_vial_keeps_the_volume(monkeypatch):
-    monkeypatch.delenv("POCKET_TEST", raising=False)
+def test_an_entry_with_no_kit_vial_keeps_the_volume():
     dose = _dose(boot(BANK, retired_ok=True))
     assert "Three point two mils of five hundred per ten" in dose.say, dose.say
     assert dose.data["record"]["volume_ml"] == 3.2

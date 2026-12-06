@@ -1,6 +1,6 @@
 # File map
 
-Every file in edgecdss-pocket, as of Pocket main `348d2e3` (2026-12-05). First made at `11370bc` (2026-11-24) as a map only; brought up to date on 2026-12-05 for the hearing-model build, the signed pronunciations, the spoken names and the adopted model. Nothing was moved; a new layout is proposed separately and nothing moves until you approve it. `tests/test_file_map.py` fails if a file is added or removed without this map being updated.
+Every file in edgecdss-pocket, as of Pocket main `ae20d51` (2026-12-05), with clean-up PR B. First made at `11370bc` (2026-11-24) as a map only; brought up to date on 2026-12-05 for the hearing-model build, the signed pronunciations, the spoken names and the adopted model. Nothing was moved; a new layout is proposed separately and nothing moves until you approve it. `tests/test_file_map.py` fails if a file is added or removed without this map being updated.
 
 ## How to read it
 
@@ -66,8 +66,14 @@ Kept unchanged; never loaded on the device or the web. Pocket refuses it unless 
 | `pocket-wifi-up.service` | Runs the Wi-Fi script once. | hand | I, T |
 | `pocket-wifi-up.timer` | Runs the Wi-Fi script every 30 seconds. | hand | I, T |
 | `RADXA.md` | Board notes: which board and image, setup steps, what was measured (memory, hearing on your voice), the voice session, how each word is said, and power-up and power-off. | hand | H |
-| `setup_voice.sh` | Set up hearing on the **Raspberry Pi Zero 2 W**: Vosk, the model and the grammar. | hand | **unused**: that board was dropped (below the memory floor); `install.sh` does this on the Radxa |
-| `memory.sh` | A memory guard (swap file and a memory ceiling) for the **Pi Zero 2 W**. | hand | **unused** (Pi Zero only) |
+
+### `device/pi-zero/`: the dropped Pi Zero 2 W, not maintained (moved here 2026-12-05)
+
+| File | What it does | Made by | Used by |
+|---|---|---|---|
+| `README.md` | Says these scripts are not maintained, why the board was dropped, and that `install.sh` sets up the Radxa. | hand | H |
+| `setup_voice.sh` | Set up hearing on the **Raspberry Pi Zero 2 W**: Vosk, the model and the grammar. Not maintained. | hand | **unused**; T (`test_model_fingerprint.py` still checks it refuses a grammar for another model) |
+| `memory.sh` | A memory guard (swap file and a memory ceiling) for the **Pi Zero 2 W**. Not maintained. | hand | **unused** |
 
 ## `docs/`
 
@@ -77,6 +83,7 @@ Kept unchanged; never loaded on the device or the web. Pocket refuses it unless 
 | `BOARDS.md` | Boards tried: why the Pi Zero 2 W was dropped and the Radxa chosen. | hand | H |
 | `pocket-board.jpg` | Photo of the board, shown in the README. | hand (photo) | H (README) |
 | `FILE_MAP.md` | This map. | hand | H, T (`test_file_map.py`) |
+| `NEXT_SIGNING.md` | ✍ Changes to the signed list that wait for the next time you sign it for another reason (now: take "fent" out of fentanyl's aliases). | hand | H, T (`test_next_signing.py`) |
 | `log/*.md` (any number of files) | ✍ **The work-order log from 2026-12-05 on:** one file per ruling or change, named by date, so PRs do not collide. Read in name order after the log in `WORK_ORDER.md`. | hand | H, T (`test_work_order_log.py`) |
 
 ## `engine/`: the clinical logic (no audio)
@@ -87,7 +94,7 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 |---|---|---|---|
 | `__init__.py` | Empty; marks the folder as code. | hand | S, W, T |
 | `__main__.py` | Type phrases at a keyboard and see the answers (`python3 -m engine`). | hand | H |
-| `bank.py` | **Loads the drug list or refuses it.** It checks the signature fingerprints and that every entry is signed and complete. It refuses the retired PFC list, and refuses the bench test list unless `POCKET_TEST=1`. | hand | S, W, I (the grammar check), T |
+| `bank.py` | **Loads the drug list or refuses it.** It checks the signature fingerprints and that every entry is signed and complete. It refuses the retired PFC list and anything marked as a test list (Pocket has no test mode). | hand | S, W, I (the grammar check), T |
 | `contracts.py` | **The dose arithmetic,** ported from EdgeCDSS: per-kg times weight, caps, minimum doses, ranges, age limits, adult or child preference. | hand (port) | S, W, T |
 | `vials.py` | **Dose to mL,** only from a signed vial in `kit.json`. It rounds by band and adds "Use a one mil syringe." under 0.5 mL; there is no dilution. | hand (port) | S, W, T |
 | `words.py` | Numbers and units written out as spoken words ("two hundred milligrams"). | hand | S, W, T |
@@ -120,7 +127,7 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 | `__init__.py` | Empty; marks the folder as code. | hand | T, H |
 | `lexicon.py` | **Reads `grammar/pronunciations.tsv`**, makes its sounds-like column from the phones, writes the build's pronunciations and the drug names from the bank, and refuses a line you have not read or a drug word with no pronunciation. | hand | T, H (`build.sh`) |
 | `build.sh` | **Rebuilds the Vosk graph** with your pronunciations and the signed drug names, on any x86_64 Linux in one folder (no sudo). A lookahead graph, so the closed word list stays. Same inputs, same bytes. | hand | H |
-| `adopted.json` | **The hearing model Pocket uses** (`…-pocket-08194adc54f9`, rebuilt 2026-12-05 from the readings you ruled by ear): its name, download address (a GitHub Release), zip sha256 and fingerprint, and the shipped model to go back to. `install.sh`, `setup_voice.sh`, `voice/device.py` and the portal pin read it. | hand (after each `build.sh` run that is adopted) | S, I, W, T |
+| `adopted.json` | **The hearing model Pocket uses** (`…-pocket-08194adc54f9`, rebuilt 2026-12-05 from the readings you ruled by ear): its name, download address (a GitHub Release), zip sha256 and fingerprint, and the shipped model to go back to. `install.sh`, `voice/device.py` and the portal pin read it (and the Pi Zero's `setup_voice.sh`). | hand (after each `build.sh` run that is adopted) | S, I, W, T |
 | `inputs.json` | Everything the build downloads (the shipped model zip, Alpha Cephei's compile package, prebuilt Kaldi), each pinned by sha256. | hand | T, H (`build.sh`) |
 
 ## `voice/`: hearing and speaking
@@ -172,7 +179,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_device.py` | The push-to-talk loop, with a stand-in mic, button and speaker. | hand | T |
 | `test_ems_procedures.py` | RSI and failed airway on the EMS list: step text kept, each dose linked or held. | hand | T |
 | `test_ems_set.py` | Every EMS entry signed, the record never claims an item review that did not happen, weight floors, silent entries, vials. | hand | T |
-| `test_ems_reachable.py` | Every signed EMS entry by typed words alone (170 of 178; the 8 that cannot be are named, with why): it reads back as that entry, and the dose spoken and logged is that entry's. | hand | T |
+| `test_ems_reachable.py` | Every signed EMS entry by typed words alone (171 of 178; the 7 that cannot be are named, with why): it reads back as that entry, and the dose spoken and logged is that entry's. | hand | T |
 | `test_ems_cautions.py` | The cautions rulings on the EMS list: nothing follows a dose unless a stated condition is named; no spoken mL without a computed volume; the quote under "why" word for word (less PL/OLMC text); holds name only signed alternatives. | hand | T |
 | `test_ems_vocabulary.py` | The word list on the EMS list: every signed drug and indication can be said, nothing outside it is recognised, no name is guessed, the names you took out are gone. | hand | T |
 | `test_ems_replay.py` | The EMS replay phrases (`ems_replay_corpus.json`) give exactly the expected answers. | hand | T |
@@ -184,7 +191,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_home_menu.py` | Home, drugs, procedures and help: never a dose. Uses the menu clips. | hand | T |
 | `test_indications.py` | Every indication offered is one of the drug's signed entries, and every unsigned drug and indication pair holds (the whole list). | hand | T |
 | `test_kit_vial_pinned.py` | An entry pinned to a vial says milligrams only. | hand | T |
-| `test_model_fingerprint.py` | The Vosk model's fingerprint covers every file in its folder; the board's start-up, install.sh and setup_voice.sh refuse a grammar made for another model: "Hearing is for another model." | hand | T |
+| `test_model_fingerprint.py` | The Vosk model's fingerprint covers every file in its folder; the board's start-up, install.sh and the Pi Zero's setup_voice.sh refuse a grammar made for another model: "Hearing is for another model." | hand | T |
 | `test_one_list.py` | One drug list: no set switching, the PFC list refused. | hand | T |
 | `test_one_mil_syringe.py` | Under 0.5 mL: the nearest 0.01 mL and "Use a one mil syringe."; no dilution. | hand | T |
 | `test_pl_olmc_ignored.py` | Provider levels and OLMC are never said or used to hold a dose. | hand | T |
@@ -202,13 +209,15 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_spoken_routes.py` | Routes are said as words ("eye vee"), never as bare letters. | hand | T |
 | `test_step_reader.py` | The RSI step reader on your signed steps. | hand | T |
 | `test_teach_spellings.py` | The spelling step from the teach page. | hand | T |
-| `test_test_bank.py` | The bench test list loads only with `POCKET_TEST=1` and says "Test set. Not for patient use." | hand | T |
 | `test_vocabulary.py` | The word list comes from the drug list, and nothing outside it is recognised. **(PFC)** | hand | T |
 | `test_written_form.py` | The written form on screen shows the route letters (IV); the spoken form says words. | hand | T |
 | `test_why_source.py` | "Why" says only the document and page, then the signed cautions; the screen and the log keep the full source line. | hand | T |
 | `test_file_map.py` | This map names every file in the repo and nothing that is not there. | hand | T |
 | `test_owner_clips.py` | The 4 hearing tests on your voice never skip quietly: a banner when they skip, a failure on the Jetson without your clips. | hand | T |
 | `owner_clips.py` | Where your recorded clips are, and what the 4 hearing tests on them do without them: skip with the banner, or fail on the Jetson. Not a test file. | hand | T |
+| `test_no_test_mode.py` | Pocket has no test mode: anything marked as a test list is refused, and `POCKET_TEST=1` changes nothing. | hand | T |
+| `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
+| `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
 | `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
 | `replay_corpus.json` | 72 conversations with the exact answers expected, read by hand against the list and the rulings. | hand | T, H (`voice/bench.py`, `latency_typed.py`) |
 | `ems_replay_corpus.json` | 31 conversations on the EMS list with the exact answers expected; each says what its answer was checked against by hand (the entry's printed dose and volume, the vial, or the ruling). | hand | T |
@@ -250,14 +259,14 @@ Take "ketamine for RSI, IV, eighty kilos" on the board.
 Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for the list in use), **B** (dead code), **C** (one interface for the portal), **layout** (the folder proposal, which moves nothing until you approve it), or **keep** (it stays, with the reason).
 
 **Dead**
-1. `device/setup_voice.sh` and `device/memory.sh` are for the Raspberry Pi Zero 2 W, which was dropped. Only the board notes and one test (`test_model_fingerprint.py` checks `setup_voice.sh` refuses a wrong model) still name them. **B**: move them to `device/pi-zero/`, marked "not maintained"; not deleted.
-2. `memory.sh` says "A later pocket.service sets Slice=pocket.slice"; `pocket.service` does not. **B**: said in the "not maintained" note.
-3. Two-list leftovers in live code, `engine/session.py`: the set names and `set_name` ("PFC set", "EMS set"), the "P F C" and "E M S" menu letters, and a PFC-only ketamine dilution rule. Only one list loads. **B**.
-4. The bench test-list switch in `engine/bank.py` (`POCKET_TEST`, the "EMS-TEST" set and its file names). No test list ships; only `test_test_bank.py` builds one to exercise the switch. **B**: remove both.
-5. `model_am_sha256` in `grammar/vosk_grammar.json` was kept "for one release" because the portal compared it. The portal now checks the full fingerprint (`model_sha256`) and no longer reads it. **B**.
+1. `device/setup_voice.sh` and `device/memory.sh` are for the Raspberry Pi Zero 2 W, which was dropped. Only the board notes and one test (`test_model_fingerprint.py` checks `setup_voice.sh` refuses a wrong model) still name them. **Done in B:** moved to `device/pi-zero/`, marked "not maintained" (a note in each and a README); not deleted. The board notes and the test point at the new place.
+2. `memory.sh` says "A later pocket.service sets Slice=pocket.slice"; `pocket.service` does not. **Done in B:** the line is gone and the note says so.
+3. Two-list leftovers in live code, `engine/session.py`: the set names and `set_name` ("PFC set", "EMS set"), the "P F C" and "E M S" menu letters, and a PFC-only ketamine dilution rule. Only one list loads. **Done in B:** gone. The boot log still records the set, now read from the list's own manifest ("EMS set"; the retired PFC files name none). The README's "say E M S set" line went too.
+4. The bench test-list switch in `engine/bank.py` (`POCKET_TEST`, the "EMS-TEST" set and its file names). No test list ships; only `test_test_bank.py` builds one to exercise the switch. **Done in B:** both removed. Anything marked test is still refused (`test_no_test_mode.py`). The portal calls `load_bank(d, test=False)` and reads `bank.test`; it changes with the portal PR after C, and must not be pinned to a Pocket commit after B before then.
+5. `model_am_sha256` in `grammar/vosk_grammar.json` was kept "for one release" because the portal compared it. The portal now checks the full fingerprint (`model_sha256`) and no longer reads it. **Moved to the next model rebuild:** taking it out changes `grammar/vosk_grammar.json`, which the board and both dry runs carry by hash, so it goes with the next grammar change rather than alone.
 
 **Signed content that the code overrides**
-6. Fentanyl's signed entries still list the alias "fent", which you took out of Pocket on 2026-12-05. The code leaves it out (`grammar/vocabulary.REMOVED`, and the drug dry run), so the bank is unchanged and still signed. **B** proposes the clean fix and whether it needs your signature.
+6. Fentanyl's signed entries still list the alias "fent", which you took out of Pocket on 2026-12-05. The code leaves it out (`grammar/vocabulary.REMOVED`, and the drug dry run), so the bank is unchanged and still signed. **Done in B, as you ruled (2026-12-05):** the code keeps leaving it out, and the list is not re-signed for an alias. `docs/NEXT_SIGNING.md` says to take it out the next time the list is signed for another reason, and `test_next_signing.py` fails if `bank.json` changes with "fent" still in it.
 
 **Duplicated**
 7. `bank/retired/pfc/procedures.json` and `bank/ems/procedures.json` both carry the RSI steps. The EMS file names the retired one as its source (`steps_from`), so the retired folder is part of the signed steps' paper trail. **keep**.
@@ -271,7 +280,7 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
 13. Tests live in three folders (`engine/tests`, `tests`, `voice/tests`). Two files in `tests/` are not tests: `latency_typed.py` (a timer) and `fixtures/gen_edgecdss_golden.py` (a generator). **layout**.
 14. Hearing results (`voice/dryrun_*.json`) sit beside the hearing code, while the tools that make them are in `voice/tools/`. `say_all.py`, your listening tool, is among the developer tools. **layout**.
 15. Board notes are split between `device/RADXA.md` and `docs/BOARDS.md`. The roadmap is at the top level, the work order and its log in `docs/`. **layout**.
-16. `bank/ems/manifest.json` says it was `converted_by` "EdgeCDSS export_pocket_bank.py (EMS-TEST, 2026-11-15)", although the list is the signed EMS set, not the test list. **B**, with your approval; the bank and kit fingerprints do not change.
+16. `bank/ems/manifest.json` says it was `converted_by` "EdgeCDSS export_pocket_bank.py (EMS-TEST, 2026-11-15)", although the list is the signed EMS set, not the test list. **Done in B** (you approved, 2026-12-05): now "(EMS set, 2026-11-15)"; the bank and kit fingerprints are unchanged (`test_manifest_label.py`).
 17. `grammar/sounds_like.json` mixes the live spellings with the history of dropped ones and their notes (24 top-level sections). **layout**.
 18. `engine/session.py` is 1,131 lines. It holds the questions, the read-back, the menus, the cautions, "why", the RSI step reader, the child hold and the PL/OLMC filter. **layout** proposes the split.
 
