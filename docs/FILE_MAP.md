@@ -1,6 +1,6 @@
 # File map
 
-Every file in edgecdss-pocket, as of Pocket main `ae20d51` (2026-12-05), with clean-up PR B. First made at `11370bc` (2026-11-24) as a map only; brought up to date on 2026-12-05 for the hearing-model build, the signed pronunciations, the spoken names and the adopted model. Nothing was moved; a new layout is proposed separately and nothing moves until you approve it. `tests/test_file_map.py` fails if a file is added or removed without this map being updated.
+Every file in edgecdss-pocket, as of Pocket main `0013df3` (2026-12-06), with clean-up PR C. First made at `11370bc` (2026-11-24) as a map only; brought up to date on 2026-12-05 for the hearing-model build, the signed pronunciations, the spoken names and the adopted model. Nothing was moved; a new layout is proposed separately and nothing moves until you approve it. `tests/test_file_map.py` fails if a file is added or removed without this map being updated.
 
 ## How to read it
 
@@ -29,6 +29,7 @@ Every file in edgecdss-pocket, as of Pocket main `ae20d51` (2026-12-05), with cl
 | `LICENSE` | MIT licence for the code. | hand | H |
 | `pytest.ini` | Tells the test runner the three test folders and to import from the repo root. | hand | T |
 | `conftest.py` | Ends a test run with a loud banner when the hearing tests on your voice were skipped (your clips not here). | hand | T |
+| `pocket_portal.py` | **The one module the web portal imports** (clean-up PR C): the list, the engine session, the start-up line, the word lists (drug names, routes, procedures, commands), the dry-run misses, the grammar file, hearing and the signed name voice. Renaming Pocket's other files cannot break the web page; changing this one means changing the portal too (`API_VERSION`). The drug dry run and the words dry run take their lists from it. | hand | W, T (`test_pocket_portal.py`), H (the dry-run tools) |
 | `.gitignore` | Keeps out of the repo: caches, `bench-out/` (recordings, including your clips), `models/`, `replay-out/`. | hand | everything (git) |
 
 ## `bank/`: the signed drug list and procedures
@@ -155,8 +156,8 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 | File | What it does | Made by | Used by |
 |---|---|---|---|
 | `__init__.py` | Empty; marks the folder as code. | hand | W, T |
-| `dryrun_drugs.py` | Makes and scores the drug-name hearing check (writes `voice/dryrun_drugs.json`). Leaves out the names you took out (`REMOVED`). | hand | H, W (the teach page reads its voice list and file location), T |
-| `dryrun_words.py` | The same check for routes, procedures and commands (writes `voice/dryrun_words.json`). | hand | H, T |
+| `dryrun_drugs.py` | Makes and scores the drug-name hearing check (writes `voice/dryrun_drugs.json`). Its names are `pocket_portal.drug_names`, the teach page's list, which leaves out the names you took out (`REMOVED`). | hand | H, T |
+| `dryrun_words.py` | The same check for routes, procedures and commands (writes `voice/dryrun_words.json`); its words are `pocket_portal.words`. | hand | H, T |
 | `synth_kokoro.py` | Makes the synthetic voice clips for the checks, using EdgeCDSS's Kokoro voice. It needs the portal's Python. | hand | H |
 | `make_spellings.py` | Finds sound-alike spellings by letting the model hear synthetic clips of each name. | hand | H, T (via `teach_spellings.py`) |
 | `teach_spellings.py` | The spelling step from the teach page, in one command. It reads your clips and contributors' results, keeps the safe spellings, refuses the rest with reasons, and with `--apply` writes `sounds_like.json` and `vosk_grammar.json`. | hand | H, T |
@@ -218,6 +219,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_no_test_mode.py` | Pocket has no test mode: anything marked as a test list is refused, and `POCKET_TEST=1` changes nothing. | hand | T |
 | `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
 | `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
+| `test_pocket_portal.py` | The portal's one interface: exactly what it offers, that a session and the lists are the engine's own, and that the teach page and the dry runs use one name list ("fent" left out once). | hand | T |
 | `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
 | `replay_corpus.json` | 72 conversations with the exact answers expected, read by hand against the list and the rulings. | hand | T, H (`voice/bench.py`, `latency_typed.py`) |
 | `ems_replay_corpus.json` | 31 conversations on the EMS list with the exact answers expected; each says what its answer was checked against by hand (the entry's printed dose and volume, the vial, or the ruling). | hand | T |
@@ -271,7 +273,7 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
 **Duplicated**
 7. `bank/retired/pfc/procedures.json` and `bank/ems/procedures.json` both carry the RSI steps. The EMS file names the retired one as its source (`steps_from`), so the retired folder is part of the signed steps' paper trail. **keep**.
 8. Two files say how names sound: `grammar/pronunciations.tsv` (hearing; it rebuilds the model) and `grammar/spoken_names.tsv` (speech only). A test holds each signed word's speech to its first signed reading; your by-ear lines may differ on purpose (pralidoxime, AtroPen, ASA, T X A, Versed). **keep** both; **layout** names them so the split is plain.
-9. The portal rebuilds Pocket's lists itself: the teach page groups drug names with Pocket's private `_say_term` and had to leave out "fent" on its own, and reads the dry-run files by path. So the "fent" exclusion was written twice (portal #236 and Pocket #52). **C**.
+9. The portal rebuilds Pocket's lists itself: the teach page groups drug names with Pocket's private `_say_term` and had to leave out "fent" on its own, and reads the dry-run files by path. So the "fent" exclusion was written twice (portal #236 and Pocket #52). **Done in C:** `pocket_portal.drug_names` and `pocket_portal.words` are the one list; the teach page and both dry runs use them, so "fent" is left out in one place. `pocket_portal.dry_run_misses` reads the dry-run results, so the portal no longer reads them by path.
 10. Small volumes are tested in both `test_one_mil_syringe.py` and `test_rounding_labels.py`. The README is tested by two files. **layout**.
 
 **Confusingly named or placed**
@@ -296,5 +298,5 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
 20. The 4 hearing tests on your own voice skip unless `POCKET_OWNER_CLIPS` points at your saved clips, so a run without them still looks green (3,709 passed, 4 skipped; with them, 3,713 passed, 0 skipped). That is how #36 broke three of them without anyone noticing (fixed in #40). **Done in A (2026-12-05):** a banner at the end of any run that skipped them, and a failure on the Jetson without them (`tests/owner_clips.py`).
 
 **Hidden links to other repos**
-21. The portal imports Pocket's internals by name: `grammar.vocabulary` (`_say_term`, `MEDIC_NAMES`, `CONTROLS`, `PROCEDURE_TERMS`, `ROUTES`, `REMOVED`, `build`), `voice.say_names`, `voice.hear`, `voice.grammar`, `voice.spoken`, `engine.bank`, `engine.procedures`, `engine.session`, `grammar.parser`, and `voice.tools.dryrun_drugs` (for its folder, to read `voice/dryrun_*.json`). Renaming or moving any of them breaks the web page at its next pin. **C**: one small module the portal imports instead, then the matching portal PR.
+21. The portal imports Pocket's internals by name: `grammar.vocabulary` (`_say_term`, `MEDIC_NAMES`, `CONTROLS`, `PROCEDURE_TERMS`, `ROUTES`, `REMOVED`, `build`), `voice.say_names`, `voice.hear`, `voice.grammar`, `voice.spoken`, `engine.bank`, `engine.procedures`, `engine.session`, `grammar.parser`, and `voice.tools.dryrun_drugs` (for its folder, to read `voice/dryrun_*.json`). Renaming or moving any of them breaks the web page at its next pin. **Done in C:** `pocket_portal.py` is that module (`API_VERSION` 1, pinned by `test_pocket_portal.py`). The portal moves to it in its own PR, with the pin bump past PR B.
 22. `voice/tools/synth_kokoro.py` and the documented test command need the portal's Python (`~/pi-cloud-cdss/.venv`). **keep**, noted.

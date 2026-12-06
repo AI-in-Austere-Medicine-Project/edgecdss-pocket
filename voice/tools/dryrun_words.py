@@ -19,7 +19,8 @@ import wave
 
 from engine.bank import BANK_DIR, load_bank
 from grammar.parser import parse
-from grammar.vocabulary import CONTROLS, PROCEDURE_TERMS, ROUTES, build
+from grammar.vocabulary import build
+from pocket_portal import words as portal_words
 from voice import spoken
 from voice.tools.dryrun_drugs import VOICES, clip_id
 
@@ -27,21 +28,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 def words() -> list:
-    """[{"word", "kind"}]: Pocket's routes ("i v" and "iv" once, as "iv"), procedures and
-    commands, in its own order."""
-    out, seen = [], set()
-
-    def add(word, kind):
-        if word not in seen:
-            seen.add(word)
-            out.append({"word": word, "kind": kind})
-    for r in ROUTES:
-        add(r.replace(" ", "") if len(r) == 3 and r[1] == " " else r, "route")
-    for p in ("rsi", *PROCEDURE_TERMS):
-        add(p, "procedure")
-    for c in CONTROLS:
-        add(c, "command")
-    return out
+    """[{"word", "kind"}]: Pocket's routes, procedures and commands (pocket_portal.words, the
+    same list the teach page uses)."""
+    return portal_words()
 
 
 def prompt(word: str) -> str:
