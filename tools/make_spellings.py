@@ -28,6 +28,7 @@ from voice.grammar import grammar_words, model_id
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "grammar" / "sounds_like.json"
+HISTORY = ROOT / "docs" / "history" / "sounds_like_dropped.json"   # dropped spellings (layout batch 5)
 MAX_WORDS = 6
 # Heard as a name, these would turn something a medic says for real into a drug request.
 NOT_A_NAME = {"can't breathe", "can't breath", "answer", "black"}
@@ -113,14 +114,17 @@ def main(model_dir, wavdir):
             dropped[target] = clash
     voices = sorted({w.stem.split("__")[1] for w in wavs})
     targets = {target_of(w) for w in wavs}
-    # Merged into what is there: the teach page's, the owner clips' and the dropped lists stay.
+    # Merged into what is there: the teach page's and the owner clips' lists stay; a spelling
+    # dropped as shared goes to the history (docs/history/sounds_like_dropped.json).
     out = json.loads(OUT.read_text()) if OUT.exists() else {}
     out.update({**model_id(model_dir), "spellings": spellings})
     out["voices"] = sorted(set(out.get("voices", [])) | set(voices))
-    out["shared_spellings_dropped"] = {**out.get("shared_spellings_dropped", {}), **dropped}
     out["no_spelling"] = sorted(set(out.get("no_spelling", [])) - set(spellings) | {
         t for t in targets - set(spellings) if any(model.vosk_model_find_word(w) < 0 for w in t.split())})
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    hist = json.loads(HISTORY.read_text())
+    hist["shared_spellings_dropped"] = {**hist.get("shared_spellings_dropped", {}), **dropped}
+    HISTORY.write_text(json.dumps(hist, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
     print(f"{len(spellings)} names spelled, {sum(map(len, spellings.values()))} spellings; "
           f"no spelling: {', '.join(out['no_spelling']) or 'none'}")
 

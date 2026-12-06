@@ -23,6 +23,7 @@ from tools import teach_spellings as ts
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 VOCAB = build(load_bank(PFC_RETIRED, retired_ok=True))
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
+HISTORY = json.loads((ROOT / "docs" / "history" / "sounds_like_dropped.json").read_text())
 GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
 CURRENT = {s: t for t, ss in SOUNDS["spellings"].items() for s in ss}
 
@@ -219,7 +220,7 @@ def test_apply_writes_the_spellings_and_keeps_nothing_if_the_dry_run_gets_worse(
 def test_each_spelling_from_the_teach_page_is_in_the_grammar_and_is_that_drug_alone():
     added = SOUNDS["teach_added"]
     assert sum(map(len, added.values())) == 5
-    dropped = SOUNDS["rebuilt_model_dropped"]   # 2026-12-01: heard as itself by the rebuilt model
+    dropped = HISTORY["rebuilt_model_dropped"]  # 2026-12-01: heard as itself by the rebuilt model
     for token, spellings in added.items():
         for s in spellings:
             if s in dropped.get(token, []):
