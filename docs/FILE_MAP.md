@@ -83,6 +83,7 @@ Kept unchanged; never loaded on the device or the web. Pocket refuses it unless 
 | `WORK_ORDER.md` | ✍ **Your standing rules and owner rules** (including the PL/OLMC rule, 2026-11-23) and the dated log of every ruling and what changed up to 2026-12-05; later entries are in `log/`. | hand | H, T (`test_pl_olmc_ignored.py`, `test_work_order_log.py`) |
 | `BOARDS.md` | Boards tried: why the Pi Zero 2 W was dropped and the Radxa chosen. | hand | H |
 | `pocket-board.jpg` | Photo of the board, shown in the README. | hand (photo) | H (README) |
+| `LAYOUT_PROPOSAL.md` | The folder layout proposed for the **layout** items below (2026-12-06): six batches, each one PR of moves only, in order. Nothing moves until you approve. | hand | H |
 | `FILE_MAP.md` | This map. | hand | H, T (`test_file_map.py`) |
 | `NEXT_SIGNING.md` | ✍ Changes to the signed list that wait for the next time you sign it for another reason (nothing waiting; "fent" left the list on 2026-12-06). | hand | H, T (`test_next_signing.py`) |
 | `log/*.md` (any number of files) | ✍ **The work-order log from 2026-12-05 on:** one file per ruling or change, named by date, so PRs do not collide. Read in name order after the log in `WORK_ORDER.md`. | hand | H, T (`test_work_order_log.py`) |
