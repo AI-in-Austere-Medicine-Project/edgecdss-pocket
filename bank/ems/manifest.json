@@ -2,10 +2,10 @@
  "bank_version": "1.5.0+2026-11-22.ems-signed",
  "converted_by": "EdgeCDSS export_pocket_bank.py (EMS set, 2026-11-15); signed in Pocket",
  "counts": {
-  "bulk_signed": 138,
+  "bulk_signed": 137,
   "drugs": 29,
   "entries": 178,
-  "individually_read": 68,
+  "individually_read": 69,
   "no_signed_dose": 166,
   "signed_silent": 28,
   "unsigned_left_out": 0,
@@ -17,7 +17,7 @@
  "notice": "Research prototype, not for patient care.",
  "set": "EMS",
  "sha256": {
-  "bank.json": "715c3d7d061a34a60651e21174e16008d47a230e09cef1de9e75c1f6810e3e9a",
+  "bank.json": "5c27899947e956460f446e51707acdd2efe1138483942bc1a1d0b3998773b9d7",
   "kit.json": "dc2ba5a1885784334e9f4c11eca7369cea0d44e45dc535bb372ce570b6b28aff"
  },
  "signature": {

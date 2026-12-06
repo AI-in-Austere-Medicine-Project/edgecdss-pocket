@@ -3101,7 +3101,7 @@
    ],
    "version": "1.0.0",
    "disagreement": "30-36 kg band: the table prints 1.3 mL = 0.52 mg (printed 0.5 mg, as at 24-29 kg), below the 0.6-0.72 mg that 0.02 mg/kg gives.",
-   "ruling": "Owner ruling 2026-12-06: the table stands. Follow the table at the top: a child of 30 to 36 kg gets 1.3 mL (0.52 mg), not 0.6 to 0.72 mg."
+   "ruling": "Owner ruling 2026-12-06: the row stands; Pocket keeps 0.02 mg/kg up to the printed maximum of 2 mL (0.8 mg). The table's repeated 1.3 mL at 30 to 36 kg is treated as a slip (on the formulary misprint list)."
   },
   {
    "aliases": [],
@@ -5151,7 +5151,7 @@
    "repeat": [
     "Repeat: Titrate and repeat to effect."
    ],
-   "review": "bulk-signed by owner without item review",
+   "review": "individually read by owner",
    "route": "IV",
    "rule": {
     "max": 1.0,
@@ -5181,7 +5181,9 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "review_note": "dose rulings, owner, 2026-12-06 (signed Andrew Azelton): read against the page; see disagreement and ruling",
+   "ruling": "Owner ruling 2026-12-06: Pocket matches the page (1 g/kg, 10 mL/kg of D10W, max 250 mL); no change."
   },
   {
    "aliases": [

@@ -22,5 +22,5 @@ def test_the_label_left_the_fingerprints_alone():
     for name in ("bank.json", "kit.json"):
         assert hashlib.sha256((BANK_DIR / name).read_bytes()).hexdigest() == MANIFEST["sha256"][name]
     assert MANIFEST["sha256"] == {
-        "bank.json": "715c3d7d061a34a60651e21174e16008d47a230e09cef1de9e75c1f6810e3e9a",   # 2026-12-06, dose rulings
+        "bank.json": "5c27899947e956460f446e51707acdd2efe1138483942bc1a1d0b3998773b9d7",   # 2026-12-06, dose rulings
         "kit.json": "dc2ba5a1885784334e9f4c11eca7369cea0d44e45dc535bb372ce570b6b28aff"}
