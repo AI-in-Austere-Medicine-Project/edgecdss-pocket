@@ -39,8 +39,10 @@ def test_the_sixteen_carry_the_dose_check_note_and_ems_006_keeps_its_own():
 def test_the_manifest_counts_follow():
     m = json.loads((BANK_DIR / "manifest.json").read_text())
     entries = BANK.entries + BANK.silent
-    assert m["counts"]["individually_read"] == sum(e["review"] == READ for e in entries) == 62
-    assert m["counts"]["bulk_signed"] == sum(e["review"] == BULK for e in entries) == 144
+    # 62 and 144 at this signing; the dose rulings of the same day (tests/test_dose_rulings_read.py)
+    # read seven more: 69 and 137.
+    assert m["counts"]["individually_read"] == sum(e["review"] == READ for e in entries) == 69
+    assert m["counts"]["bulk_signed"] == sum(e["review"] == BULK for e in entries) == 137
 
 
 def test_fent_left_the_list_in_this_signing():
@@ -52,9 +54,12 @@ def test_fent_left_the_list_in_this_signing():
 def test_no_dose_or_other_signed_text_changed():
     b = json.loads((BANK_DIR / "bank.json").read_text())
 
+    from tests.test_dose_rulings_read import RULED      # the later rulings of the same day
     def rest(e):
         e = dict(e)
         e.pop("review", None), e.pop("review_note", None)
+        if e["ems_id"] in RULED:
+            e.pop("disagreement", None), e.pop("ruling", None)
         e["aliases"] = [a for a in e.get("aliases") or [] if a != "fent"]
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],
