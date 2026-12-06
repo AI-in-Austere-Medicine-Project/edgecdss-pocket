@@ -292,11 +292,25 @@ def without_pl_olmc(text: str):
     return label + out + "."
 
 
+# A drip rate: drops per minute ("at 150 gtt/min", "(200 gtt/min, 10 gtt set)") or a drop set
+# run "wide open". Pocket never says one (owner ruling 2026-12-06): it says the time only.
+_DRIP = re.compile(r"\s*\(\s*\d+\s*gtts?\s*/\s*min\b[^)]*\)"
+                   r"|,?\s*(?:at\s+)?\d+\s*gtts?\s*/\s*min\b"
+                   r"|,?\s*\d+\s*gtts?\s+set\s+wide\s+open", re.I)
+
+
+def without_drip_rate(text: str) -> str:
+    """A signed line as Pocket says it: the drip rate taken out, the time kept ("In 100 cc
+    over 20 min at 150 gtt/min." -> "In 100 cc over 20 min."). The signed line itself is
+    unchanged in the list, and "why" logs it in full (why_text)."""
+    return re.sub(r"\s+([;,.])", r"\1", _DRIP.sub("", text))
+
+
 def caution_lines(e: dict, volume: bool, conditions=None) -> list:
     """Contraindications, then cautions, as spoken lines. With `conditions`, only the
     lines that name one of them; without, every line ("why")."""
     def pick(lines):
-        lines = [x for x in (without_pl_olmc(x) for x in lines) if x]
+        lines = [without_drip_rate(x) for x in (without_pl_olmc(x) for x in lines) if x]
         lines = [x for x in lines if conditions is None or names_condition(x, conditions)]
         return [s for s in (spoken_line(x, volume) for x in lines) if s]
     out = []
@@ -330,6 +344,12 @@ def why_text(e: dict) -> str:
     if e["quote"]:
         cells = [c for c in (without_pl_olmc(c) for c in e["quote"].split(" | ")) if c]
         parts.append(f"Quote: {' | '.join(cells)}")
+    for c in e["serve_cautions"]:                # said without its drip rate; logged as signed
+        c = without_pl_olmc(c)
+        if c and without_drip_rate(c) != c:
+            if not parts[-1].endswith("."):
+                parts[-1] += "."
+            parts.append(f"Caution as signed: {c}")
     parts.append(f"Signed by {e['signer']}, {e['date']}.")
     return " ".join(parts)
 

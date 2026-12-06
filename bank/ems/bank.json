@@ -1853,7 +1853,12 @@
    ],
    "cap": {
     "max_cumulative": null,
-    "max_single": null
+    "max_single": {
+     "rule": "the adult dose, 650 mg (EMS-001): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mg",
+     "value": 650.0,
+     "adult_dose": "EMS-001"
+    }
    },
    "cautions": [
     {
@@ -1936,7 +1941,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "ruling": "Owner ruling 2026-12-06: a child's dose never exceeds the adult's signed maximum for the same drug, route and use, here 650 mg (EMS-001). Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [
@@ -3775,7 +3781,12 @@
    "aliases": [],
    "cap": {
     "max_cumulative": null,
-    "max_single": null
+    "max_single": {
+     "rule": "the adult dose, 1 g (EMS-034): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "g",
+     "value": 1.0,
+     "adult_dose": "EMS-034"
+    }
    },
    "cautions": [
     {
@@ -3846,13 +3857,19 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "ruling": "Owner ruling 2026-12-06: a child's dose never exceeds the adult's signed maximum for the same drug, route and use, here 1 g (EMS-034). Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [],
    "cap": {
     "max_cumulative": null,
-    "max_single": null
+    "max_single": {
+     "rule": "the adult dose, 1 g (EMS-033): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "g",
+     "value": 1.0,
+     "adult_dose": "EMS-033"
+    }
    },
    "cautions": [
     {
@@ -8893,7 +8910,12 @@
    "aliases": [],
    "cap": {
     "max_cumulative": null,
-    "max_single": null
+    "max_single": {
+     "rule": "the top of the adult range 25-100 mcg, 100 mcg (EMS-092): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mcg",
+     "value": 100.0,
+     "adult_dose": "EMS-092"
+    }
    },
    "cautions": [
     {
@@ -8971,7 +8993,8 @@
     }
    ],
    "version": "1.0.0",
-   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays"
+   "review_note": "dose-check packet, read against the page by the owner, 2026-12-06: the weight table only rounds to a drawable volume; the per-kg dose stays",
+   "ruling": "Owner ruling 2026-12-06: a child's dose never exceeds the adult's signed maximum for the same drug, route and use, here 100 mcg (EMS-092, the top of the adult range). Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [],
@@ -8981,7 +9004,12 @@
      "units": "mcg/kg",
      "value": 2.0
     },
-    "max_single": null
+    "max_single": {
+     "rule": "the top of the adult range 25-100 mcg, 100 mcg (EMS-090): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mcg",
+     "value": 100.0,
+     "adult_dose": "EMS-090"
+    }
    },
    "cautions": [
     {
@@ -9083,7 +9111,12 @@
      "units": "mcg/kg",
      "value": 2.0
     },
-    "max_single": null
+    "max_single": {
+     "rule": "the top of the adult range 25-100 mcg, 100 mcg (EMS-091): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mcg",
+     "value": 100.0,
+     "adult_dose": "EMS-091"
+    }
    },
    "cautions": [
     {
@@ -9185,7 +9218,12 @@
      "units": "mcg/kg",
      "value": 2.0
     },
-    "max_single": null
+    "max_single": {
+     "rule": "the top of the adult range 25-100 mcg, 100 mcg (EMS-096): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mcg",
+     "value": 100.0,
+     "adult_dose": "EMS-096"
+    }
    },
    "cautions": [
     {
@@ -9279,7 +9317,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "ruling": "Owner ruling 2026-12-06: a child's dose never exceeds the adult's signed maximum for the same drug, route and use, here 100 mcg (EMS-096, the top of the adult range). Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [],
@@ -9289,7 +9328,12 @@
      "units": "mcg/kg",
      "value": 2.0
     },
-    "max_single": null
+    "max_single": {
+     "rule": "the top of the adult range 25-100 mcg, 100 mcg (EMS-097): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mcg",
+     "value": 100.0,
+     "adult_dose": "EMS-097"
+    }
    },
    "cautions": [
     {
@@ -9383,7 +9427,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "ruling": "Owner ruling 2026-12-06: a child's dose never exceeds the adult's signed maximum for the same drug, route and use, here 100 mcg (EMS-097, the top of the adult range). Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [],
@@ -9393,7 +9438,12 @@
      "units": "mcg/kg",
      "value": 2.0
     },
-    "max_single": null
+    "max_single": {
+     "rule": "the top of the adult range 25-100 mcg, 100 mcg (EMS-099): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mcg",
+     "value": 100.0,
+     "adult_dose": "EMS-099"
+    }
    },
    "cautions": [
     {
@@ -9487,7 +9537,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "ruling": "Owner ruling 2026-12-06: a child's dose never exceeds the adult's signed maximum for the same drug, route and use, here 100 mcg (EMS-099, the top of the adult range). Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [],
@@ -9497,7 +9548,12 @@
      "units": "mcg/kg",
      "value": 2.0
     },
-    "max_single": null
+    "max_single": {
+     "rule": "the top of the adult range 25-100 mcg, 100 mcg (EMS-100): a child's dose never exceeds the adult's signed maximum for the same drug, route and use (owner ruling 2026-12-06; the page prints no single cap)",
+     "units": "mcg",
+     "value": 100.0,
+     "adult_dose": "EMS-100"
+    }
    },
    "cautions": [
     {
@@ -9591,7 +9647,8 @@
      "url": "local:agency formulary (kept outside the repository)"
     }
    ],
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "ruling": "Owner ruling 2026-12-06: a child's dose never exceeds the adult's signed maximum for the same drug, route and use, here 100 mcg (EMS-100, the top of the adult range). Pocket says \"Capped at the adult dose.\""
   },
   {
    "aliases": [],

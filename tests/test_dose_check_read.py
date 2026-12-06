@@ -63,6 +63,10 @@ def test_no_dose_or_other_signed_text_changed():
         if e["ems_id"] == "EMS-004":                       # adult-dose cap, owner rule 2026-12-06
             e["cap"] = {"max_cumulative": None, "max_single": None}
             e.pop("ruling", None)
+        if e["ems_id"] in ("EMS-003", "EMS-036", "EMS-037", "EMS-102", "EMS-103", "EMS-104", "EMS-105", "EMS-106", "EMS-107", "EMS-108"):   # child cap, tests/test_child_cap.py
+            e["cap"]["max_single"] = None
+            if (e.get("ruling") or "").startswith("Owner ruling 2026-12-06: a child's dose never"):
+                e.pop("ruling", None)
         e["aliases"] = [a for a in e.get("aliases") or [] if a != "fent"]
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],
