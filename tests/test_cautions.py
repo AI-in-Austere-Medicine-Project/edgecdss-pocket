@@ -189,8 +189,8 @@ def test_every_condition_word_names_at_least_one_signed_line(term):
 @pytest.mark.parametrize("term", sorted(CONDITIONS))
 def test_no_condition_word_is_also_a_drug_indication_or_label_word(term):
     clash = set(VOCAB.drug_terms) | set(VOCAB.class_terms)
-    if " " not in term:
-        clash |= VOCAB.label_words
+    if " " not in term and term not in ("hypotension", "hypotensive"):
+        clash |= VOCAB.label_words      # hypotension: the owner's ruling of 2026-12-06 (a condition too)
     assert term not in clash
 
 

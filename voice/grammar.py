@@ -24,7 +24,10 @@ LETTERS = set("abcdefghijklmnopqrstuvwxyz")
 # "thrombosis". "norepi" is still heard as norepinephrine, levophed and noradrenaline.
 NOT_IN_GRAMMAR = {"dvt": "took the v of i v (i dvt kilos)",
                   "no ip": "norepi: its ip took the v of i v",
-                  "nor ip": "norepi: its ip took the v of i v"}
+                  "nor ip": "norepi: its ip took the v of i v",
+                  # Owner's indication words, 2026-12-06: "ob" (of "ob seizures") took "epi" as
+                  # "i ob" in the words dry run. Said, "eclampsia" asks for the same entry.
+                  "ob": "took epi (heard i ob)"}
 
 
 def letters_needed(keep: set) -> set:

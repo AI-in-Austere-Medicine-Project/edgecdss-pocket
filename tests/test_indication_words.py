@@ -17,7 +17,8 @@ The words are grammar/indication_words.tsv, one row per line of grammar/indicati
 import pytest
 
 from engine import indications, words
-from engine.session import boot
+from engine.session import boot, use_said
+from grammar.vocabulary import label_tokens
 
 S = boot(log=lambda r: None)
 BANK = S.bank
@@ -44,11 +45,13 @@ def turn(*phrases):
 
 REFUSED = {
     ("buprenorphine", "COWS ≥8 at time of follow-up", "repeat dose"): "a command: repeat",
+    ("buprenorphine", "Opioid withdrawal & COWS ≥8", "first dose"): "a drug name: versed (its spelling 'first')",
     ("calcium chloride", "Calcium channel blocker/beta blocker OD", "calcium channel blocker overdose"): "a drug name: calcium",
     ("calcium chloride", "Calcium channel or beta blocker OD with a pulse", "calcium channel blocker overdose"): "a drug name: calcium",
     ("calcium chloride", "Magnesium OD", "magnesium toxicity"): "a drug name: magnesium",
     ("dextrose", "Hypoglycemia", "low glucose"): "a drug name: glucose",
     ("dextrose", "Hypoglycemia / altered mental status with glucose < 50", "low glucose"): "a drug name: glucose",
+    ("diltiazem", "A-fib with RVR, Symptomatic A-flutter, or Paroxysmal SVT", "first dose"): "a drug name: versed (its spelling 'first')",
     ("diltiazem", "A-fib with RVR, Symptomatic A-flutter, or Paroxysmal SVT (2nd dose)", "repeat dose"): "a command: repeat",
     ("glucagon", "Hypoglycemia", "low glucose"): "a drug name: glucose",
     ("lidocaine", "IO Flush", "io"): "a route: io",
@@ -85,7 +88,7 @@ def finish(t, e):
         if t.kind != "ask" or not t.say.startswith("Which one"):
             break
         tell = indications.TELL.get(e["ems_id"])
-        t = S.handle(tell[1][0] if tell else " ".join(sorted(indications.printed(e["indication"]))))
+        t = S.handle(tell[1][0] if tell else " ".join(sorted(label_tokens(e["indication"]) & S.vocab.label_words)))
     return t
 
 
@@ -107,7 +110,7 @@ def test_a_wider_word_is_recorded_as_the_owners_ruling():
     ("fentanyl for fractures iv eighty kilos adult", "Pain management"),
     ("albuterol for wheezes neb eighty kilos adult", "Bronchospasm"),
     ("midazolam for convulsions im eighty kilos adult", "Anticonvulsant, EtOH withdrawal"),
-    ("ondansetron for emeses iv eighty kilos adult", "Moderate to severe nausea/vomiting"),
+    ("diphenhydramine for dystonic reactions im eighty kilos adult", "Dystonia"),
 ])
 def test_plurals_and_common_endings_are_the_same_word(said, label):
     t = turn(said)
@@ -122,6 +125,10 @@ def test_a_word_that_fits_two_signed_uses_asks_and_never_picks():
             fits = {x["indication"] for x in BANK.entries
                     if x["drug"] == drug and x["route"] == e["route"] and x["population"] == e["population"]
                     and indications.answers(x, [phrase])}
+            group = [x for x in BANK.entries if x["indication"] in fits and x["ems_id"] in indications.TELL
+                     and x["route"] == e["route"] and x["population"] == e["population"]]
+            if len(group) == len(fits) and len(indications.told(group, [phrase])) == 1:
+                continue                   # the word is the answer that tells them apart ("first dose")
             if len(fits) > 1:
                 t = turn(f"{words.say_name(drug)} for {phrase} {ROUTE_WORD[e['route']]} {who(e)}")
                 assert t.kind == "ask" and t.say.startswith("Which one"), (drug, phrase, t.written_text)
@@ -137,7 +144,7 @@ def test_a_word_signed_only_for_another_drug_holds_and_names_this_drugs_uses(sai
     assert t.kind == "hold" and t.written_text.startswith(held + " Signed for: "), t.written_text
     drug = t.written_text.split(" for ")[0].split(" of ")[1]
     for e in [x for x in BANK.entries if words.say_name(x["drug"]) == drug]:
-        assert indications.use_said(e) in t.written_text, (e["ems_id"], t.written_text)
+        assert use_said(e) in t.written_text, (e["ems_id"], t.written_text)
 
 
 # ── the five rulings on the #55 findings ────────────────────────────────────
@@ -197,9 +204,9 @@ def test_ruling_5_seizure_and_seizures_reach_the_anticonvulsant_entries(word, wh
     ("naloxone for opiate overdose in eighty kilos adult",
      "Which one: nasal spray, or vial?", "vial", "EMS-170"),
     ("diltiazem for atrial fibrillation iv eighty kilos adult",
-     "Which one: first dose, or second dose?", "second dose", "EMS-054"),
+     "Which one: initial dose, or second dose?", "second dose", "EMS-054"),
     ("diltiazem for atrial fibrillation iv eighty kilos adult",
-     "Which one: first dose, or second dose?", "first dose", "EMS-053"),
+     "Which one: initial dose, or second dose?", "initial dose", "EMS-053"),
     ("ketamine for delirium im eighty kilos adult",
      "Which one: small patient, or large patient?", "large patient", "EMS-128"),
     ("ketamine for delirium im eighty kilos adult",
@@ -218,7 +225,7 @@ def test_a_question_tells_apart_two_entries_of_one_use(first, question, answer, 
 
 @pytest.mark.parametrize("said, ems", [
     ("diltiazem for afib second dose iv eighty kilos adult", "EMS-054"),
-    ("diltiazem for afib first dose iv eighty kilos adult", "EMS-053"),
+    ("diltiazem for afib initial dose iv eighty kilos adult", "EMS-053"),
     ("ketamine for agitated large patient im eighty kilos adult", "EMS-128"),
     ("naloxone for overdose nasal spray in eighty kilos adult", "EMS-169"),
     ("atropine for organophosphate vial im eighty kilos adult", "EMS-019"),
@@ -232,3 +239,42 @@ def test_every_told_apart_word_is_safe():
     for ems, (choice, answers) in indications.TELL.items():
         for a in answers:
             assert indications.collides(a) is None, (ems, a)
+
+
+# Every owner's word that asks "Which one" (reported to the owner before merge), with the
+# choices: the drug's entries for that route and patient that the word fits.
+ASKS = {
+    ('atropine', 'op poisoning', 'IM adult'): 'Which one: auto-injector, or vial?',
+    ('atropine', 'organophosphate', 'IM adult'): 'Which one: auto-injector, or vial?',
+    ('atropine', 'pesticide poisoning', 'IM adult'): 'Which one: auto-injector, or vial?',
+    ('diltiazem', 'a fib', 'IV adult'): 'Which one: initial dose, or second dose?',
+    ('diltiazem', 'a flutter', 'IV adult'): 'Which one: initial dose, or second dose?',
+    ('diltiazem', 'afib', 'IV adult'): 'Which one: initial dose, or second dose?',
+    ('diltiazem', 'afib rvr', 'IV adult'): 'Which one: initial dose, or second dose?',
+    ('diltiazem', 'psvt', 'IV adult'): 'Which one: initial dose, or second dose?',
+    ('diltiazem', 'rapid a fib', 'IV adult'): 'Which one: initial dose, or second dose?',
+    ('ketamine', 'agitated', 'IM adult'): 'Which one: small patient, or large patient?',
+    ('ketamine', 'combative', 'IM adult'): 'Which one: small patient, or large patient?',
+    ('ketamine', 'delirium', 'IM adult'): 'Which one: small patient, or large patient?',
+    ('ketamine', 'severe agitation', 'IM adult'): 'Which one: small patient, or large patient?',
+    ('naloxone', 'narcotic overdose', 'IN adult'): 'Which one: nasal spray, or vial?',
+    ('naloxone', 'od', 'IN adult'): 'Which one: nasal spray, or vial?',
+    ('naloxone', 'opioid overdose', 'IN adult'): 'Which one: nasal spray, or vial?',
+    ('naloxone', 'overdose', 'IN adult'): 'Which one: nasal spray, or vial?',
+    ('norepinephrine', 'low blood pressure', 'IV adult'): 'Which one: Hypotension or Septic shock or Persistent shock after volume replacement, or Non-hemorrhagic Hypotension or BP support prior to sedation?',
+    ('pralidoxime', 'nerve agent', 'IM adult'): 'Which one: auto-injector, or vial?',
+    ('pralidoxime', 'op poisoning', 'IM adult'): 'Which one: auto-injector, or vial?',
+    ('pralidoxime', 'organophosphate', 'IM adult'): 'Which one: auto-injector, or vial?',
+    ('pralidoxime', 'pesticide poisoning', 'IM adult'): 'Which one: auto-injector, or vial?',
+}
+
+
+def test_these_owner_words_and_only_these_ask_which_one():
+    asks = {}
+    for (drug, label), ps in sorted(indications.accepted().items()):
+        for ph in ps:
+            for e in [x for x in BANK.entries if x["drug"] == drug]:
+                t = turn(f"{words.say_name(drug)} for {ph} {ROUTE_WORD[e['route']]} {who(e)}")
+                if t.kind == "ask" and t.say.startswith("Which one"):
+                    asks[(drug, ph, f"{e['route']} {e['population']}")] = t.say
+    assert asks == ASKS

@@ -22,7 +22,7 @@ from engine import contracts, indications, vials, words
 from engine.bank import BANK_DIR, Bank, BankRefused, load_bank
 from engine.procedures import Procedure, ProceduresRefused, load_procedures
 from grammar.parser import Age, Parsed, parse
-from grammar.vocabulary import (CONDITION_PATTERNS, CONFUSABLE_ROUTE_TERMS, CONTROL_OF, MENU_CONTROLS, MENU_OF,
+from grammar.vocabulary import (CONDITION_PATTERNS, CONDITIONS, CONFUSABLE_ROUTE_TERMS, CONTROL_OF, MENU_CONTROLS, MENU_OF,
                                 PROCEDURE_TITLES, VOLUME_UNITS, build, label_tokens, names_condition)
 
 PEDIATRIC_WEIGHT_CEILING_KG = 40.0  # EdgeCDSS openai_client: not spoken, a gate
@@ -395,10 +395,21 @@ def _choice(items: list, joiner: str = " or ") -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + joiner + items[-1]
 
 
+_ORDINALS = {"1st": "first", "2nd": "second", "3rd": "third"}
+
+
 def _say_label(label: str, own: bool = True) -> str:
-    """As the entry words it. Two indications stay two ("Anticonvulsant; EtOH withdrawal")."""
+    """As the entry words it. Two indications stay two ("Anticonvulsant; EtOH withdrawal").
+    "4hrs" is said "four hours", "2nd" "second" (owner, 2026-12-06)."""
+    label = re.sub(r"\b(1st|2nd|3rd)\b", lambda m: _ORDINALS[m.group(1)], label)
     parts = re.split(r";| / ", said_indication(label)) if own else [said_indication(label)]
-    return ", ".join(words.say_name(part) for part in parts)
+    said = ", ".join(words.say_name(part) for part in parts)
+    return re.sub(r"\bhrs?\b", lambda m: "hours" if m.group(0) == "hrs" else "hour", said)
+
+
+def use_said(e: dict) -> str:
+    """A signed use as a hold names it (owner, 2026-12-06)."""
+    return _say_label(e["indication"])
 
 
 def _say_class(cls: str) -> str:
@@ -666,6 +677,9 @@ class Session:
         as_asked = [t for t, after_for in p.condition_terms
                     if after_for or (req.asked and any(indications.answers(e, [t]) for e in mine))]
         req.said = (p.indication if p.classes else req.said + p.indication) + as_asked
+        for term in as_asked:       # what the drug is for, not this patient's condition (owner, 2026-12-06)
+            if CONDITIONS[term] in self.patient.conditions:
+                self.patient.conditions.remove(CONDITIONS[term])
         req.asked = False
         if p.classes:
             req.cls = p.classes[0]
@@ -857,9 +871,13 @@ class Session:
         for_cls = f" for {_say_class(req.cls)}" if req.cls else ""
         if own and req.said:
             for_cls = f" for {' '.join(req.said)}"
+            mine = cands
             cands = [e for e in cands if indications.answers(e, req.said)]
             if not cands:
-                return self._hold(f"No signed dose of {name}{for_cls}.")
+                # A word signed only for another drug, or for nothing: hold and name this
+                # drug's signed uses (owner, 2026-12-06).
+                uses = list(dict.fromkeys(use_said(e) for e in mine))
+                return self._hold(f"No signed dose of {name}{for_cls}. Signed for: {'; '.join(uses)}.")
         elif req.cls and not own:
             cands = [e for e in cands if e["indication_class"] == req.cls]
             if not cands:
@@ -919,6 +937,14 @@ class Session:
             if not fit:
                 return self._hold(f"No signed dose of {name} for this age.")
 
+        if len(fit) > 1 and all(e.get("ems_id") in indications.TELL for e in fit):
+            # Two entries of one use, told apart by product, dose step or patient size
+            # (owner, 2026-12-06): asked once, never picked.
+            fit = sorted(indications.told(fit, req.said) or fit, key=lambda e: e.get("ems_id"))
+            if len(fit) > 1:
+                req.asked = True
+                return Turn("ask", "Which one: "
+                            + _choice([indications.TELL[e["ems_id"]][0] for e in fit], ", or ") + "?")
         labels = list(dict.fromkeys(e["indication"] for e in fit))
         several = _class_labels(self.bank, drug, cls, routes[0], patient, years)
         if len(labels) > 1:

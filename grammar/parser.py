@@ -78,7 +78,7 @@ class Parsed:
     def has_slots(self) -> bool:
         return bool(self.drugs or self.classes or self.labels or self.routes or self.weight
                     or self.age or self.child or self.adult or self.stated or self.stated_vial or self.conditions
-                    or self.bare_number or self.bad_number or self.procedures)
+                    or self.bare_number or self.bad_number or self.procedures or self.indication)
 
 
 def _under_100(toks: list):
@@ -160,6 +160,22 @@ def _match(toks: list, i: int, table, longest: int = 5):
     return None, 0
 
 
+def _stem(word: str) -> str:
+    from engine.indications import stem
+    return stem(word)
+
+
+def _match_phrase(toks: list, i: int, vocab, longest: int = 6):
+    """The longest owner's word starting at toks[i], matched by stems, or (None, 0)."""
+    if not vocab.phrases:
+        return None, 0
+    for n in range(min(longest, len(toks) - i), 0, -1):
+        key = " ".join(_stem(t) for t in toks[i:i + n])
+        if key in vocab.phrases:
+            return vocab.phrases[key], n
+    return None, 0
+
+
 _DIGITS = re.compile(r"\d+(?:\.\d+)?")
 _GLUED_UNIT = re.compile(r"(\d)([a-z])")
 
@@ -207,11 +223,18 @@ def parse(text: str, vocab: Vocabulary) -> Parsed:
             estimated = estimated or t == "estimated"
             i += 1
             continue
+        phrase, pn = _match_phrase(toks, i, vocab)
         term, n = _match(toks, i, CONDITIONS, 3)
+        if phrase and pn > max(n, _match(toks, i, vocab.drug_terms)[1], _match(toks, i, vocab.class_terms, 4)[1]):
+            p.labels += phrase.split()
+            p.indication.append(phrase)          # an owner's word for a signed use (2026-12-06)
+            i += pn
+            continue
         if term:
             p.conditions.append(CONDITIONS[term])
             j = i - 1
-            while j >= 0 and toks[j] in FILLERS and toks[j] != "for":
+            # "for" before it, over fillers and the words of the use ("for constant crush injury")
+            while j >= 0 and (toks[j] in FILLERS or toks[j] in vocab.label_words) and toks[j] != "for":
                 j -= 1
             p.condition_terms.append((term, j >= 0 and toks[j] == "for"))
             i += n
@@ -239,7 +262,7 @@ def parse(text: str, vocab: Vocabulary) -> Parsed:
             p.indication.append(term)
             i += n
             continue
-        if t in vocab.label_words:
+        if t in vocab.label_words or (len(t) > 3 and _stem(t) in vocab.label_stems):
             p.labels.append(t)
             p.indication.append(t)
         elif t not in FILLERS:

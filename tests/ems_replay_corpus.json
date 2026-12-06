@@ -433,12 +433,12 @@
  },
  {
   "id": "unsigned-pair-holds",
-  "checked": "owner bug, 2026-12-02: no midazolam entry for pain",
+  "checked": "owner bug, 2026-12-02: no midazolam entry for pain Owner, 2026-12-06: a hold names the drug's signed uses.",
   "turns": [
    [
     "midazolam for pain iv eighty kilos",
     "hold",
-    "No signed dose of midazolam for pain."
+    "No signed dose of midazolam for pain. Signed for: Chest pain secondary to stimulant use; Procedural maintenance sedation, Acute psychiatric or toxicologic behavioral emergency; Anticonvulsant, EtOH withdrawal; Uncontrolled anxiety panic; RSI Induction; Anticonvulsant; Procedural Maintenance of Sedation."
    ],
    [
     "confirm",

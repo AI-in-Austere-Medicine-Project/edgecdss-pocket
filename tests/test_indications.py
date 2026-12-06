@@ -43,7 +43,7 @@ WHO = ("eighty kilos adult", "child twenty kilos six years", "child eight kilos 
 ROUTES = ("iv", "im", "in", "po", "neb")
 ASKED = sorted(set(VOCAB.class_terms) | set(CONDITIONS) | {a for x in indications.TABLE.values() for a in x})
 # Asked for by the printed words only (the owner's words are tests/test_indication_words.py).
-NOT_SAYABLE = {"EMS-147"}                      # "OB Seizures": the printed "ob" alone is not a phrase
+NOT_SAYABLE = set()     # "OB Seizures" (EMS-147): "ob" is heard since the owner's words (2026-12-06)
 AS_BEFORE = {"EMS-131"}                       # ketamine, child, pain, IV: "No signed dose at this weight."
 
 
@@ -71,7 +71,8 @@ def test_every_indication_offered_for_a_drug_is_one_of_its_signed_entries():
                     continue
                 asked += 1
                 left = m.group(1)
-                for lb in sorted(labels, key=len, reverse=True):
+                tells = {c for i, (c, _) in indications.TELL.items() if any(x["ems_id"] == i for x in own(drug))}
+                for lb in sorted(labels | tells, key=len, reverse=True):
                     left = left.replace(lb, "")
                 assert not re.sub(r"\bor\b|[, ]", "", left), (drug, say)
                 assert not re.search(r"\bPL\b|OLMC", say), say
@@ -93,7 +94,7 @@ def test_every_unsigned_drug_and_indication_pair_holds():
                     if t.kind == "readback":
                         e = S._pending
                         assert e["drug"] == drug and signed, (name, what, route, who)
-                        assert set(indications.same(what)) <= indications.printed(e["indication"])
+                        assert set(indications.same(what)) <= indications.allowed(e)   # printed, or the owner's words
                     elif not signed and t.kind != "unrecognised":
                         assert t.kind == "hold" and t.written_text.startswith(f"No signed dose of {name} for "), \
                             (name, what, t.written_text)
