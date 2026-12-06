@@ -1,0 +1,95 @@
+# The owner's words for each signed indication (owner, signed Andrew Azelton, 2026-12-06): both columns
+# approved for every row. "same": the same use in other words. "wider": owner ruling: accepted as this use.
+# From ~/pocket-review/2026-12-06/indication_words_owner.tsv, one row per line of grammar/indications.tsv, in order.
+# A word that collides with a drug name, a number, a route or a command is refused (engine/indications.py, REFUSED).
+# drug	indication	same	wider
+acetaminophen	Fever or Pain	febrile; temperature	
+adenosine	Supraventricular Tachycardia	psvt; paroxysmal svt	narrow complex tachycardia
+albuterol	Bronchospasm	wheezing; wheeze	asthma; copd
+albuterol	Hyperkalemia	high potassium; hyper k	
+amiodarone	Cardiac Arrest: V-Fib or Pulseless V-tach	v fib; vf; pulseless v tach; v fib arrest; arrest	
+amiodarone	Post resuscitation care after V-fib or pVT – or – Wide Complex Tachycardia with a pulse	rosc; post rosc; post arrest; wide complex; v tach with a pulse	
+amiodarone	Post-resuscitation care after V-fib or pVT – or – Wide Complex Tachycardia with a pulse	rosc; post rosc; post arrest; wide complex; v tach with a pulse	
+amiodarone	Symptomatic A-Fib or A-Flutter	a fib; afib; a flutter; atrial flutter	rapid a fib; afib rvr
+aspirin	STEMI, suspected ACS, cardiac chest pain	heart attack; mi; acute coronary syndrome	chest pain
+atropine	Organophosphate Poisoning	organophosphate; op poisoning	pesticide poisoning
+atropine	Symptomatic Bradycardia	brady; slow heart rate	
+atropine	Symptomatic bradycardia	brady; slow heart rate	
+buprenorphine	COWS ≥8 at time of follow-up	follow up; cows follow up	repeat dose; second dose
+buprenorphine	Opioid withdrawal & COWS ≥8	withdrawal; opiate withdrawal	first dose
+calcium chloride	Blood product administration	blood products; blood product	transfusion; massive transfusion
+calcium chloride	Calcium channel blocker/beta blocker OD	calcium channel blocker overdose; ccb overdose; beta blocker od	
+calcium chloride	Calcium channel or beta blocker OD with a pulse	calcium channel blocker overdose; ccb overdose; beta blocker od; overdose with a pulse	
+calcium chloride	Cardiac arrest with HyperK or Calcium Channel blocker OD	hyperkalemic arrest; arrest with high potassium; arrest with ccb overdose	
+calcium chloride	Hydrofluoric acid burn	hf burn; hydrofluoric acid; hf acid	
+calcium chloride	Hyperkalemia with a pulse	high potassium; hyper k	
+calcium chloride	Magnesium OD	mag overdose; magnesium toxicity; mag toxicity	
+dexamethasone	Allergic Reaction/Anaphylaxis	allergy; allergic; anaphylactic	
+dexamethasone	Respiratory Distress	difficulty breathing; trouble breathing; shortness of breath	asthma; croup; copd
+dextrose	Hypoglycemia	low blood sugar; low sugar; low glucose; hypoglycemic	
+dextrose	Hypoglycemia / altered mental status with glucose < 50	low blood sugar; low sugar; low glucose; altered	
+dextrose	Newborn with HR <60	neonate; neonatal; newborn bradycardia	
+diltiazem	A-fib with RVR, Symptomatic A-flutter, or Paroxysmal SVT	a fib; afib; afib rvr; rapid a fib; a flutter; psvt; first dose	
+diltiazem	A-fib with RVR, Symptomatic A-flutter, or Paroxysmal SVT (2nd dose)	second dose; repeat dose	
+diphenhydramine	Dystonia	dystonic reaction; dystonic	extrapyramidal symptoms; eps
+diphenhydramine	Mild to severe allergic reaction	allergy; allergic	hives; anaphylaxis
+diphenhydramine	Mild/moderate allergic reaction with only hives/rash	allergy; urticaria	itching
+diphenhydramine	Moderate/severe allergic reaction	allergy; allergic	anaphylaxis
+diphenhydramine	Persistent nausea/vomiting	nauseous; nauseated; throwing up; emesis	
+droperidol	Agitation requiring sedation (RASS +2 or +3)	agitated	combative
+droperidol	Headache		migraine
+droperidol	Nausea/Vomiting	nauseous; nauseated; throwing up; emesis	
+epinephrine	Anaphylaxis – or – Respiratory Distress	anaphylactic; difficulty breathing; shortness of breath	severe allergic reaction; asthma
+epinephrine	Anaphylaxis – or – Respiratory Distress (infusion)	anaphylactic; infusion; drip	severe allergic reaction
+epinephrine	Anaphylaxis — ALS providers	anaphylactic	severe allergic reaction
+epinephrine	Anaphylaxis — ALS providers (infusion)	anaphylactic; infusion; drip	severe allergic reaction
+epinephrine	Bradycardia	brady; slow heart rate	
+epinephrine	Bradycardia (infusion)	brady infusion; brady drip	
+epinephrine	Cardiac Arrest	arrest; pulseless	code
+epinephrine	Hypotension	low blood pressure; low bp; hypotensive	shock
+epinephrine	Non-hemorrhagic Hypotension – or – Bradycardia – or – BP support prior to sedation (infusion)	low blood pressure; low bp; hypotensive; brady; bp support	shock
+epinephrine	Respiratory Distress — Stridor/Barking – or – < 2 Y/O with bronchiolitis	barking cough; difficulty breathing	croup
+epinephrine	Uncontrollable external hemorrhage	bleeding; external bleeding; uncontrolled bleeding	
+fentanyl	ACS or STEMI	heart attack; mi; acute coronary syndrome	chest pain; cardiac chest pain
+fentanyl	Constant crush injury > 4hrs	crush	crush syndrome
+fentanyl	Pain management	analgesia; severe pain; pain control	burn pain; fracture; broken bone; trauma pain
+fentanyl	Procedural Sedation	sedation	cardioversion; pacing
+glucagon	Beta-blocker overdose	beta blocker od; beta blocker	
+glucagon	Hypoglycemia	low blood sugar; low sugar; low glucose; hypoglycemic	
+hydroxocobalamin	Known or suspected cyanide poisoning / smoke inhalation	cyanide; smoke	house fire
+ibuprofen	Fever	febrile; temperature	
+ibuprofen	Pain/ Swelling from acute injury	acute injury; injury	sprain; strain
+ipratropium	Organophosphate exposure	organophosphate; op exposure	pesticide
+ipratropium	Respiratory Distress / Drowning	difficulty breathing; shortness of breath; near drowning; submersion	asthma; copd; wheezing
+ketamine	Hyperactive delirium with severe agitation / lifesaving procedure — large patient	delirium; severe agitation; agitated; large patient	combative
+ketamine	Hyperactive delirium with severe agitation / lifesaving procedure — small patient	delirium; severe agitation; agitated; small patient	combative
+ketamine	Pain	analgesia; severe pain	burn pain; fracture; broken bone
+ketamine	Pain (including prophylactically for electrical therapy) or severe bronchospasm	analgesia; severe pain	burn pain; fracture; pacing; cardioversion; severe asthma
+ketamine	Procedural Sedation	sedation	
+ketamine	Procedural Sedation / lifesaving procedure	sedation	
+ketamine	Rapid Sequence Induction	intubation; induction	
+lidocaine	IO Flush	io; io pain	
+lidocaine	Kidney stones	kidney stone; renal colic	
+lidocaine	V-Fib or pVT Arrest / Post-ROSC Care / Wide Complex Tachycardia with a Pulse	v fib; vf; pulseless v tach; cardiac arrest; arrest; rosc; post rosc; wide complex; v tach with a pulse	
+magnesium sulfate	OB Seizures	ob seizures; eclampsia; seizure in pregnancy	pre eclampsia
+magnesium sulfate	Respiratory distress/failure	difficulty breathing; shortness of breath	asthma; severe asthma
+magnesium sulfate	Torsades de Pointes	torsade	
+magnesium sulfate	V-Fib or pVtach	v fib; vf; pulseless v tach	cardiac arrest; arrest
+magnesium sulfate	Wide complex Tachycardia with a pulse	wide complex; v tach with a pulse	
+midazolam	Anticonvulsant	seizure; seizures; seizing; convulsion	status epilepticus
+midazolam	Anticonvulsant; EtOH withdrawal	seizure; seizures; seizing; convulsion; alcohol withdrawal	status epilepticus; dts; delirium tremens
+midazolam	Chest pain secondary to stimulant use	stimulant; stimulant use	cocaine chest pain; cocaine; meth
+midazolam	Procedural/Maintenance of Sedation (PL-5 may use if airway established)	sedation	
+midazolam	Procedural/maintenance sedation; Acute psychiatric or toxicologic behavioral emergency	sedation; psychiatric emergency; behavioral	agitation; agitated; combative
+midazolam	RSI Induction	intubation; induction; rapid sequence induction	
+midazolam	Uncontrolled anxiety/panic	anxious; panic attack	
+naloxone	Opiate overdose	opioid overdose; overdose; od; narcotic overdose	
+norepinephrine	Hypotension – or – Septic shock – or – Persistent shock after volume replacement	low blood pressure; low bp; hypotensive; sepsis	shock
+norepinephrine	Non-hemorrhagic Hypotension – or – BP support prior to sedation	bp support; low blood pressure	
+ondansetron	Moderate to severe nausea/vomiting	nauseous; nauseated; throwing up; emesis	
+pralidoxime	Organophosphate/Nerve Agent Poisoning	organophosphate; op poisoning; nerve agent	pesticide poisoning
+pralidoxime	Organophosphate/Nerve Agent Poisoning (vial)	vial	
+rocuronium	Post Intubation / Post ROSC / Targeted Temperature Management	after intubation; rosc; ttm	paralysis; shivering
+rocuronium	Rapid Sequence Induction	intubation	
+tranexamic acid	Acute obvious or suspected moderate to severe hemorrhage with or without hypotension	bleeding; major bleeding; haemorrhage	trauma; hemorrhagic shock
+tranexamic acid	Moderate to Severe Hemorrhage	bleeding	nosebleed; epistaxis

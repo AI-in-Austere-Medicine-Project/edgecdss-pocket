@@ -17,10 +17,9 @@ BANK = load_bank(BANK_DIR)
 VOCAB = build(BANK)
 ADULT = ("eighty kilos adult", 80.0)
 CHILD = (("child twenty kilos six years", 20.0), ("child eight kilos one years", 8.0))
-NOT_SAYABLE = {"EMS-147"}                    # "OB Seizures": "ob" is not in the word list
-TWO_ALIKE = {"EMS-017", "EMS-019", "EMS-169", "EMS-170"}   # same label, route and population
-AS_BEFORE = {"EMS-053", "EMS-054"}         # diltiazem first and second dose: "Which one" keeps asking
-UNREACHABLE = NOT_SAYABLE | TWO_ALIKE | AS_BEFORE
+# Since the owner's words (2026-12-06): "ob seizures" is said; two entries of one use are told
+# apart by one question (auto-injector or vial, first or second dose, small or large patient).
+UNREACHABLE = set()
 LOG = []
 S = boot(log=LOG.append)      # one session, "new patient" between requests (a boot is 70 ms)
 
@@ -52,7 +51,8 @@ def reach(e):
         s = fresh()
         t = s.handle(first)
         if t.kind == "ask" and t.say.startswith("Which one"):
-            t = s.handle(more)
+            tell = indications.TELL.get(e["ems_id"])
+            t = s.handle(tell[1][0] if tell else more)
         if t.kind == "readback" and s._pending is not None and s._pending["ems_id"] == e["ems_id"]:
             dose = s.handle("confirm")
             return dose, list(LOG), kg
@@ -88,4 +88,4 @@ def test_the_named_exceptions_are_still_the_only_ones(ems_id):
 
 def test_every_entry_is_either_reached_or_named():
     assert UNREACHABLE <= {e["ems_id"] for e in BANK.entries}
-    assert len(BANK.entries) - len(UNREACHABLE) == 171
+    assert len(BANK.entries) - len(UNREACHABLE) == 178
