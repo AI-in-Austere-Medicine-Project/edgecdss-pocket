@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # NOT MAINTAINED (clean-up PR B, 2026-12-05). The Pi Zero 2 W was dropped: it is below
-# Pocket's memory floor (docs/BOARDS.md). Kept for the record, not deleted. On the Radxa,
+# Pocket's memory floor (device/BOARDS.md). Kept for the record, not deleted. On the Radxa,
 # device/install.sh does this job; do not run this script there.
 # Its pocket.slice was never used: pocket.service has no Slice= line, and install.sh puts
 # no swap on the card.

@@ -1,6 +1,6 @@
 # Radxa Zero: the primary board
 
-The Pi Zero 2 W is below the memory floor ([docs/BOARDS.md](../docs/BOARDS.md)). These
+The Pi Zero 2 W is below the memory floor ([device/BOARDS.md](BOARDS.md)). These
 steps match the Pi's, with the differences called out. **Nothing here has run on a Radxa
 yet.** The image choice is from published reports, and step 5 is the check that decides it.
 
@@ -70,7 +70,7 @@ to spare. Step 8 measures it.
 8. **Memory.** (First bring-up only; not maintained: `install.sh` puts no swap on the card.) `bash device/pi-zero/memory.sh` added the 512 MB swap file under the image's zram and
    writes pocket.slice. Then
    `~/pocket-venv/bin/python -m voice.tools.memprobe models/vosk-model-small-en-us-0.15 --mic --piper models/piper/en_US-lessac-low.onnx --json bench-out/mem.json`.
-   Record the table in docs/BOARDS.md. Pass: at least 100 MB available at every stage and
+   Record the table in device/BOARDS.md. Pass: at least 100 MB available at every stage and
    nothing in swap.
 9. **Drug-name gate, then the spoken replay** (as planned on the Pi):
    - `~/pocket-venv/bin/python -m voice.bench models/vosk-model-small-en-us-0.15 --names --mode <m>`:

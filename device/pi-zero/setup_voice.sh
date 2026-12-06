@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # NOT MAINTAINED (clean-up PR B, 2026-12-05). The Pi Zero 2 W was dropped: it is below
-# Pocket's memory floor (docs/BOARDS.md). Kept for the record, not deleted. On the Radxa,
+# Pocket's memory floor (device/BOARDS.md). Kept for the record, not deleted. On the Radxa,
 # device/install.sh does this job; do not run this script there.
 # Phase 2 on the Pi Zero 2 W: Vosk, the small English model, the grammar from the bank,
 # and a report of the headset's audio and button. Safe to run again.

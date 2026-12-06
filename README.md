@@ -6,7 +6,7 @@ A wearable voice dose assistant. Signed doses only, no language model, no networ
 
 [Project site](https://ai-in-austere-medicine-project.github.io/pi-cloud-cdss/web/) · [Portal](https://cdss.arcanekg.com) · [Substack](https://aiamp.substack.com)
 
-Roadmap: see [ROADMAP.md](ROADMAP.md) for the build order and where help is welcome.
+Roadmap: see [docs/ROADMAP.md](docs/ROADMAP.md) for the build order and where help is welcome.
 
 <p align="center"><img src="docs/pocket-board.jpg" alt="EdgeCDSS Pocket: Radxa Zero 3W with Shokz bone-conduction headset" width="320"></p>
 A wearable that gives a signed drug dose in millilitres by voice. No language model, no network, no screen.
@@ -45,7 +45,7 @@ Prices are list prices on 2026-11-16, before shipping and tax.
 | Memory (Vosk, Piper and the engine in one process) | Peak 329 MB, nothing in swap (2026-11-11, an 8 GB module on the bench). Clears the 100 MB floor on the 1 GB model. | About 300 MB, of which about 165 MB is in swap, against the 415 MB that reaches Linux; 66–89 MB available. Below the 100 MB floor (2026-11-09). |
 | Time to a spoken answer, from release | About 2 s: Vosk finishes 0.12 s after release, then Piper says the dose sentence in 1.86 s. | About 4–6 s: Vosk finishes 0.17 s after release, then Piper takes 3.4–5.6 s. Once Piper has run, Vosk is slower than real time, because its pages come back from swap. |
 
-The Pi Zero 2 W runs Pocket, but below the memory floor. The Radxa ZERO 3W is recommended. The measurements are in [device/RADXA.md](device/RADXA.md) and [docs/BOARDS.md](docs/BOARDS.md).
+The Pi Zero 2 W runs Pocket, but below the memory floor. The Radxa ZERO 3W is recommended. The measurements are in [device/RADXA.md](device/RADXA.md) and [device/BOARDS.md](device/BOARDS.md).
 
 ## Software
 

@@ -25,7 +25,6 @@ Every file in edgecdss-pocket, as of Pocket main `0013df3` (2026-12-06), with cl
 | File | What it does | Made by | Used by |
 |---|---|---|---|
 | `README.md` | The front page: the three rules, the hardware, how to install, the vocabulary, a worked example. ✍ The three rules are yours. | hand | H, T (`test_readme*.py` check its header and worked example) |
-| `ROADMAP.md` | The planned sections of work and how to get involved. | hand | H |
 | `LICENSE` | MIT licence for the code. | hand | H |
 | `pytest.ini` | Tells the test runner the three test folders and to import from the repo root. | hand | T |
 | `conftest.py` | Ends a test run with a loud banner when the hearing tests on your voice were skipped (your clips not here). | hand | T |
@@ -67,6 +66,7 @@ Kept unchanged; never loaded on the device or the web. Pocket refuses it unless 
 | `pocket-wifi-up.service` | Runs the Wi-Fi script once. | hand | I, T |
 | `pocket-wifi-up.timer` | Runs the Wi-Fi script every 30 seconds. | hand | I, T |
 | `RADXA.md` | Board notes: which board and image, setup steps, what was measured (memory, hearing on your voice), the voice session, how each word is said, and power-up and power-off. | hand | H |
+| `BOARDS.md` | Boards tried: why the Pi Zero 2 W was dropped and the Radxa chosen. | hand | H |
 
 ### `device/pi-zero/`: the dropped Pi Zero 2 W, not maintained (moved here 2026-12-05)
 
@@ -81,7 +81,7 @@ Kept unchanged; never loaded on the device or the web. Pocket refuses it unless 
 | File | What it does | Made by | Used by |
 |---|---|---|---|
 | `WORK_ORDER.md` | ✍ **Your standing rules and owner rules** (including the PL/OLMC rule, 2026-11-23) and the dated log of every ruling and what changed up to 2026-12-05; later entries are in `log/`. | hand | H, T (`test_pl_olmc_ignored.py`, `test_work_order_log.py`) |
-| `BOARDS.md` | Boards tried: why the Pi Zero 2 W was dropped and the Radxa chosen. | hand | H |
+| `ROADMAP.md` | The planned sections of work and how to get involved. | hand | H |
 | `pocket-board.jpg` | Photo of the board, shown in the README. | hand (photo) | H (README) |
 | `LAYOUT_PROPOSAL.md` | The folder layout proposed for the **layout** items below (2026-12-06): six batches, each one PR of moves only, in order. Nothing moves until you approve. | hand | H |
 | `FILE_MAP.md` | This map. | hand | H, T (`test_file_map.py`) |
@@ -163,7 +163,7 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 | `make_spellings.py` | Finds sound-alike spellings by letting the model hear synthetic clips of each name. | hand | H, T (via `teach_spellings.py`) |
 | `teach_spellings.py` | The spelling step from the teach page, in one command. It reads your clips and contributors' results, keeps the safe spellings, refuses the rest with reasons, and with `--apply` writes `sounds_like.json` and `vosk_grammar.json`. | hand | H, T |
 | `say_all.py` | Speaks every name Pocket says, numbered, so you can note the ones that sound wrong. | hand | H (on the board), T |
-| `memprobe.py` | Measures the device's memory at each stage of start-up. | hand | H (`device/RADXA.md`, `docs/BOARDS.md`) |
+| `memprobe.py` | Measures the device's memory at each stage of start-up. | hand | H (`device/RADXA.md`, `device/BOARDS.md`) |
 
 ## `tests/`: the checks
 
@@ -283,7 +283,7 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
 12. "Device" means two things: `device/` (setting up the board) and `voice/device.py` (the push-to-talk loop). **layout**.
 13. Tests live in three folders (`engine/tests`, `tests`, `voice/tests`). Two files in `tests/` are not tests: `latency_typed.py` (a timer) and `fixtures/gen_edgecdss_golden.py` (a generator). **layout**.
 14. Hearing results (`voice/dryrun_*.json`) sit beside the hearing code, while the tools that make them are in `voice/tools/`. `say_all.py`, your listening tool, is among the developer tools. **layout**.
-15. Board notes are split between `device/RADXA.md` and `docs/BOARDS.md`. The roadmap is at the top level, the work order and its log in `docs/`. **layout**.
+15. Board notes are split between `device/RADXA.md` and `docs/BOARDS.md`. The roadmap is at the top level, the work order and its log in `docs/`. **layout**. **Done in layout batch 1 (2026-12-06):** `docs/BOARDS.md` is now `device/BOARDS.md` and `ROADMAP.md` is `docs/ROADMAP.md`.
 16. `bank/ems/manifest.json` says it was `converted_by` "EdgeCDSS export_pocket_bank.py (EMS-TEST, 2026-11-15)", although the list is the signed EMS set, not the test list. **Done in B** (you approved, 2026-12-05): now "(EMS set, 2026-11-15)"; the bank and kit fingerprints are unchanged (`test_manifest_label.py`).
 17. `grammar/sounds_like.json` mixes the live spellings with the history of dropped ones and their notes (24 top-level sections). **layout**.
 18. `engine/session.py` is 1,131 lines. It holds the questions, the read-back, the menus, the cautions, "why", the RSI step reader, the child hold and the PL/OLMC filter. **layout** proposes the split.
