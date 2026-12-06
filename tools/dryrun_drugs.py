@@ -1,8 +1,8 @@
 """Dev tool: is every signed drug heard? Synthetic held-out voices, the real grammar.
 
-  python3 -m voice.tools.dryrun_drugs jobs JOBS.json
-  ~/pi-cloud-cdss/.venv/bin/python voice/tools/synth_kokoro.py JOBS.json WAVDIR
-  python3 -m voice.tools.dryrun_drugs score MODEL_DIR WAVDIR     -> voice/dryrun_drugs.json
+  python3 -m tools.dryrun_drugs jobs JOBS.json
+  ~/pi-cloud-cdss/.venv/bin/python tools/synth_kokoro.py JOBS.json WAVDIR
+  python3 -m tools.dryrun_drugs score MODEL_DIR WAVDIR     -> results/dryrun_drugs.json
 
 Every sayable name of every signed drug (bank name, aliases, medic forms), said alone in
 voices not used to make the spellings. Each is decoded with grammar/vosk_grammar.json,
@@ -22,7 +22,7 @@ from grammar.vocabulary import build
 from pocket_portal import drug_names
 from voice import spoken
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 VOICES = ("af_nicole", "am_liam", "bf_lily")
 
 
@@ -82,7 +82,7 @@ def score(model_dir, wavdir):
     report = {"grammar_sha256": hashlib.sha256(gpath.read_bytes()).hexdigest(), "voices": list(VOICES),
               "names": len(out) // len(VOICES), "clips": len(out), "heard": len(ok),
               "heard_as_another_drug": len(wrong), "rows": out}
-    (ROOT / "voice" / "dryrun_drugs.json").write_text(json.dumps(report, indent=1) + "\n")
+    (ROOT / "results" / "dryrun_drugs.json").write_text(json.dumps(report, indent=1) + "\n")
     drugs = {r["drug"] for r in out}
     primary_ok = {d for d in drugs if all(r["heard_as"] == [d] for r in out if r["drug"] == d and r["name"] == r["primary"])}
     print(f"{len(ok)}/{len(out)} clips heard as their drug; {len(wrong)} as another drug; "

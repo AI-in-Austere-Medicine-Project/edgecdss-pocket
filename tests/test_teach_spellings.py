@@ -1,4 +1,4 @@
-"""The spelling step from the teach page (owner, 2026-11-21): voice/tools/teach_spellings.py.
+"""The spelling step from the teach page (owner, 2026-11-21): tools/teach_spellings.py.
 
 Owner: "build the spelling step as one repeatable command: read the teach results (my
 clips plus contributors' heard text), add the safe sound-alike spellings, refuse any that
@@ -18,7 +18,7 @@ from engine.bank import PFC_RETIRED, load_bank
 from grammar.parser import parse
 from grammar.vocabulary import build
 from voice import spoken
-from voice.tools import teach_spellings as ts
+from tools import teach_spellings as ts
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 VOCAB = build(load_bank(PFC_RETIRED, retired_ok=True))
@@ -186,17 +186,17 @@ def test_apply_writes_the_spellings_and_keeps_nothing_if_the_dry_run_gets_worse(
     monkeypatch.setattr(ts, "SOUNDS_LIKE", sounds)
     monkeypatch.setattr(ts, "GRAMMAR", grammar)
     monkeypatch.setattr(ts, "ROOT", tmp_path)
-    (tmp_path / "voice").mkdir()
-    dry.rename(tmp_path / "voice" / "dryrun_drugs.json")
+    (tmp_path / "results").mkdir()
+    dry.rename(tmp_path / "results" / "dryrun_drugs.json")
     from voice import grammar as vg
-    from voice.tools import dryrun_drugs
+    from tools import dryrun_drugs
     monkeypatch.setattr(vg, "generate", lambda model: {"words": ["new"]})
     monkeypatch.setattr(pathlib.Path, "home", lambda: tmp_path)
     (tmp_path / "projects" / "pocket-hearing" / "bench-out" / "dryrun-union").mkdir(parents=True)
     result = {"heard": 177, "heard_as_another_drug": 0}
 
     def score(model, w):
-        (tmp_path / "voice" / "dryrun_drugs.json").write_text(json.dumps(result))
+        (tmp_path / "results" / "dryrun_drugs.json").write_text(json.dumps(result))
     monkeypatch.setattr(dryrun_drugs, "score", score)
     raw = json.loads(sounds.read_text())
     assert ts._apply(raw, {"atropine": ["add troy pin"]}, {"atropine": {"at the": "everyday words only"}},
@@ -232,5 +232,5 @@ def test_each_spelling_from_the_teach_page_is_in_the_grammar_and_is_that_drug_al
 
 
 def test_the_dry_run_still_hears_no_drug_as_another():
-    d = json.loads((ROOT / "voice" / "dryrun_drugs.json").read_text())
+    d = json.loads((ROOT / "results" / "dryrun_drugs.json").read_text())
     assert d["heard_as_another_drug"] == 0 and d["heard"] >= 177

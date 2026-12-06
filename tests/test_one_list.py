@@ -70,8 +70,10 @@ def test_the_pfc_bank_is_retired_unchanged_and_never_loaded():
 
 
 def test_no_code_on_the_device_loads_a_retired_bank():
+    # tools/latency_typed.py, a timer on the PFC replay, sat in tests/ until layout batch 3
+    # (2026-12-06); it is excluded by name, so any other tool that loads the PFC list fails here.
     code = subprocess.run(["git", "grep", "-l", "-e", "retired_ok=True", "-e", "PFC_RETIRED", "--",
-                           "*.py", "*.sh", ":!tests"],
+                           "*.py", "*.sh", ":!tests", ":!tools/latency_typed.py"],
                           cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert code == ["engine/bank.py"]
 

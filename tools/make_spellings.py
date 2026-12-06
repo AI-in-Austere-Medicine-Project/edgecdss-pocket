@@ -1,9 +1,9 @@
 """Dev tool: phonetic spellings from the model itself.
 
-  python3 -m voice.tools.make_spellings MODEL_DIR WAVDIR
+  python3 -m tools.make_spellings MODEL_DIR WAVDIR
 
 WAVDIR holds <name>__<voice>.wav ("+" for a space in the name): a drug name, or a word
-of one the model's word list lacks, said by a synthetic voice (voice/tools/synth_kokoro.py).
+of one the model's word list lacks, said by a synthetic voice (tools/synth_kokoro.py).
 
 Pass 1 decodes each with the model's full language model: what it hears, in words it
 holds, is a spelling. Pass 2 decodes each again through the grammar those spellings make
@@ -26,7 +26,7 @@ from grammar.vocabulary import CONTROLS, build
 from voice import spoken
 from voice.grammar import grammar_words, model_id
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "grammar" / "sounds_like.json"
 MAX_WORDS = 6
 # Heard as a name, these would turn something a medic says for real into a drug request.

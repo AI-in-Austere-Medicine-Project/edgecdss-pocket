@@ -2,7 +2,7 @@
 that sound wrong (owner, 2026-11-21).
 
   sudo systemctl stop pocket          # the session holds the speaker and its button
-  ~/pocket-venv/bin/python -m voice.tools.say_all [--from N] [--to N] [--only 3,7,12] [--pause S]
+  ~/pocket-venv/bin/python -m tools.say_all [--from N] [--to N] [--only 3,7,12] [--pause S]
   sudo systemctl start pocket
 
 Says "Number N." then the word, as Pocket says it in its answers: the drug names (each
@@ -28,7 +28,7 @@ from grammar.vocabulary import CONTROLS, PROCEDURE_TITLES, build
 from model.lexicon import respell
 from voice import say_names
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def items(bank_dir=None) -> list:

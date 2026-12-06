@@ -3,7 +3,7 @@
 
 Run with the EdgeCDSS tree the bank came from:
 
-    python3 tests/fixtures/gen_edgecdss_golden.py \
+    python3 tools/gen_edgecdss_golden.py \
         --server <edgecdss>/server --kit <drug_concentrations.json> \
         --bank bank/bank.json --out tests/fixtures/edgecdss_golden.json
 

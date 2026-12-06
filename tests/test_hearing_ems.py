@@ -58,7 +58,7 @@ def test_the_dry_run_covers_the_ems_set_and_hears_no_drug_as_another():
     ruling, 2026-11-23): bicarb in all three voices and one diphenhydramine. The rebuilt models:
     252 of 258 (2026-12-01); 245 of 252 (2026-12-05, the sulphate names dropped); 243 of 249
     (2026-12-05, "fent" dropped)."""
-    d = json.loads((ROOT / "voice" / "dryrun_drugs.json").read_text())
+    d = json.loads((ROOT / "results" / "dryrun_drugs.json").read_text())
     assert {r["drug"] for r in d["rows"]} == VOCAB.signed
     assert (d["names"], d["clips"]) == (83, 249)          # less the sulphates and fent (2026-12-05)
     assert d["heard"] >= 242 and d["heard_as_another_drug"] == 0
@@ -100,7 +100,7 @@ def test_the_dry_run_drops_the_names_the_owner_took_out():
     """Owner, 2026-12-05: "fent: remove it from Pocket entirely, speech and hearing." The
     dry run read the bank's aliases directly and still tried "fent"."""
     from grammar.vocabulary import REMOVED
-    from voice.tools.dryrun_drugs import names
+    from tools.dryrun_drugs import names
     assert not REMOVED & {r["name"] for r in names()}
-    d = json.loads((ROOT / "voice" / "dryrun_drugs.json").read_text())
+    d = json.loads((ROOT / "results" / "dryrun_drugs.json").read_text())
     assert not REMOVED & {r["name"] for r in d["rows"]}

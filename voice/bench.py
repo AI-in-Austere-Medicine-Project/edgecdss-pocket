@@ -67,7 +67,7 @@ MEDIC_FORMS = {"rocephin": ["ceftriaxone"], "ancef": ["cefazolin"], "roc": ["cef
 
 def name_items():
     """("name-<n>", 0, name, expected drugs, None) for each of the 25 and the medic forms."""
-    from voice.tools.dryrun_drugs import names
+    from tools.dryrun_drugs import names
     primaries = {r["drug"]: r["primary"] for r in names()}
     rows = [(d, [d]) for d in sorted(primaries)]
     rows = [(primaries[d], want) for d, want in rows] + list(MEDIC_FORMS.items())

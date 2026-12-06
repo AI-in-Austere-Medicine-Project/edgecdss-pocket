@@ -1,6 +1,6 @@
 """Resident memory on the device, stage by stage, in one process as the pocket will run.
 
-  python -m voice.tools.memprobe MODEL_DIR [--piper VOICE.onnx] [--wav FILE] [--json OUT]
+  python -m tools.memprobe MODEL_DIR [--piper VOICE.onnx] [--wav FILE] [--json OUT]
 
 Stages: python alone; the engine (bank, vocabulary, session); Vosk's model; listening
 (both recognisers of one utterance, fed audio, the mic process running when --mic);
@@ -16,7 +16,7 @@ import sys
 import time
 import wave
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 SAY = "Ketamine. Twenty milligrams. Four millilitres of the dilution."
 
 

@@ -19,7 +19,7 @@ RATE = 16000
 class Hearing:
     def __init__(self, model, grammar: dict, vocab, sounds=None):
         """sounds: the spellings to read the heard text with (default
-        grammar/sounds_like.json); voice/tools/teach_spellings.py scores others."""
+        grammar/sounds_like.json); tools/teach_spellings.py scores others."""
         import vosk
         vosk.SetLogLevel(-1)
         self.vosk, self.model, self.vocab, self.sounds = vosk, model, vocab, sounds

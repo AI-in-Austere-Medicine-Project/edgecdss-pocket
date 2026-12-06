@@ -69,7 +69,7 @@ to spare. Step 8 measures it.
    `f7d01dde371555732c4c314111ac79672b1a5ce2fc19266ab42178fd8df7f375`).
 8. **Memory.** (First bring-up only; not maintained: `install.sh` puts no swap on the card.) `bash device/pi-zero/memory.sh` added the 512 MB swap file under the image's zram and
    writes pocket.slice. Then
-   `~/pocket-venv/bin/python -m voice.tools.memprobe models/vosk-model-small-en-us-0.15 --mic --piper models/piper/en_US-lessac-low.onnx --json bench-out/mem.json`.
+   `~/pocket-venv/bin/python -m tools.memprobe models/vosk-model-small-en-us-0.15 --mic --piper models/piper/en_US-lessac-low.onnx --json bench-out/mem.json`.
    Record the table in device/BOARDS.md. Pass: at least 100 MB available at every stage and
    nothing in swap.
 9. **Drug-name gate, then the spoken replay** (as planned on the Pi):
@@ -200,7 +200,7 @@ With the USB mic plugged in (speech then goes to the JBL over A2DP):
 Every drug name, route, procedure name and command word, numbered and one at a time, so the owner can note the ones that sound wrong:
 
     sudo systemctl stop pocket
-    cd ~/edgecdss-pocket && ~/pocket-venv/bin/python -m voice.tools.say_all
+    cd ~/edgecdss-pocket && ~/pocket-venv/bin/python -m tools.say_all
     sudo systemctl start pocket
 
 `--only 7,12` says just those again, `--from 40` starts part way, and `--list` prints the list without speaking. `--from 21 --to 40` says one block. A name that sounds wrong gets its phones in `grammar/spoken_names.tsv` (`voice/say_names.py`): it changes only what is said, never what is shown or logged.

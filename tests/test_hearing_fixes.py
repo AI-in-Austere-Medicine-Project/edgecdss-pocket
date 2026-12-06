@@ -314,7 +314,7 @@ def test_the_owners_gate_misses_are_spelled_and_parse_as_that_drug_alone(drug, s
 
 
 def test_the_synthetic_dry_run_still_hears_no_drug_as_another():
-    d = json.loads((ROOT / "voice" / "dryrun_drugs.json").read_text())
+    d = json.loads((ROOT / "results" / "dryrun_drugs.json").read_text())
     assert d["heard_as_another_drug"] == 0
     assert d["heard"] >= 177, d["heard"]
 
