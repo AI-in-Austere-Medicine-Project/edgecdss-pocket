@@ -15,16 +15,17 @@ import pathlib
 from engine import bank as _bank
 from engine import procedures as _procedures
 from engine import session as _session
+from engine import words as _words
 from grammar import parser as _parser
 from grammar import vocabulary as _vocabulary
 from voice import grammar as _grammar
 from voice import spoken as _spoken
 
 __all__ = ["API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures",
-           "session", "start_up_line", "vocabulary", "read", "drug_names", "words",
+           "session", "start_up_line", "menu", "choices", "vocabulary", "read", "drug_names", "words",
            "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names"]
 
-API_VERSION = 1
+API_VERSION = 2          # 2: menu and choices, for taps (owner, 2026-12-06)
 ROOT = pathlib.Path(__file__).resolve().parent
 
 BankRefused = _bank.BankRefused
@@ -59,6 +60,27 @@ def start_up_line(bank, procedures=None) -> str:
     logged."""
     return _session.Session(bank, log=lambda record: None,
                             procedures=procedures or {}).announce.written_text
+
+
+# ── taps (owner, 2026-12-06, the v2.0 web page) ───────────────────────────────
+
+def menu(bank, procedures=None) -> dict:
+    """What the page offers before Pocket asks anything, from the list itself:
+    {"drugs": [{"drug", "label", "say", "entries"}], "procedures": [{"label", "say"}]}.
+    "say" is the words a tap sends; a tap is the same as typing them."""
+    s = _session.Session(bank, log=lambda record: None, procedures=procedures or {})
+    drugs = [{"drug": d, **s._drug_tap(d)} for d in sorted(bank.signed_drugs)]
+    procs = [{"label": _words.sentence(p.title), "say": name} for name, p in (procedures or {}).items()]
+    return {"drugs": drugs, "procedures": procs}
+
+
+def choices(turn) -> dict:
+    """What Pocket's turn asks for and the choices it offers, as taps:
+    {"asks": "drug" | "use" | "one" | "route" | "patient" | "age" | "confirm" | "yes_no" |
+    "step" | None, "choices": [{"label", "say", "entries"?}]}. Nothing is asked of a dose,
+    a hold or a line that is not a question."""
+    data = getattr(turn, "data", None) or {}
+    return {"asks": data.get("asks"), "choices": [dict(c) for c in data.get("choices", ())]}
 
 
 # ── words ───────────────────────────────────────────────────────────────────

@@ -28,7 +28,7 @@ Every file in edgecdss-pocket, as of Pocket main `0013df3` (2026-12-06), with cl
 | `LICENSE` | MIT licence for the code. | hand | H |
 | `pytest.ini` | Tells the test runner the three test folders and to import from the repo root. | hand | T |
 | `conftest.py` | Ends a test run with a loud banner when the hearing tests on your voice were skipped (your clips not here). | hand | T |
-| `pocket_portal.py` | **The one module the web portal imports** (clean-up PR C): the list, the engine session, the start-up line, the word lists (drug names, routes, procedures, commands), the dry-run misses, the grammar file, hearing and the signed name voice. Renaming Pocket's other files cannot break the web page; changing this one means changing the portal too (`API_VERSION`). The drug dry run and the words dry run take their lists from it. | hand | W, T (`test_pocket_portal.py`), H (the dry-run tools) |
+| `pocket_portal.py` | **The one module the web portal imports** (clean-up PR C): the list, the engine session, the start-up line, the tap menu and each question's choices (API 2, 2026-12-06), the word lists (drug names, routes, procedures, commands), the dry-run misses, the grammar file, hearing and the signed name voice. Renaming Pocket's other files cannot break the web page; changing this one means changing the portal too (`API_VERSION`). The drug dry run and the words dry run take their lists from it. | hand | W, T (`test_pocket_portal.py`), H (the dry-run tools) |
 | `.gitignore` | Keeps out of the repo: caches, `bench-out/` (recordings, including your clips), `models/`, `replay-out/`. | hand | everything (git) |
 
 ## `bank/`: the signed drug list and procedures
@@ -245,6 +245,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
 | `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
 | `test_pocket_portal.py` | The portal's one interface: exactly what it offers, that a session and the lists are the engine's own, and that the teach page and the dry runs use one name list ("fent" left out once). | hand | T |
+| `test_tap_choices.py` | Taps (v2.0 web page, 2026-12-06): each question carries what it asks and its choices (what a button shows, the words a tap sends); the start menu is the signed drugs and procedures; every signed entry is reached by taps alone with the typed request's dose and log record. | hand | T |
 | `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
 | `replay_corpus.json` | 72 conversations with the exact answers expected, read by hand against the list and the rulings. | hand | T, H (`voice/bench.py`, `tools/latency_typed.py`) |
 | `ems_replay_corpus.json` | 31 conversations on the EMS list with the exact answers expected; each says what its answer was checked against by hand (the entry's printed dose and volume, the vial, or the ruling). | hand | T |

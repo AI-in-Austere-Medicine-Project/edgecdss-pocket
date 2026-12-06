@@ -192,6 +192,9 @@ def asked_by(entry: dict) -> tuple:
     out = []
     for e in _group(entry):
         out += list(TABLE.get(_key_of(e), ())) + list(accepted().get(_key_of(e), ()))
+        # The answer that tells it apart names this use too: "naloxone, nasal spray" (2026-12-06,
+        # a tap answering "Which one" before any use was said).
+        out += list(TELL.get(e.get("ems_id"), ("", ()))[1])
     return tuple(dict.fromkeys(out))
 
 
