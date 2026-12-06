@@ -38,7 +38,8 @@ def test_midazolam_is_said_versed_and_written_midazolam():
     """Owner, 2026-12-03: "change it to simple versed (ver-said)"."""
     assert NAMES["midazolam"] == NAMES["versed"] == "vɚsˈɛd"
     turn = boot().handle("midazolam for fever iv eighty kilos", spoken=True)
-    assert turn.written_text == turn.text == "No signed dose of midazolam for fever."
+    assert turn.written_text == turn.text
+    assert turn.text.startswith("No signed dose of midazolam for fever. Signed for: ")
 
 
 def test_every_line_is_well_formed_and_says_where_it_came_from():

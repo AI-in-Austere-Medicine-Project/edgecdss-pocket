@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "a3ecc157ec0f7a61d617bb1ef69f46bc2d5fe1e3dcebdb2411820967c9b3b929",
+ "grammar_sha256": "c30285dae4ed0a68fc86228f80224494eda93459525bb3db7e9f2e3604600c8f",
  "voices": [
   "af_nicole",
   "am_liam",
@@ -242,7 +242,7 @@
    "heard_as": [
     "albuterol"
    ],
-   "turn": "No signed dose of albuterol for als."
+   "turn": "No signed dose of albuterol for als. Signed for: Bronchospasm; Hyperkalemia."
   },
   {
    "drug": "albuterol",

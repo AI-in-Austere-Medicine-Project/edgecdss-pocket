@@ -27,7 +27,7 @@ def test_the_grammar_is_built_from_the_ems_set_and_every_signed_drug_can_be_said
     assert GRAMMAR["signed_drugs_not_sayable"] == []
     # 484 with the rebuilt model (2026-12-01: 59 names heard as themselves lost their spellings);
     # 738 before, 1,041 with both sets, 748 before the nine spellings went
-    assert len(GRAMMAR["words"]) == 482          # less "fent" and "sulphate" (owner, 2026-12-05)
+    assert len(GRAMMAR["words"]) == 564          # less "fent" and "sulphate" (owner, 2026-12-05); plus 82 owner's indication words (2026-12-06)
 
 
 def test_no_word_only_a_retired_drug_used_is_in_the_grammar():

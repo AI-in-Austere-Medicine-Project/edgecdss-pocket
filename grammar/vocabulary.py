@@ -49,7 +49,9 @@ NUMBERS = ("zero one two three four five six seven eight nine ten eleven twelve 
 # contraindication is spoken after the dose only when its signed text names one; the rest
 # are in "why". Spoken term -> condition; condition -> what it names in the signed text.
 # Left out because the word already means something else to the grammar: shock and seizure
-# (indications), TBI and hypotension (label words). Hyperkalaemia is an indication too, so
+# (indications), TBI (a label word). Hypotension is a condition since the owner's ruling of
+# 2026-12-06 ("Midazolam is contraindicated with hypotension."); after "for" it is still the use
+# asked for (epinephrine, norepinephrine). Hyperkalaemia is an indication too, so
 # it is said as "hyperkalemic" or "high potassium" and read back as "hyperkalaemia".
 CONDITION_PATTERNS = {
     "burns": r"\bburns?\b", "crush injury": r"\bcrush", "spinal cord injury": r"spinal cord",
@@ -70,6 +72,7 @@ CONDITION_PATTERNS = {
     "thrombosis": r"thromb|\bdvt\b", "enlarged prostate": r"prostat",
     "pyloric stenosis": r"pyloric", "sarcoidosis": r"sarcoid", "brain tumour": r"brain tumou?r",
     "delirium tremens": r"delirium tremens", "intubated": r"\bintubated\b",
+    "hypotension": r"hypotens",
 }
 _CONDITION_VARIANTS = {
     "burn": "burns", "crush": "crush injury", "spinal injury": "spinal cord injury",
@@ -86,6 +89,7 @@ _CONDITION_VARIANTS = {
     "aneurysm": "aortic aneurysm", "aortic dissection": "aortic aneurysm", "long qt": "qt prolongation",
     "subarachnoid hemorrhage": "subarachnoid haemorrhage", "dvt": "thrombosis",
     "blood clot": "thrombosis", "brain tumor": "brain tumour",
+    "hypotensive": "hypotension",
 }
 _NOT_SAID_AS_ITSELF = {"hyperkalaemia"}
 CONDITIONS = {**{c: c for c in CONDITION_PATTERNS if c not in _NOT_SAID_AS_ITSELF},
@@ -147,6 +151,10 @@ class Vocabulary:
     unspeakable: set
     signed: set
     confusable: dict = dataclasses.field(default_factory=dict)  # generic -> the pair it asks between
+    # The owner's indication words and the told-apart answers (engine/indications.py), by the
+    # stems of their words: "fractures" is read as "fracture".
+    phrases: dict = dataclasses.field(default_factory=dict)
+    label_stems: set = dataclasses.field(default_factory=set)
 
     def words(self, signed_only: bool = False) -> set:
         """Every word the parser reads. signed_only: the drug words come from signed drugs
@@ -154,6 +162,8 @@ class Vocabulary:
         left out, so an unsigned name cannot be heard and comes back "Not recognised."."""
         out = set(NUMBERS) | set(PATIENT) | set(WEIGHT_UNITS) | set(AGE_UNITS)
         out |= set(DOSE_UNITS) | set(VOLUME_UNITS) | set(FILLERS) | self.label_words
+        for phrase in self.phrases.values():
+            out.update(phrase.split())
         drugs = self.signed_terms() if signed_only else self.drug_terms
         for group in (CONTROLS, ROUTES, CONDITIONS, drugs, self.class_terms, PROCEDURE_TERMS):
             for term in group:
@@ -200,6 +210,11 @@ def _reserved() -> set:
     return out | set(DOSE_UNITS) | set(VOLUME_UNITS) | set(FILLERS) | set(NUMBERS)
 
 
+def _stems(words) -> set:
+    from engine.indications import stem
+    return {stem(w) for w in words}
+
+
 def _class_terms(classes) -> dict:
     out = {}
     for cls in classes:
@@ -226,7 +241,7 @@ def _close(token: str, name: str) -> bool:
     return sum(a != b for a, b in zip(token, name)) <= 1
 
 
-def build(bank) -> Vocabulary:
+def build(bank, owner_words: bool = True) -> Vocabulary:
     names, unspeakable = {}, set()   # said name -> generic
     # Signed but silent drugs (mEq, topical) are signed too: heard, so Pocket can say so.
     signed = {e["drug"] for e in bank.entries} | {x["drug"] for x in getattr(bank, "silent", [])}
@@ -300,5 +315,13 @@ def build(bank) -> Vocabulary:
         if set(pair) <= signed:                 # asked only while both are signed
             for g in pair:
                 confusable[g] = pair
+    phrases, stems = {}, set()
+    ems = bool(bank.entries) and all(e.get("set") == "EMS" for e in bank.entries)
+    if owner_words and ems:    # the owner's words are for the EMS list; False for the collision check
+        from engine import indications
+        indications.know(bank.entries)
+        phrases = {" ".join(indications.same(ph)): ph for ph in sorted(indications.phrase_terms())}
+        stems = _stems(labels)
     return Vocabulary(drug_terms=terms, class_terms=class_terms, label_words=labels,
-                      unspeakable=unspeakable, signed=signed, confusable=confusable)
+                      unspeakable=unspeakable, signed=signed, confusable=confusable,
+                      phrases=phrases, label_stems=stems)

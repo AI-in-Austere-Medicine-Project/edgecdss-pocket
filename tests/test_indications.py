@@ -17,7 +17,7 @@ def says(*phrases):
 def test_an_unsigned_drug_and_indication_pair_holds(drug, what, who):
     generic = "midazolam" if drug == "versed" else drug
     asked, confirmed = says(f"{drug} for {what} {who}", "confirm")
-    assert (asked.kind, asked.say) == ("hold", f"No signed dose of {generic} for {what}.")
+    assert asked.kind == "hold" and asked.say.startswith(f"No signed dose of {generic} for {what}. Signed for: ")
     assert confirmed.kind != "dose"
 
 
@@ -25,7 +25,7 @@ def test_an_unsigned_drug_and_indication_pair_holds(drug, what, who):
 def test_the_same_as_an_answer_to_the_question(drug, what):
     question, answer, confirmed = says(f"{drug} iv eighty kilos", what, "confirm")
     assert question.kind == "ask" and "fever" not in question.say.lower()
-    assert (answer.kind, answer.say) == ("hold", f"No signed dose of {drug} for {what}.")
+    assert answer.kind == "hold" and answer.say.startswith(f"No signed dose of {drug} for {what}. Signed for: ")
     assert confirmed.kind != "dose"
 
 
@@ -42,12 +42,9 @@ VOCAB = build(BANK)
 WHO = ("eighty kilos adult", "child twenty kilos six years", "child eight kilos one years")
 ROUTES = ("iv", "im", "in", "po", "neb")
 ASKED = sorted(set(VOCAB.class_terms) | set(CONDITIONS) | {a for x in indications.TABLE.values() for a in x})
-# Printed in the formulary in words the closed list does not hold: by voice they hold.
-NOT_SAYABLE = {"EMS-147"}                      # "OB Seizures": "ob" is not in the word list
-# "No single signed dose": two entries with the same label, route and population; as before.
-TWO_ALIKE = {"EMS-017", "EMS-019", "EMS-169", "EMS-170"}
-AS_BEFORE = {"EMS-053", "EMS-054",            # diltiazem, first and second dose: "Which one" keeps asking
-             "EMS-131"}                       # ketamine, child, pain, IV: "No signed dose at this weight."
+# Asked for by the printed words only (the owner's words are tests/test_indication_words.py).
+NOT_SAYABLE = set()     # "OB Seizures" (EMS-147): "ob" is heard since the owner's words (2026-12-06)
+AS_BEFORE = {"EMS-131"}                       # ketamine, child, pain, IV: "No signed dose at this weight."
 
 
 def own(drug):
@@ -74,7 +71,8 @@ def test_every_indication_offered_for_a_drug_is_one_of_its_signed_entries():
                     continue
                 asked += 1
                 left = m.group(1)
-                for lb in sorted(labels, key=len, reverse=True):
+                tells = {c for i, (c, _) in indications.TELL.items() if any(x["ems_id"] == i for x in own(drug))}
+                for lb in sorted(labels | tells, key=len, reverse=True):
                     left = left.replace(lb, "")
                 assert not re.sub(r"\bor\b|[, ]", "", left), (drug, say)
                 assert not re.search(r"\bPL\b|OLMC", say), say
@@ -96,7 +94,7 @@ def test_every_unsigned_drug_and_indication_pair_holds():
                     if t.kind == "readback":
                         e = S._pending
                         assert e["drug"] == drug and signed, (name, what, route, who)
-                        assert set(indications.same(what)) <= indications.printed(e["indication"])
+                        assert set(indications.same(what)) <= indications.allowed(e)   # printed, or the owner's words
                     elif not signed and t.kind != "unrecognised":
                         assert t.kind == "hold" and t.written_text.startswith(f"No signed dose of {name} for "), \
                             (name, what, t.written_text)
@@ -114,8 +112,9 @@ def test_every_signed_entry_can_still_be_asked_for():
                     S.handle("new patient")
                     t = S.handle(first)
                     if t.kind == "ask" and t.say.startswith("Which one"):
-                        t = S.handle(more)
+                        tell = indications.TELL.get(e["ems_id"])
+                        t = S.handle(tell[1][0] if tell else more)
                     if t.kind == "readback":
                         reached.add(S._pending["ems_id"])
     missed = {e["ems_id"] for e in BANK.entries} - reached
-    assert missed == NOT_SAYABLE | TWO_ALIKE | AS_BEFORE
+    assert missed == NOT_SAYABLE | AS_BEFORE

@@ -12,6 +12,7 @@ import re
 
 import pytest
 
+from engine import indications
 from engine.bank import BANK_DIR, load_bank
 from engine.session import NO_DOSE_AT_WEIGHT, boot, holding_conditions, without_pl_olmc
 from engine.words import say_name
@@ -35,7 +36,8 @@ def walk(e, conditions=""):
             s.handle(conditions)
         t = s.handle(first)
         if t.kind == "ask" and t.say.startswith("Which one"):
-            t = s.handle(more)
+            tell = indications.TELL.get(e["ems_id"])
+            t = s.handle(tell[1][0] if tell else more)
         if t.kind == "readback" and s._pending["ems_id"] == e["ems_id"]:
             before = s.handle("why")
             dose = s.handle("confirm")
@@ -101,14 +103,16 @@ def test_every_hold_names_only_signed_alternatives():
     assert held > 0
 
 
-# Three condition words are also words of an EMS indication. After "for" they are read as
+# These condition words are also words of an EMS indication. After "for" they are read as
 # the indication (owner, 2026-12-02: "a condition after 'for' is an indication too");
 # anywhere else as a condition. On the PFC list there were none.
-BOTH = {"altered", "burn", "crush"}
+# hypotension: a condition since the owner's ruling of 2026-12-06 ("Midazolam is contraindicated
+# with hypotension."); after "for" it is still the use asked for (epinephrine, norepinephrine).
+BOTH = {"altered", "burn", "crush", "hypotension"}
 
 
 @pytest.mark.parametrize("term", sorted(CONDITIONS))
-def test_no_condition_word_is_a_drug_or_class_word_and_only_three_are_indication_words(term):
+def test_no_condition_word_is_a_drug_or_class_word_and_only_these_are_indication_words(term):
     assert term not in set(VOCAB.drug_terms) | set(VOCAB.class_terms)
     if " " not in term:
         assert (term in VOCAB.label_words) == (term in BOTH), term
