@@ -224,6 +224,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_spoken_routes.py` | Routes are said as words ("eye vee"), never as bare letters. | hand | T |
 | `test_step_reader.py` | The RSI step reader on your signed steps. | hand | T |
 | `test_teach_spellings.py` | The spelling step from the teach page. | hand | T |
+| `test_sounds_like_split.py` | Layout batch 5: the live spellings file keeps exactly the 10 sections Pocket reads, the 14 history sections are in `docs/history/`, the two together are the old file byte for byte, and hearing loads the same spellings. | hand | T |
 | `test_vocabulary.py` | The word list comes from the drug list, and nothing outside it is recognised. **(PFC)** | hand | T |
 | `test_written_form.py` | The written form on screen shows the route letters (IV); the spoken form says words. | hand | T |
 | `test_why_source.py` | "Why" says only the document and page, then the signed cautions; the screen and the log keep the full source line. | hand | T |
@@ -236,7 +237,6 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_dose_check_read.py` | The dose check (2026-12-06): the 17 entries you read are marked individually read, "fent" left the list in the same signing, and nothing else in any entry changed. | hand | T |
 | `test_infusion_volume.py` | An entry signed as an infusion (its printed route says "infusion", or it states a time) gives its volume above 60 mL, under its signed cap; dextrose says "as an infusion" (owner, 2026-12-06). Exactly six entries change: EMS-004, 050, 051, 052, 113, 114. | hand | T |
 | `test_misprints.py` | Pocket carries none of the 20 misprints: each answer pinned word for word; no dose line says a drip rate; the four cautions that state one on "why" pinned (EMS-015's waits for a ruling, xfail). | hand | T |
-| `test_sounds_like_split.py` | Layout batch 5: the live spellings file keeps exactly the 10 sections Pocket reads, the 14 history sections are in `docs/history/`, the two together are the old file byte for byte, and hearing loads the same spellings. | hand | T |
 | `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
 | `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
 | `test_pocket_portal.py` | The portal's one interface: exactly what it offers, that a session and the lists are the engine's own, and that the teach page and the dry runs use one name list ("fent" left out once). | hand | T |
