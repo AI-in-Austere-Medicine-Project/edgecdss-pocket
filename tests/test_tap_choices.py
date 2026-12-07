@@ -107,12 +107,12 @@ def test_a_use_or_which_one_question_offers_every_choice_and_picks_none():
             assert len(c["choices"]) >= 2, (e["drug"], t.written_text)
 
 
-def test_the_readback_offers_yes_and_no():
+def test_the_readback_offers_confirm_and_cancel():
     s = pp.session(BANK, lambda r: None, PROCS)
     t = s.handle("fentanyl for pain iv 80 kilos adult")
     assert t.kind == "readback"
-    assert pp.choices(t) == {"asks": "confirm", "choices": [{"label": "Yes", "say": "confirm"},
-                                                            {"label": "No", "say": "cancel"}]}
+    assert pp.choices(t) == {"asks": "confirm", "choices": [{"label": "Confirm", "say": "confirm"},
+                                                            {"label": "Cancel", "say": "cancel"}]}
 
 
 def test_a_tell_apart_question_offers_its_two_answers():
