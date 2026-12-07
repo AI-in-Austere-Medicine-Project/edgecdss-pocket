@@ -23,9 +23,10 @@ from voice import spoken as _spoken
 
 __all__ = ["API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures",
            "session", "start_up_line", "menu", "choices", "vocabulary", "read", "drug_names", "words",
-           "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names"]
+           "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names",
+           "help_text"]
 
-API_VERSION = 2          # 2: menu and choices, for taps (owner, 2026-12-06)
+API_VERSION = 3          # 2: menu and choices, for taps (owner, 2026-12-06); 3: help_text (2026-12-07)
 ROOT = pathlib.Path(__file__).resolve().parent
 
 BankRefused = _bank.BankRefused
@@ -60,6 +61,13 @@ def start_up_line(bank, procedures=None) -> str:
     logged."""
     return _session.Session(bank, log=lambda record: None,
                             procedures=procedures or {}).announce.written_text
+
+
+def help_text() -> dict:
+    """Pocket's help, the owner's text: {"written": as shown (route letters, "RSI"),
+    "spoken": as said (routes as words, RSI letter by letter)}. The same in every state;
+    the page's Help tab shows it, so it matches what Pocket says for "help"."""
+    return {"written": _session.HELP_WRITTEN, "spoken": _session.HELP_SPOKEN}
 
 
 # ── taps (owner, 2026-12-06, the v2.0 web page) ───────────────────────────────
