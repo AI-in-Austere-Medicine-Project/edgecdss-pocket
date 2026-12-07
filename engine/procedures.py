@@ -143,10 +143,10 @@ def _procedure(raw: dict, bank) -> Procedure:
                      steps, dict(cu), dict(branch), str(held["say"]).strip() if held else "")
 
 
-def load_procedures(bank_dir, bank=None, retired_ok=False) -> dict:
+def load_procedures(bank_dir, bank=None) -> dict:
     """{name: Procedure}; raises ProceduresRefused. No file: no procedures."""
     from engine.bank import load_bank
-    bank = bank if bank is not None else load_bank(bank_dir, retired_ok=retired_ok)
+    bank = bank if bank is not None else load_bank(bank_dir)
     path = pathlib.Path(bank_dir) / FILE
     if not path.exists():
         return {}

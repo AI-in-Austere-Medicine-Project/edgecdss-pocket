@@ -78,8 +78,8 @@ CAN_SAY_WEIGHT = "Say the weight, for example eighty kilos."
 SAY_YES_OR_NO = "Say yes or no."
 # An entry that names its vial (kit_vial: a strength, or "none") gets no volume until
 # Pocket reads kit_vial: the drug's one signed vial is not necessarily the one the
-# entry names (owner, 2026-11-14). null (the vial question stays) and no kit_vial
-# (PFC) work the volume out as before.
+# entry names (owner, 2026-11-14). null (the vial question stays) and no kit_vial at all
+# work the volume out as before.
 PINNED_VIAL = "Milligrams only, no volume."
 # Signed by the owner, but Pocket cannot say the dose yet (mEq, topical): rule 6, 2026-11-22.
 SIGNED_SILENT = "{name} is signed, but Pocket cannot say its dose yet."
@@ -923,10 +923,10 @@ def _class_labels(bank, drug, cls, route, patient, years) -> int:
 
 
 def boot(bank_dir=BANK_DIR, log: Optional[Callable] = None, now: Optional[Callable] = None,
-         clock: Optional[Callable] = None, retired_ok: bool = False) -> Session:
+         clock: Optional[Callable] = None) -> Session:
     """A session, refused if the bank is. A refused session answers nothing else."""
     try:
-        bank = load_bank(bank_dir, retired_ok=retired_ok)
+        bank = load_bank(bank_dir)
     except BankRefused as e:
         return Session(None, refused=str(e))
     try:

@@ -25,13 +25,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # One drug list on the device, the EMS set (owner, 2026-11-23: "Pocket carries one drug
 # list, the EMS set only").
 BANK_DIR = ROOT / "bank" / "ems"
-# Retired banks stay in the repo, signed and unchanged, and are never loaded by Pocket
-# (owner, 2026-11-23: "Retire the PFC bank: keep the file in the repo, unloaded and marked
-# retired with the date. Do not delete signed work."). Each holds a RETIRED.json marker.
-# Only a caller that says retired=True reads one: the tests that use its signed entries
-# as fixtures for the engine's own behaviour.
-RETIRED_DIR = ROOT / "bank" / "retired"
-PFC_RETIRED = RETIRED_DIR / "pfc"
+# A list marked retired (a RETIRED.json in its folder) is never loaded. The PFC list was
+# retired so on 2026-11-23, and removed from main for v2.0 (owner, 2026-12-07); it is kept,
+# signed and unchanged, at tag pre-v2.0-archive.
 RETIRED_FILE = "RETIRED.json"
 SIGNED_NAMES = {"bank": "bank.json", "kit": "kit.json", "manifest": "manifest.json"}
 NOT_TESTING = "this is a test set; Pocket does not load test sets"
@@ -56,7 +52,7 @@ class Bank:
     hash: str
     commit: str
     kit_id: str = ""
-    set: str = ""                 # the set its manifest names ("EMS"); the retired PFC files name none
+    set: str = ""                 # the set its manifest names ("EMS")
     silent: list = dataclasses.field(default_factory=list)
 
     @property
@@ -153,11 +149,11 @@ def retired(directory) -> dict:
     return _json(_read(path), "retired marker") if path.exists() else {}
 
 
-def load_bank(directory, retired_ok=False) -> Bank:
-    """A retired bank is refused unless retired_ok (tests only)."""
+def load_bank(directory) -> Bank:
+    """A retired bank is refused."""
     d = pathlib.Path(directory)
     mark = retired(d)
-    if mark and not retired_ok:
+    if mark:
         raise BankRefused(f"this bank was retired on {mark.get('date')}")
     names = SIGNED_NAMES
     manifest = _json(_read(d / names["manifest"]), "manifest")

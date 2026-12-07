@@ -27,7 +27,7 @@ from grammar.parser import parse
 from voice import spoken
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CORPUS = ROOT / "tests" / "replay_corpus.json"
+CORPUS = ROOT / "tests" / "ems_replay_corpus.json"
 GRAMMAR = ROOT / "voice" / "hearing_list.json"
 RATE = 16000
 
