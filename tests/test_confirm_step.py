@@ -33,19 +33,20 @@ from voice.hearing_list import ADOPTED
 from engine.session import boot
 from grammar.parser import parse
 from grammar.vocabulary import CANCEL_WORDS, CONFIRM_WORDS, build
-from engine.bank import load_bank
-from engine.bank import PFC_RETIRED  # the retired PFC set: fixture data (2026-11-23)
+from engine.bank import BANK_DIR, load_bank   # the EMS list (moved off the retired PFC list, 2026-12-07)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BANK = PFC_RETIRED
-VOCAB = build(load_bank(BANK, retired_ok=True))
+BANK = BANK_DIR
+VOCAB = build(load_bank(BANK))
 GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 CLIPS = sorted((ROOT / "tests" / "fixtures" / "clips" / "confirm").glob("*.wav"))
 WORD_CLIPS = [c for c in CLIPS if c.stem.split("__")[1] in ("confirm", "yes", "correct", "affirmative",
                                                            "no", "cancel", "negative", "stop", "wrong")]
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
                                 / ADOPTED["name"]))
-READBACK = "ketamine for agitation iv eighty kilos"
+# On the EMS list: midazolam, Anticonvulsant, EtOH withdrawal, IV (was PFC ketamine for agitation).
+READBACK = "midazolam for seizure iv eighty kilos"
+READBACK_SAID = "Midazolam, Anticonvulsant, EtOH withdrawal, eye vee, eighty kilos. Confirm?"
 
 
 class Clock:
@@ -58,7 +59,7 @@ class Clock:
 
 def _session():
     clock = Clock()
-    return boot(BANK, retired_ok=True, clock=clock), clock
+    return boot(BANK, clock=clock), clock
 
 
 def _at_readback():
@@ -94,13 +95,13 @@ def test_each_cancel_word_cancels_and_keeps_the_patient(word):
     turn = s.handle(word)
     assert turn.text == "Cancelled."
     assert s.handle("confirm").text == "Nothing to confirm."
-    again = s.handle("ketamine for agitation iv")        # weight kept: no "Weight?"
+    again = s.handle("midazolam for seizure iv")        # weight kept: no "Weight?"
     assert again.kind == "readback" and "eighty kilos" in again.text, again.text
 
 
 def test_age_is_kept_after_a_cancel_too():
     s, _ = _session()
-    s.handle("ketamine for agitation iv child six years twenty kilos")
+    s.handle("midazolam for seizure iv child six years twenty kilos")
     s.handle("no")
     assert s.patient.age is not None and s.patient.weight is not None
 
@@ -246,7 +247,7 @@ def test_repeat_at_the_read_back_says_it_again_and_is_not_a_miss():
     s, _ = _at_readback()
     first = s.handle("ok")
     again = s.handle("repeat")
-    assert again.say == "Ketamine, agitation, eye vee, eighty kilos. Confirm?"
+    assert again.say == READBACK_SAID
     assert s.handle("repeat").say == again.say
     assert first.text == "Say confirm or cancel." and s.handle("yes").kind == "dose"
 
@@ -279,10 +280,12 @@ def test_a_new_drug_replaces_the_pending_read_back_with_its_own():
 
 # ── the invariant ───────────────────────────────────────────────────────────
 
-POOL = ["ketamine for agitation iv eighty kilos", "fentanyl for pain in eighty kilos",
-        "morphine for pain iv seventy kilos", "ninety kilos", "intramuscular", "i v",
+# On the EMS list: midazolam, fentanyl and ondansetron read back; ketorolac (no signed dose) holds
+# (were PFC ketamine, fentanyl, morphine; magnesium, unsigned on PFC, is signed on EMS).
+POOL = [READBACK, "fentanyl for pain in eighty kilos",
+        "ondansetron for nausea iv seventy kilos", "ninety kilos", "intramuscular", "i v",
         "confirm", "yes", "correct", "affirmative", "no", "cancel", "stop", "wrong", "negative",
-        "why", "repeat", "ok", "go", "new patient", "agitation", "zzz", "magnesium",
+        "why", "repeat", "ok", "go", "new patient", "seizure", "zzz", "ketorolac",
         "child six years twenty kilos", "[unk]", "TICK", "WAIT"]
 CONFIRMS = {"confirm", "yes", "correct", "affirmative"}
 
@@ -343,9 +346,10 @@ def test_narcan_is_still_heard_as_naloxone(hearing, clip):
 # would let the next "yes" give the dose the read-back computed without it.
 
 def test_a_condition_said_at_the_read_back_re_evaluates_and_can_hold():
+    # On the EMS list: ondansetron, then "long qt" (was PFC succinylcholine, then "burns").
     s, _ = _session()
-    assert s.handle("succinylcholine for rsi iv eighty kilos").kind == "readback"
-    held = s.handle("burns")
+    assert s.handle("ondansetron for nausea iv eighty kilos").kind == "readback"
+    held = s.handle("long qt")
     assert held.kind == "hold", held.text
     assert s.handle("yes").text == "Nothing to confirm."
 
@@ -356,4 +360,4 @@ def test_new_patient_or_request_information_never_confirms_the_old_read_back(sai
     s, _ = _at_readback()
     turn = s.handle(said)
     assert turn.kind != "dose" and turn.text != "Say confirm or cancel.", (said, turn.text)
-    assert turn.say != "Ketamine, agitation, eye vee, eighty kilos. Confirm?", (said, turn.text)
+    assert turn.say != READBACK_SAID, (said, turn.text)

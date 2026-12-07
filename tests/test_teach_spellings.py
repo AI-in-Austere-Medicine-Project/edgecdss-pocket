@@ -7,6 +7,10 @@ before/after."
 
 The teach page's files and the decoders are stand-ins here (the owner's clips stay out of
 the repo); the rules, the bank and the committed spellings are the real ones.
+
+Now on the EMS list (2026-12-07), was the retired PFC list: lorazepam and propofol, unsigned
+on EMS, are midazolam and ketamine; "pam" (2-PAM) is no name on EMS, so the other-name word
+is "dose", of epinephrine's "push dose epi".
 """
 import json
 import pathlib
@@ -14,21 +18,21 @@ import wave
 
 import pytest
 
-from engine.bank import PFC_RETIRED, load_bank
+from engine.bank import BANK_DIR, load_bank
 from grammar.parser import parse
 from grammar.vocabulary import build
 from voice import spoken
 from tools import teach_spellings as ts
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-VOCAB = build(load_bank(PFC_RETIRED, retired_ok=True))
+VOCAB = build(load_bank(BANK_DIR))
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
 HISTORY = json.loads((ROOT / "docs" / "history" / "sounds_like_dropped.json").read_text())
 GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 CURRENT = {s: t for t, ss in SOUNDS["spellings"].items() for s in ss}
 
 
-BANK = load_bank(PFC_RETIRED, retired_ok=True)
+BANK = load_bank(BANK_DIR)
 
 
 def rules():
@@ -85,7 +89,7 @@ def test_it_reads_every_speakers_takes_and_says_what_was_saved(tmp_path):
     ("atropine", "atropine", "is the name itself"),
     ("atropine", "add trope ketamine", "'ketamine'"),            # another drug
     ("dextrose", "the dazzle drugs", "'drugs'"),                 # the home menu's command
-    ("lorazepam", "la raza pam", "another drug's name"),         # "pam": 2-PAM, unsigned
+    ("dextrose", "dexter dose", "another drug's name"),          # "dose": of "push dose epi"
 ])
 def test_a_spelling_that_collides_or_is_everyday_speech_is_refused(token, spelling, why):
     got = rules().refuse(token, spelling)
@@ -113,22 +117,22 @@ def _takes(tmp_path, rows):
 
 
 def test_a_hearing_needs_two_takes_or_a_missed_clip_to_count(tmp_path):
-    takes = _takes(tmp_path, [("speaker-4", "lorazepam", "lore as pan cool"),
-                              ("speaker-4", "lorazepam", "lore as pan cool"),
+    takes = _takes(tmp_path, [("speaker-4", "midazolam", "mitt as all am cool"),
+                              ("speaker-4", "midazolam", "mitt as all am cool"),
                               ("speaker-2", "atropine", "add troy pin cool")])
     kept, refused, _ = ts.propose(takes, VOCAB, rules())
-    assert kept == {"lorazepam": ["lore as pan cool"]}
+    assert kept == {"midazolam": ["mitt as all am cool"]}
     assert "heard once" in refused["atropine"]["add troy pin cool"]
     kept, _, _ = ts.propose(takes, VOCAB, rules(), rescues={"add troy pin cool"})
     assert kept["atropine"] == ["add troy pin cool"]
 
 
 def test_a_hearing_heard_for_two_drugs_is_refused_for_both(tmp_path):
-    takes = _takes(tmp_path, [("speaker-1", "lorazepam", "rob a pam"), ("speaker-1", "lorazepam", "rob a pam"),
-                              ("speaker-4", "propofol", "rob a pam"), ("speaker-4", "propofol", "rob a pam")])
+    takes = _takes(tmp_path, [("speaker-1", "midazolam", "rob a pam"), ("speaker-1", "midazolam", "rob a pam"),
+                              ("speaker-4", "ketamine", "rob a pam"), ("speaker-4", "ketamine", "rob a pam")])
     kept, refused, _ = ts.propose(takes, VOCAB, rules())
     assert not kept
-    assert "two names" in refused["lorazepam"]["rob a pam"] and "two names" in refused["propofol"]["rob a pam"]
+    assert "two names" in refused["midazolam"]["rob a pam"] and "two names" in refused["ketamine"]["rob a pam"]
 
 
 def test_a_hearing_that_is_already_the_name_adds_nothing(tmp_path):

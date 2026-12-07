@@ -179,7 +179,7 @@ Yours: `say_all.py` (listening) and `teach_spellings.py`. The rest are the devel
 
 ## `tests/`: the checks
 
-Each test file checks one ruling or feature; its first lines quote the ruling. **(PFC)** means the file runs on the retired PFC list as test data, not on the EMS list in use.
+Each test file checks one ruling or feature; its first lines quote the ruling. Every test runs on the EMS list (2026-12-07).
 
 | File | What it checks | Made by | Used by |
 |---|---|---|---|
@@ -189,11 +189,11 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `ported/test_vials_ported.py` | EdgeCDSS's dose-to-mL tests, ported. | hand | T |
 | `voice/test_sounds_like.py` | The sound-alike spellings follow your rules: only words the model knows, never a word the parser would read as something else. | hand | T |
 | `voice/test_spoken.py` | Hearing pieces that need no microphone or model: the letter joining and the grammar contents. | hand | T |
-| `test_acceptance.py` | The README's acceptance tests (A1, B1, C1, C2, E1, G1), typed. **(PFC)** | hand | T |
+| `test_acceptance.py` | The README's acceptance tests (A1, B1, C1, C2, E1, G1), typed. | hand | T |
 | `test_admin_time.py` | The administration time is said with the dose ("…over five minutes"). | hand | T |
 | `test_adopted_model.py` | Pocket hears with the model built from your signed pronunciations: one entry names it, the grammar and the device use it, and a changed pronunciation file without a rebuild fails. | hand | T |
 | `test_autostart.py` | Power-up: the service, the install script, the speaker coming and going, the Wi-Fi script. | hand | T |
-| `test_cautions.py` | Dose first; a caution is said only when it names a condition you stated, and the rest go to "why". **(PFC)** | hand | T |
+| `test_cautions.py` | Dose first; a caution is said only when it names a condition you stated, and the rest go to "why". | hand | T |
 | `test_confirm_step.py` | The confirm step: "why" and "repeat" at the read-back, two misses cancel, the 30-second expiry, the cancel words. Uses the confirm clips. | hand | T |
 | `test_declared_strengths.py` | Your declared standard strengths give volumes; tablets stay milligrams only. | hand | T |
 | `test_push_to_talk.py` | The push-to-talk loop, with a stand-in mic, button and speaker. | hand | T |
@@ -204,7 +204,6 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_ems_vocabulary.py` | The word list on the EMS list: every signed drug and indication can be said, nothing outside it is recognised, no name is guessed, the names you took out are gone. | hand | T |
 | `test_ems_replay.py` | The EMS replay phrases (`ems_replay_corpus.json`) give exactly the expected answers. | hand | T |
 | `test_ems_printed_volume.py` | **The independent dose check:** where the signed formulary row prints a dose and a volume, Pocket's volume equals it (80 entries); where it prints a per-kg dose with a volume cap, Pocket never passes it (24 entries). | hand | T |
-| `test_golden.py` | Every dose and volume matches EdgeCDSS's own code at 13 weights. **(PFC)** | hand | T |
 | `test_hearing_ems.py` | The grammar is the EMS list: every signed drug can be said, no retired-only word is in it, and "fent" and the "sulphate" spellings are gone (also from the dry run). | hand | T |
 | `test_hearing_fixes.py` | Route words ("in the vein" = IV), the "i dvt kilos" clips, confusable pairs. Uses your saved gate clips when `POCKET_OWNER_CLIPS` points at them; skips otherwise. | hand | T |
 | `test_hearing_words.py` | The routes and commands hearing check is current and records each miss. | hand | T |
@@ -215,10 +214,8 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_model_fingerprint.py` | The Vosk model's fingerprint covers every file in its folder; the board's start-up, install.sh and the Pi Zero's setup_voice.sh refuse a grammar made for another model: "Hearing is for another model." | hand | T |
 | `test_one_list.py` | One drug list: no set switching, the PFC list refused. | hand | T |
 | `test_pl_olmc_ignored.py` | Provider levels and OLMC are never said or used to hold a dose. | hand | T |
-| `test_reachable.py` | Every signed entry can be reached by spoken words alone, and the dose logged is that entry's. **(PFC)** | hand | T |
 | `test_pronunciations.py` | Your 46 signed pronunciations: each read by you, the sounds-like column made from the phones, an unread line refused; the build's inputs pinned and its graph keeps the closed list. | hand | T |
 | `test_readme.py` | The README's worked example is the engine's own output, word for word. Also: the README opens with the shared project header (was `test_readme_header.py`). | hand | T |
-| `test_replay.py` | The replay phrases (`replay_corpus.json`) give exactly the expected answers. **(PFC)** | hand | T |
 | `test_rounding_labels.py` | Volumes rounded by band; strengths said as the label reads ("five hundred per ten"). Also: under 0.5 mL, the nearest 0.01 mL and "Use a one mil syringe."; no dilution (was `test_one_mil_syringe.py`). | hand | T |
 | `test_rsi_adult_fixed_doses.py` | RSI 6 and 6b: ketamine 200 mg, rocuronium 100 mg, no succinylcholine, original text kept. | hand | T |
 | `test_rsi_child_holds.py` | RSI holds whole for a child, by age, weight or "child". | hand | T |
@@ -229,7 +226,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_step_reader.py` | The RSI step reader on your signed steps. | hand | T |
 | `test_teach_spellings.py` | The spelling step from the teach page. | hand | T |
 | `test_sounds_like_split.py` | Layout batch 5: the live spellings file keeps exactly the 10 sections Pocket reads, the 14 history sections are in `docs/history/`, the two together are the old file byte for byte, and hearing loads the same spellings. | hand | T |
-| `test_vocabulary.py` | The word list comes from the drug list, and nothing outside it is recognised. **(PFC)** | hand | T |
+| `test_vocabulary.py` | The word list comes from the drug list, and nothing outside it is recognised. | hand | T |
 | `test_written_form.py` | The written form on screen shows the route letters (IV); the spoken form says words. | hand | T |
 | `test_why_source.py` | "Why" says only the document and page, then the signed cautions; the screen and the log keep the full source line. | hand | T |
 | `test_file_map.py` | This map names every file in the repo and nothing that is not there. | hand | T |
@@ -251,9 +248,9 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_tap_choices.py` | Taps (v2.0 web page, 2026-12-06): each question carries what it asks and its choices (what a button shows, the words a tap sends); the start menu is the signed drugs and procedures; every signed entry is reached by taps alone with the typed request's dose and log record. | hand | T |
 | `test_readback_names_choice.py` | The read-back names the told-apart choice (owner ruling, 2026-12-06): product, dose step or patient size, on its own after the use, for all ten told-apart entries, said at once, answered or tapped. | hand | T |
 | `test_work_order_log.py` | New work-order entries are one file each in `docs/log/`, so PRs do not collide on the end of the log; nothing is added to the old log in `docs/WORK_ORDER.md`. | hand | T |
-| `replay_corpus.json` | 72 conversations with the exact answers expected, read by hand against the list and the rulings. | hand | T, H (`voice/bench.py`, `tools/latency_typed.py`) |
+| `replay_corpus.json` | 72 conversations on the retired PFC list with the exact answers expected. No test reads it any more (2026-12-07); removed with the PFC list in the next PR. | hand | H (`voice/bench.py`, `tools/latency_typed.py`) |
 | `ems_replay_corpus.json` | 31 conversations on the EMS list with the exact answers expected; each says what its answer was checked against by hand (the entry's printed dose and volume, the vial, or the ruling). | hand | T |
-| `fixtures/edgecdss_golden.json` | 1,404 doses and volumes computed by EdgeCDSS, for `test_golden.py`. **(PFC)** | generated: `tools/gen_edgecdss_golden.py` | T |
+| `fixtures/edgecdss_golden.json` | 1,404 doses and volumes computed by EdgeCDSS on the retired PFC list. `test_golden.py` is gone (2026-12-07); removed with the PFC list in the next PR. **(PFC)** | generated: `tools/gen_edgecdss_golden.py` | unused |
 | `fixtures/clips/w1_iv_*.wav` (4 files) | Piper saying the web example where "IV" was once misheard ("i dvt kilos"). | generated: Piper (synthetic voice) | T (`test_hearing_fixes.py`) |
 | `fixtures/clips/w1_miss_*.wav` (4 files) | Piper saying web example phrases that were once missed. | generated: Piper | T (`test_hearing_fixes.py`, through the `w1_*` pattern) |
 | `fixtures/clips/confirm/kokoro__*.wav` (30 files) | Confirm, cancel and similar words in three Kokoro voices. | generated: `tools/synth_kokoro.py` | T (`test_confirm_step.py`) |
@@ -323,6 +320,7 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
     - every dose matching EdgeCDSS (`test_golden.py`) and the ported dose-arithmetic tests.
 
     **Done in A (2026-12-05):** EMS versions of the first four (`test_ems_reachable.py`, `test_ems_replay.py`, `test_ems_cautions.py`, `test_ems_vocabulary.py`), and in place of the EdgeCDSS match an independent dose check against the formulary's own printed volumes (`test_ems_printed_volume.py`). The PFC files stay, as tests of the code on fixture data.
+    **Done in the v2.0 clean-up, PR A (2026-12-07):** every test runs on the EMS list. `test_golden.py`, `test_replay.py` and `test_reachable.py` are removed (kept at tag `pre-v2.0-archive`), each replaced by its EMS test; the other files moved to EMS entries with the same behaviour, and a code path no EMS entry exercises runs on synthetic copies of entries, marked so. The approved table is in the PR.
 20. The 4 hearing tests on your own voice skip unless `POCKET_OWNER_CLIPS` points at your saved clips, so a run without them still looks green (3,709 passed, 4 skipped; with them, 3,713 passed, 0 skipped). That is how #36 broke three of them without anyone noticing (fixed in #40). **Done in A (2026-12-05):** a banner at the end of any run that skipped them, and a failure on the Jetson without them (`tests/owner_clips.py`).
 
 **Hidden links to other repos**

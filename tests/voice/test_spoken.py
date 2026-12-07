@@ -6,14 +6,14 @@ import sys
 
 import pytest
 
-from engine.bank import PFC_RETIRED, load_bank
+from engine.bank import BANK_DIR, load_bank
 from grammar.parser import parse
 from grammar.vocabulary import build
 from voice import bench, spoken
 from voice.hearing_list import grammar_words
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BANK = load_bank(PFC_RETIRED, retired_ok=True)
+BANK = load_bank(BANK_DIR)
 VOCAB = build(BANK)
 CORPUS = json.loads((ROOT / "tests" / "replay_corpus.json").read_text())
 

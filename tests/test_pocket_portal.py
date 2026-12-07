@@ -9,11 +9,12 @@ the owner took out ("fent") is left out once, not once in each repo.
 """
 import inspect
 import json
+import shutil
 
 import pytest
 
 import pocket_portal as pp
-from engine.bank import BANK_DIR, PFC_RETIRED
+from engine.bank import BANK_DIR, RETIRED_FILE
 from tools import dryrun_drugs, dryrun_words
 
 BANK = pp.load_bank(BANK_DIR)
@@ -35,9 +36,12 @@ def test_the_signed_ems_list_loads_and_names_its_set():
     assert BANK.set == "EMS" and len(BANK.entries) == 178
 
 
-def test_the_retired_pfc_list_is_refused():
+def test_a_retired_list_is_refused(tmp_path):
+    d = tmp_path / "ems"
+    shutil.copytree(BANK_DIR, d)                               # a copy of the list, marked retired
+    (d / RETIRED_FILE).write_text(json.dumps({"date": "2026-11-23", "by": "owner"}))
     with pytest.raises(pp.BankRefused):
-        pp.load_bank(PFC_RETIRED)
+        pp.load_bank(d)
 
 
 def test_load_bank_takes_no_test_switch():

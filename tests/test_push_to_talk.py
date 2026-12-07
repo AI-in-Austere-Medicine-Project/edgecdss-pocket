@@ -13,10 +13,10 @@ from voice import push_to_talk as dev
 from voice import spoken
 from voice import speak
 from voice.speak import out_format, play_device, tone
-from engine.bank import PFC_RETIRED  # the retired PFC set: fixture data (2026-11-23)
+from engine.bank import BANK_DIR
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BANK = PFC_RETIRED
+BANK = BANK_DIR
 
 
 class Done(Exception):
@@ -96,7 +96,7 @@ class Speaker:
 
 def make(tmp_path, heard, script, mode="toggle", stop_on=(), log=None):
     clock = Clock()
-    session = boot(BANK, retired_ok=True, clock=clock, log=log)
+    session = boot(BANK, clock=clock, log=log)
     speaker = Speaker(stop_on)
     d = dev.Device(session, Hearing(heard), Mic(), Button(script, clock, mode), speaker, tmp_path,
                    clock=clock, now=lambda: "2026-11-21T12:00:00Z")
@@ -121,13 +121,13 @@ def test_it_starts_by_saying_the_short_start_up_line(tmp_path):
 
 
 def test_a_press_a_beep_then_what_is_heard_is_answered_aloud_in_the_spoken_form(tmp_path):
-    d, speaker = make(tmp_path, ["ketamine for agitation i v eighty kilos"], ["down", "down"])
+    d, speaker = make(tmp_path, ["ketamine for procedural sedation i v eighty kilos"], ["down", "down"])
     run(d, 1)
     assert speaker.beeps == 1
-    assert speaker.said == ["Ketamine, agitation, eye vee, eighty kilos. Confirm?"]
+    assert speaker.said == ["Ketamine, Procedural Sedation, eye vee, eighty kilos. Confirm?"]
     rec = heard_log(tmp_path)[0]
-    assert rec["heard"] == "ketamine for agitation i v eighty kilos" and rec["kind"] == "readback"
-    assert rec["written"] == "Ketamine, agitation, IV, eighty kilos. Confirm?"
+    assert rec["heard"] == "ketamine for procedural sedation i v eighty kilos" and rec["kind"] == "readback"
+    assert rec["written"] == "Ketamine, Procedural Sedation, IV, eighty kilos. Confirm?"
     assert (tmp_path / "001.wav").exists()
 
 
@@ -144,7 +144,7 @@ def test_what_is_heard_is_handled_as_heard_so_a_confused_pair_asks_first(tmp_pat
 
 
 def test_nothing_heard_says_so_and_leaves_the_session_alone(tmp_path):
-    d, speaker = make(tmp_path, ["ketamine for agitation i v eighty kilos", ""],
+    d, speaker = make(tmp_path, ["ketamine for procedural sedation i v eighty kilos", ""],
                       ["down", "down", "down", "down"])
     run(d, 2)
     assert speaker.said[-1] == dev.NOT_HEARD
@@ -153,10 +153,10 @@ def test_nothing_heard_says_so_and_leaves_the_session_alone(tmp_path):
 
 def test_a_dose_by_voice_is_logged_after_the_start_up_line(tmp_path):
     log = tmp_path / "doses.jsonl"
-    d, speaker = make(tmp_path, ["ketamine for agitation i v eighty kilos", "confirm"],
+    d, speaker = make(tmp_path, ["ketamine for procedural sedation i v eighty kilos", "confirm"],
                       ["down", "down", "down", "down"], log=jsonl_log(log))
     run(d, 2)
-    assert speaker.said[-1].startswith("Ketamine one hundred and sixty milligrams.")
+    assert speaker.said[-1].startswith("Ketamine one hundred milligrams.")
     lines = [json.loads(x) for x in log.read_text().splitlines()]
     assert [x.get("event") for x in lines] == ["boot", None]
     assert lines[1]["drug"] == "ketamine"
@@ -185,7 +185,7 @@ def test_a_second_press_that_never_comes_stops_listening_after_the_limit(tmp_pat
 
 
 def test_a_press_while_it_speaks_stops_it_and_listens_at_once(tmp_path):
-    step_one = boot(BANK, retired_ok=True).handle("rsi eighty kilos").text
+    step_one = boot(BANK).handle("rsi eighty kilos").text
     # press, press (heard), a press during step one, press (heard "next")
     d, speaker = make(tmp_path, ["r s i eighty kilos", "next"], ["down", "down", "down", "down"],
                       stop_on={step_one})
@@ -199,7 +199,7 @@ def test_a_press_while_it_speaks_stops_it_and_listens_at_once(tmp_path):
 # ── a read-back left waiting ────────────────────────────────────────────────
 
 def test_a_read_back_left_waiting_is_cancelled_aloud_once(tmp_path):
-    d, speaker = make(tmp_path, ["ketamine for agitation i v eighty kilos", "yes"],
+    d, speaker = make(tmp_path, ["ketamine for procedural sedation i v eighty kilos", "yes"],
                       ["down", "down"] + [None] * 70 + ["down", "down"])
     run(d, 2)
     assert speaker.said.count("Cancelled.") == 1
@@ -271,16 +271,16 @@ def test_the_a2dp_speaker_stays_44_1_khz_stereo():
 
 def test_typed_mode_speaks_the_start_up_line_then_each_answer_in_the_spoken_form(tmp_path):
     speaker = Speaker()
-    dev.typed(boot(BANK, retired_ok=True), speaker, ["ketamine for agitation iv 80kg", "", "confirm"], print=lambda *a, **k: None)
+    dev.typed(boot(BANK), speaker, ["ketamine for procedural sedation iv 80kg", "", "confirm"], print=lambda *a, **k: None)
     assert speaker.said[0] == START_UP_LINE
-    assert speaker.said[1] == "Ketamine, agitation, eye vee, eighty kilos. Confirm?"
-    assert speaker.said[2].startswith("Ketamine one hundred and sixty milligrams.")
+    assert speaker.said[1] == "Ketamine, Procedural Sedation, eye vee, eighty kilos. Confirm?"
+    assert speaker.said[2].startswith("Ketamine one hundred milligrams.")
     assert len(speaker.said) == 3 and speaker.beeps == 0      # a blank line says nothing
 
 
 def test_typed_mode_runs_rsi(tmp_path):
     speaker = Speaker()
-    dev.typed(boot(BANK, retired_ok=True), speaker, ["rsi 80kg", "next", "repeat", "start over"], print=lambda *a, **k: None)
+    dev.typed(boot(BANK), speaker, ["rsi 80kg", "next", "repeat", "start over"], print=lambda *a, **k: None)
     assert speaker.said[1].startswith("Rapid sequence intubation, adult, eighty kilos. Step one of eleven.")
     assert speaker.said[3] == speaker.said[2] and speaker.said[4] == speaker.said[1]
 
@@ -327,7 +327,7 @@ class TypedSpeaker(Speaker):
 
 def test_enter_in_typed_mode_cuts_off_what_it_is_saying():
     speaker, presses = TypedSpeaker(), iter([False, True, False])   # Enter during help
-    dev.typed(boot(BANK, retired_ok=True), speaker, ["help", "", "home"], print=lambda *a, **k: None,
+    dev.typed(boot(BANK), speaker, ["help", "", "home"], print=lambda *a, **k: None,
               interrupted=lambda: next(presses))
     assert speaker.said == [START_UP_LINE, HELP_SPOKEN, "Pocket ready. Say drugs, procedures, or help."]
     assert speaker.stopped == [False, True, False]

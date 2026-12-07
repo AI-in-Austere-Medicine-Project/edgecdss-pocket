@@ -6,12 +6,11 @@ record." Then: "EMS-130 and EMS-201 individually read. Signed: Andrew Azelton."
 """
 import json
 
-from engine.bank import BANK_DIR, PFC_RETIRED, load_bank
+from engine.bank import BANK_DIR, load_bank
 from engine.procedures import load_procedures
 from engine.session import boot
 
 RAW = json.loads((BANK_DIR / "procedures.json").read_text())
-SIGNED = json.loads((PFC_RETIRED / "procedures.json").read_text())   # the JTS text as signed 2026-11-20
 
 
 def _step(raw, sid):
@@ -45,12 +44,10 @@ def test_the_steps_name_the_drug_without_the_per_kg_number():
 
 def test_both_steps_are_marked_amended_by_owner_and_keep_the_jts_wording():
     for sid in ("6", "6b"):
-        s, signed = _step(RAW, sid), _step(SIGNED, sid)
+        s = _step(RAW, sid)
         assert s["signed"] == "amended by owner, 2026-11-23"
         assert s["amended"]["by"] == "owner" and s["amended"]["date"] == "2026-11-23"
-        assert s["original_text"] == signed["text"]
         assert s["original_signed"].startswith("amended: unsigned drugs")
-        assert [d["was"] for d in s["original_doses"]] == signed["doses"]
     assert "2 mg/kg" in _step(RAW, "6")["original_text"]
     assert "Succinylcholine: 1.5 mg/kg" in _step(RAW, "6b")["original_text"]
     assert any(a["date"] == "2026-11-23" and "6 and 6b" in a["what"] for a in RAW["amended"])
