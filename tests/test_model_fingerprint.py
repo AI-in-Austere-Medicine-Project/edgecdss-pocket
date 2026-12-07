@@ -1,7 +1,7 @@
 """The Vosk model's fingerprint covers every file in its folder (owner, 2026-12-01,
 ADOPTION.md part 4). A rebuilt graph keeps am/final.mdl byte-identical, so the old check
 (am/final.mdl only) passed a grammar made for one model against another. The board's
-start-up (voice/device.py, voice/autostart.py), install.sh and the Pi Zero's setup_voice.sh refuse a
+start-up (voice/push_to_talk.py, voice/autostart.py), install.sh and the Pi Zero's setup_voice.sh refuse a
 grammar whose model_sha256 is not this folder's: "Hearing is for another model."
 """
 import json
@@ -10,16 +10,16 @@ import pathlib
 
 import pytest
 
-from voice.grammar import ADOPTED
+from voice.hearing_list import ADOPTED
 
 from voice import autostart
-from voice import device as dev
-from voice.grammar import WRONG_MODEL, WrongModel, check_model, model_fingerprint, model_id
+from voice import push_to_talk as dev
+from voice.hearing_list import WRONG_MODEL, WrongModel, check_model, model_fingerprint, model_id
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
                                 / ADOPTED["name"]))
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 
 
 def fake_model(d: pathlib.Path) -> pathlib.Path:

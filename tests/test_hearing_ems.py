@@ -12,7 +12,7 @@ from engine.session import boot
 from grammar.vocabulary import MEDIC_NAMES, build
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 EMS = load_bank(BANK_DIR)
 VOCAB = build(EMS)
 

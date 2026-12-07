@@ -12,11 +12,11 @@ import re
 import pytest
 
 from model.lexicon import TSV, phrases, rows
-from voice import device as dev
-from voice.grammar import ADOPTED, model_fingerprint
+from voice import push_to_talk as dev
+from voice.hearing_list import ADOPTED, model_fingerprint
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 MODEL = pathlib.Path(os.getenv("POCKET_VOSK_MODEL", pathlib.Path.home() / "pocket-web" / "models"
                                 / ADOPTED["name"]))
 REPO = "https://github.com/AI-in-Austere-Medicine-Project/edgecdss-pocket"

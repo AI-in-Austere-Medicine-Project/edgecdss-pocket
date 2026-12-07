@@ -1,7 +1,7 @@
 """The device: push-to-talk, the session, speech out. Drugs and procedure steps by voice.
 
-  python3 -m voice.device [--mode toggle|hold] [--enter] [--out DIR]
-  python3 -m voice.device --typed     type what you would say; the answer is spoken
+  python3 -m voice.push_to_talk [--mode toggle|hold] [--enter] [--out DIR]
+  python3 -m voice.push_to_talk --typed     type what you would say; the answer is spoken
 
 Press, hear the beep, speak; release ("hold") or press again ("toggle"; the JBL Clip 3).
 What was heard goes to the same Session the typed path uses, as heard (spoken=True: a
@@ -28,12 +28,12 @@ import time
 import wave
 
 from engine.session import boot, jsonl_log
-from voice.grammar import ADOPTED, check_model
+from voice.hearing_list import ADOPTED, check_model
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODEL = ROOT / "models" / ADOPTED["name"]
 PIPER = ROOT / "models" / "piper" / "en_US-lessac-low.onnx"
-GRAMMAR = ROOT / "grammar" / "vosk_grammar.json"
+GRAMMAR = ROOT / "voice" / "hearing_list.json"
 RATE = 16000
 NOT_HEARD = "Not heard."
 MAX_LISTEN_S = 15.0     # toggle mode: a second press that never comes

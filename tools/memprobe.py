@@ -71,7 +71,7 @@ def main():
     model = vosk.Model(a.model)
     stage("vosk model")
 
-    g = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+    g = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
     hearing = Hearing(model, g, session.vocab)
     mic = None
     if a.mic:

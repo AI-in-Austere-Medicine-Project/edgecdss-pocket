@@ -167,11 +167,11 @@ without saying the names again.
 
 ## The voice session (2026-11-21)
 
-`voice/device.py` is the device itself: press, beep, speak, and the answer is spoken. Drugs and the procedure steps work the same way as typed. Run it from the repo on the board, with the JBL connected.
+`voice/push_to_talk.py` is the device itself: press, beep, speak, and the answer is spoken. Drugs and the procedure steps work the same way as typed. Run it from the repo on the board, with the JBL connected.
 
 Typed in, spoken out (no mic; the answer plays on the JBL over A2DP):
 
-    cd ~/edgecdss-pocket && ~/pocket-venv/bin/python -m voice.device --typed
+    cd ~/edgecdss-pocket && ~/pocket-venv/bin/python -m voice.push_to_talk --typed
 
 Type what you would say at the `>` prompt; the written answer is printed and the spoken one played. Enter while it speaks cuts it off (a typed line is then read as the next one). Ctrl-D or Ctrl-C stops it.
 
@@ -179,13 +179,13 @@ Type what you would say at the `>` prompt; the written answer is printed and the
 
 With the JBL's own mic (no USB mic; phone-call quality, 8 kHz CVSD; parked):
 
-    cd ~/edgecdss-pocket && ~/pocket-venv/bin/python -m voice.device --mode toggle
+    cd ~/edgecdss-pocket && ~/pocket-venv/bin/python -m voice.push_to_talk --mode toggle
 
 With the USB mic plugged in (speech then goes to the JBL over A2DP):
 
     cd ~/edgecdss-pocket
     POCKET_CAPTURE="arecord -q -D pocketmic -t raw -f S16_LE -r 16000 -c 1" \
-      ~/pocket-venv/bin/python -m voice.device --mode toggle
+      ~/pocket-venv/bin/python -m voice.push_to_talk --mode toggle
 
 **The JBL's A2DP link stalls while its mic is open** (2026-11-21): with the SCO mic recording, a 2 s tone sent to A2DP took 5.7 s to play out, finishing only when the recording stopped; the same tone sent to the SCO sink took 2.4 s. So with the headset's mic, speech goes back over the call link (`PROFILE=sco`, 8 kHz mono on CVSD, 16 kHz on mSBC), and the A2DP speaker is used only with a separate mic.
 
@@ -220,7 +220,7 @@ Pocket starts by itself at power-up: no login, no keyboard, no network (owner, 2
 - The button is the speaker's own (toggle). None within 10 s: "No button found.", and it keeps looking.
 - The mic: the first USB sound card that records, through ALSA's plug at 16 kHz (speex, `/etc/asound.conf`). None: "No microphone found.", again on each press, until one is plugged in; pulled out mid-session: the same.
 - Its files: `~/edgecdss-pocket/bench-out/autostart-<time>-<boot id>/`: `doses.jsonl`, `heard.jsonl`, the WAVs and `autostart.jsonl` (loaded, ready, speaker lost, no mic, each with seconds since power-on). Its log: `journalctl -u pocket -f`.
-- To use the board by hand (`voice.device --typed`), stop it first: `sudo systemctl stop pocket`.
+- To use the board by hand (`voice.push_to_talk --typed`), stop it first: `sudo systemctl stop pocket`.
 - The drug list: the EMS set only (owner, 2026-11-23). There is no set to choose; `~/.config/edgecdss-pocket/set`, if an earlier version left one, is ignored.
 - Wi-Fi, for upkeep over Tailscale only: `pocket-wifi-up.timer` asks NetworkManager every 30 s, from 20 s after power-up, to join the saved network while Wi-Fi is on and not connected. On its own NetworkManager joined the saved (hidden) network only once a scan had seen it: after 3 min, after 47 s, and in two boots never (14 h and 7 min off the network, 2026-11-21/22). With the keeper: joined 22 s after power-on. Wi-Fi turned off on purpose (`nmcli radio wifi off`) stays off.
 

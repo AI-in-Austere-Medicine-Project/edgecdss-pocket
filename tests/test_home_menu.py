@@ -27,7 +27,7 @@ import wave
 
 import pytest
 
-from voice.grammar import ADOPTED
+from voice.hearing_list import ADOPTED
 
 from engine import words
 from engine.bank import load_bank
@@ -42,7 +42,7 @@ BANK = PFC_RETIRED
 SIGNED = load_bank(BANK, retired_ok=True)
 PROCEDURES = load_procedures(BANK, SIGNED)
 VOCAB = build(SIGNED)
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
 NEW_PHRASES = ["home", "drugs", "list drugs", "procedures", "list procedures", "help", "what can i say"]
 READBACK = "ketamine for agitation iv eighty kilos"

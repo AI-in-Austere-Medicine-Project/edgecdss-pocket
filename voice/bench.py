@@ -28,7 +28,7 @@ from voice import spoken
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "tests" / "replay_corpus.json"
-GRAMMAR = ROOT / "grammar" / "vosk_grammar.json"
+GRAMMAR = ROOT / "voice" / "hearing_list.json"
 RATE = 16000
 
 # The medic forms and spelled names, said in a request (heard through spellings).

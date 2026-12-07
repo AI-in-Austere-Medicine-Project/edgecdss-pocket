@@ -24,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 VOCAB = build(load_bank(PFC_RETIRED, retired_ok=True))
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
 HISTORY = json.loads((ROOT / "docs" / "history" / "sounds_like_dropped.json").read_text())
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 CURRENT = {s: t for t, ss in SOUNDS["spellings"].items() for s in ss}
 
 
@@ -189,7 +189,7 @@ def test_apply_writes_the_spellings_and_keeps_nothing_if_the_dry_run_gets_worse(
     monkeypatch.setattr(ts, "ROOT", tmp_path)
     (tmp_path / "results").mkdir()
     dry.rename(tmp_path / "results" / "dryrun_drugs.json")
-    from voice import grammar as vg
+    from voice import hearing_list as vg
     from tools import dryrun_drugs
     monkeypatch.setattr(vg, "generate", lambda model: {"words": ["new"]})
     monkeypatch.setattr(pathlib.Path, "home", lambda: tmp_path)

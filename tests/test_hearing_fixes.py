@@ -23,7 +23,7 @@ import wave
 
 import pytest
 
-from voice.grammar import ADOPTED
+from voice.hearing_list import ADOPTED
 
 from engine.bank import BANK_DIR, PFC_RETIRED, load_bank
 from engine.session import Session, boot
@@ -35,7 +35,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 BANK = load_bank(PFC_RETIRED, retired_ok=True)
 # The grammar hears the one drug list, the EMS set (owner, 2026-11-23).
 VOCAB = build(load_bank(BANK_DIR))
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
 CLIPS = sorted((ROOT / "tests" / "fixtures" / "clips").glob("w1_*.wav"))
 from tests.owner_clips import OWNER  # noqa: E402  (POCKET_OWNER_CLIPS)

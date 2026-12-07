@@ -96,7 +96,7 @@ def main(argv=None):
     if a.list:
         run(_Silent(), rows, 0, sleep=lambda s: None)
         return
-    from voice import device
+    from voice import push_to_talk as device
     from voice.speak import Speaker
     speaker = Speaker(device.PIPER)
     print(f"speaker: {speaker.device}; {len(rows)} words", flush=True)

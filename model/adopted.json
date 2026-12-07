@@ -1,5 +1,5 @@
 {
- "note": "The hearing model Pocket uses (owner, 2026-12-01, ADOPTION.md part 3). Built by model/build.sh from grammar/pronunciations.tsv; published as a GitHub Release asset. device/install.sh, device/setup_voice.sh, voice/device.py and the portal's pin read it; grammar/vosk_grammar.json must carry the same model_sha256.",
+ "note": "The hearing model Pocket uses (owner, 2026-12-01, ADOPTION.md part 3). Built by model/build.sh from grammar/pronunciations.tsv; published as a GitHub Release asset. device/install.sh, device/setup_voice.sh, voice/push_to_talk.py and the portal's pin read it; voice/hearing_list.json must carry the same model_sha256.",
  "name": "vosk-model-small-en-us-0.15-pocket-08194adc54f9",
  "url": "https://github.com/AI-in-Austere-Medicine-Project/edgecdss-pocket/releases/download/model-08194adc54f9/vosk-model-small-en-us-0.15-pocket-08194adc54f9.zip",
  "zip_sha256": "72a63b0bce8dd2340349e556632893fc2e374319977d0a65eae1f67b2dc2335b",

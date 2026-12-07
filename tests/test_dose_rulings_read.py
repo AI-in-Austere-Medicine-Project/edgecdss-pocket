@@ -100,5 +100,5 @@ def test_nothing_else_in_the_list_changed():
 
 def test_the_grammar_names_this_list():
     from pathlib import Path
-    g = json.loads((Path(__file__).resolve().parents[1] / "grammar" / "vosk_grammar.json").read_text())
+    g = json.loads((Path(__file__).resolve().parents[1] / "voice" / "hearing_list.json").read_text())
     assert g["bank_hash"] == BANK.hash

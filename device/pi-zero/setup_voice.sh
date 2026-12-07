@@ -30,17 +30,17 @@ fi
 du -sh "models/$MODEL"
 
 echo "== grammar"
-# The grammar is generated on the bench (python3 -m voice.grammar MODEL); here only check
+# The grammar is generated on the bench (python3 -m voice.hearing_list MODEL); here only check
 # that it was made for this model and this bank. Loading the model twice on a Zero 2 W
 # (415 MB) is avoided.
 "$PY" - "models/$MODEL" <<'PYEOF'
 import json, pathlib, sys
 from engine.bank import BANK_DIR, load_bank
-from voice.grammar import check_model, model_id
-g = json.loads(pathlib.Path("grammar/vosk_grammar.json").read_text())
+from voice.hearing_list import check_model, model_id
+g = json.loads(pathlib.Path("voice/hearing_list.json").read_text())
 m = model_id(sys.argv[1])
 check_model(sys.argv[1], g)      # every file of the model folder, not only am/final.mdl
-assert g["bank_hash"] == load_bank(BANK_DIR).hash, "grammar/vosk_grammar.json is for another bank"
+assert g["bank_hash"] == load_bank(BANK_DIR).hash, "voice/hearing_list.json is for another bank"
 print(f"grammar ok: {len(g['words'])} entries, model {m['model']}, bank {g['bank_hash'][:8]}")
 PYEOF
 

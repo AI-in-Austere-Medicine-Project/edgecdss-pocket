@@ -185,7 +185,7 @@ def test_start_over_restarts_failed_airway_after_its_answer():
 
 
 def test_start_and_over_are_in_the_grammar():
-    words = set(json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())["words"])
+    words = set(json.loads((ROOT / "voice" / "hearing_list.json").read_text())["words"])
     assert {"start", "over", "yes", "no"} <= words
 
 

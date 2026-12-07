@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 BANK = load_bank(BANK_DIR)          # the one drug list, the EMS set (owner, 2026-11-23)
 VOCAB = build(BANK)
 SOUNDS = json.loads((ROOT / "grammar" / "sounds_like.json").read_text())
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 DRYRUN = json.loads((ROOT / "results" / "dryrun_drugs.json").read_text())
 MEDIC_FORMS = {"narcan": "naloxone", "versed": "midazolam", "benadryl": "diphenhydramine",
                "zofran": "ondansetron", "txa": "tranexamic acid"}
@@ -59,7 +59,7 @@ def test_no_spelling_belongs_to_two_names():
 def test_every_spelling_of_a_signed_word_is_in_the_grammar():
     """Spellings of unsigned drugs are left out (owner, 2026-11-15: the grammar's drug words
     are signed drugs only; tests/test_hearing_fixes.py), and the three NOT_IN_GRAMMAR."""
-    from voice.grammar import NOT_IN_GRAMMAR
+    from voice.hearing_list import NOT_IN_GRAMMAR
     entries = set(GRAMMAR["words"])
     kept = VOCAB.words(signed_only=True) | set(spoken.SPELLED)
     for token, spellings in SOUNDS["spellings"].items():
@@ -86,7 +86,7 @@ def test_roc_still_asks():
 # ── the dry run: synthetic held-out voices, before the spoken replay ─────────
 
 def test_the_dry_run_is_of_this_grammar():
-    digest = hashlib.sha256((ROOT / "grammar" / "vosk_grammar.json").read_bytes()).hexdigest()
+    digest = hashlib.sha256((ROOT / "voice" / "hearing_list.json").read_bytes()).hexdigest()
     assert DRYRUN["grammar_sha256"] == digest
 
 

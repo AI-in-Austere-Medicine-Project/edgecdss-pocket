@@ -81,7 +81,7 @@ def test_no_code_on_the_device_loads_a_retired_bank():
 def test_the_device_and_power_up_load_the_ems_set():
     import argparse
 
-    from voice import autostart, device
+    from voice import autostart, push_to_talk as device
     assert device._boot(argparse.Namespace(bank=None), None).bank.kit_id.startswith("ems-formulary")
     for gone in ("SETS", "SET_FILE", "saved_set", "save_set"):
         assert not hasattr(autostart, gone)

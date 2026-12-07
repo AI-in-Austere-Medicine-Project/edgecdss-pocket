@@ -10,7 +10,7 @@
 # The graph is a lookahead graph (HCLr.fst + Gr.fst), so Pocket still hands the model its
 # closed word list at run time. Every other file is the shipped zip's, unchanged.
 # Output: WORK/out/vosk-model-small-en-us-0.15-pocket-<fp12>/ and its .zip, where fp12 is the
-# start of the model's fingerprint (voice/grammar.model_fingerprint). The same inputs give
+# start of the model's fingerprint (voice/hearing_list.model_fingerprint). The same inputs give
 # byte-identical files.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -105,7 +105,7 @@ inputs = json.loads((repo / "model" / "inputs.json").read_text())
     "graph": {f: sha(o / "graph" / f) for f in ("HCLr.fst", "Gr.fst")},
 }, indent=1, sort_keys=True) + "\n")
 PYEOF
-FP="$(cd "$REPO" && python3 -c "import sys; from voice.grammar import model_fingerprint; print(model_fingerprint(sys.argv[1]))" "$O")"
+FP="$(cd "$REPO" && python3 -c "import sys; from voice.hearing_list import model_fingerprint; print(model_fingerprint(sys.argv[1]))" "$O")"
 rm -rf "$O-${FP:0:12}" && mv "$O" "$O-${FP:0:12}"
 NAME="$NAME-${FP:0:12}"; O="$WORK/out/$NAME"
 echo "model_sha256 $FP"
