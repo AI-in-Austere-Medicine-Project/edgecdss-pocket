@@ -110,6 +110,9 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 | `indications.py` | **Which signed entries a spoken indication matches:** only a drug's own; anything else holds. Reads `grammar/indications.tsv`. | hand | S, W, T |
 | `procedures.py` | **Loads the signed procedures or refuses them.** A procedure loads only if wholly signed: every step present, every dose link exact, a child hold complete with line, owner, date and why. | hand | S, W, T |
 | `session.py` | **One patient conversation.** It asks the missing questions (weight, indication, route, which entry), refuses what is not signed, reads back, waits for "confirm", gives the dose, then the cautions you ruled are said. It also covers "why", "repeat", the home menu and help, stepping through RSI, the child hold, and leaving out PL/OLMC text. ✍ The lines it speaks that you worded (home line, help, holds) are written here. | hand | S, W, T |
+| `patient.py` | **The patient and the request** a conversation builds up turn by turn: weight, age, adult or child, conditions; drug, use, route, what was said. Moved out of `session.py` (layout batch 6, 2026-12-06); `engine.session` still exports both. | hand | S, W, T |
+| `said.py` | **What is said besides the dose:** a signed line without its volume when none was worked out, the administration time, the PL/OLMC rule, the drip rate taken out, the cautions, and what "why" says and logs. Moved out of `session.py` (layout batch 6); `engine.session` still exports every name. | hand | S, W, T |
+| `volume_words.py` | **How a vial and a volume are said,** and how a stated vial is compared with the signed ones. Moved out of `session.py` (layout batch 6); `engine.session` still exports every name. | hand | S, W, T |
 
 ## `grammar/`: which words Pocket knows and how it reads them
 
@@ -310,7 +313,7 @@ Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for 
 15. Board notes are split between `device/RADXA.md` and `docs/BOARDS.md`. The roadmap is at the top level, the work order and its log in `docs/`. **layout**. **Done in layout batch 1 (2026-12-06):** `docs/BOARDS.md` is now `device/BOARDS.md` and `ROADMAP.md` is `docs/ROADMAP.md`.
 16. `bank/ems/manifest.json` says it was `converted_by` "EdgeCDSS export_pocket_bank.py (EMS-TEST, 2026-11-15)", although the list is the signed EMS set, not the test list. **Done in B** (you approved, 2026-12-05): now "(EMS set, 2026-11-15)"; the bank and kit fingerprints are unchanged (`test_manifest_label.py`).
 17. `grammar/sounds_like.json` mixes the live spellings with the history of dropped ones and their notes (24 top-level sections). **layout**. **Done in layout batch 5 (2026-12-06):** the 14 history sections are in `docs/history/sounds_like_dropped.json`; the live file keeps the 10 that are read, and the spellings hearing loads and the hearing list are unchanged.
-18. `engine/session.py` is 1,131 lines. It holds the questions, the read-back, the menus, the cautions, "why", the RSI step reader, the child hold and the PL/OLMC filter. **layout** proposes the split.
+18. `engine/session.py` is 1,131 lines. It holds the questions, the read-back, the menus, the cautions, "why", the RSI step reader, the child hold and the PL/OLMC filter. **layout** proposes the split. **Done** (layout batch 6, 2026-12-06): `session.py` is 975 lines; `patient.py`, `said.py` and `volume_words.py` hold the rest, and `engine.session` still exports every name.
 
 **Checks that are missing or can pass quietly**
 19. Several core checks run only on the **retired PFC list**, not the EMS list in use:
