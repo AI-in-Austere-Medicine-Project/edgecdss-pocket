@@ -22,12 +22,12 @@ VOCAB = pp.vocabulary(BANK)
 
 API = {"API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures", "menu", "choices",
        "session", "start_up_line", "vocabulary", "read", "drug_names", "words",
-       "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names"}
+       "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names", "help_text"}
 
 
 def test_the_interface_is_exactly_what_the_portal_uses():
     assert set(pp.__all__) == API
-    assert pp.API_VERSION == 2      # 2: menu and choices, for taps (owner, 2026-12-06)
+    assert pp.API_VERSION == 3      # 3: help_text, for the page's Help tab (owner, 2026-12-07)
     assert all(hasattr(pp, n) for n in API)
 
 
@@ -108,3 +108,23 @@ def test_every_function_says_what_it_gives():
         obj = getattr(pp, name)
         if inspect.isfunction(obj):
             assert (obj.__doc__ or "").strip(), name
+
+
+# ── help as text (owner, 2026-12-07: the web page's Help tab) ─────────────────
+
+def test_help_text_is_the_help_pocket_shows_and_says():
+    """The page shows Pocket's own help, so it matches the spoken help: the written form is
+    what Pocket shows for "help", the spoken form is what it says (routes as words, RSI
+    letter by letter)."""
+    turn = pp.session(BANK, lambda r: None, PROCS).handle("help")
+    h = pp.help_text()
+    assert h == {"written": turn.written_text, "spoken": turn.text}
+    assert h["written"].startswith("Pocket gives signed drug doses and procedure steps by voice.")
+    assert "fentanyl for pain, IV, eighty kilos" in h["written"]
+    assert "fentanyl for pain, eye vee, eighty kilos" in h["spoken"] and "R S I, eighty kilos" in h["spoken"]
+
+
+def test_help_text_is_the_same_in_every_state():
+    s = pp.session(BANK, lambda r: None, PROCS)
+    s.handle("fentanyl for pain iv eighty kilos")                 # a read-back waiting
+    assert s.handle("help").written_text == pp.help_text()["written"]

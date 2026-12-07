@@ -23,8 +23,8 @@ PROCS = load_procedures(BANK_DIR, BANK)
 ASKS = {"drug", "route", "use", "one", "patient", "age", "confirm", "yes_no"}
 
 
-def test_the_interface_is_version_two():
-    assert pp.API_VERSION == 2
+def test_the_interface_has_taps_since_version_two():
+    assert pp.API_VERSION >= 2          # 3 adds help_text (2026-12-07); taps stay
     assert {"menu", "choices"} <= set(pp.__all__)
 
 
