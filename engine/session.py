@@ -1076,7 +1076,14 @@ class Session:
         self._pending = entry
         self._pending_at, self._misses = self._clock(), 0
         what = _say_label(entry["indication"], indications.ruled(entry)) if name_label else _say_class(cls)
-        parts = [words.sentence(name), what, route_said, *self.patient.said()]
+        # The read-back names every choice that picked the entry (owner, 2026-12-06): the
+        # told-apart product, dose step or patient size, on its own after the use. A use whose
+        # label already ends in it ("(vial)", "— small patient") does not say it twice.
+        tell = indications.TELL.get(entry.get("ems_id"))
+        choice = [tell[0]] if tell else []
+        if tell and what.endswith(" " + tell[0]):
+            what = what[:-len(tell[0]) - 1].rstrip(" ,")
+        parts = [words.sentence(name), what, *choice, route_said, *self.patient.said()]
         say = ", ".join(parts) + "."
         stated = self.req.stated + self.req.stated_vial
         if stated:
