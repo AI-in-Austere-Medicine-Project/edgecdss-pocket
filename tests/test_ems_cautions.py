@@ -5,7 +5,8 @@ version of test_cautions.py, which runs on the retired PFC list). The rulings, 2
    this patient; the rest go to "why".
 2. When no volume was computed, no spoken caution states a volume. Quotes under "why" are
    shown word for word.
-3. A stated contraindication holds the dose and names only signed alternatives.
+3. A stated contraindication holds the dose. The hold says why it held and stops: it never
+   names another drug as an alternative (owner, 2026-12-07).
 """
 import json
 import re
@@ -82,8 +83,10 @@ def test_the_quote_under_why_is_shown_word_for_word(e):
     assert (shown == e["quote"]) == (e["ems_id"] not in {"EMS-086", "EMS-087", "EMS-168"})
 
 
-def test_every_hold_names_only_signed_alternatives():
-    names = {say_name(d) for d in BANK.signed_drugs}
+def test_every_hold_says_why_and_stops():
+    """Owner ruling, 2026-12-07: "A hold never names another drug as an alternative. It says
+    why it held and stops." Every hold on the list, each entry with each word that holds it."""
+    others = {say_name(d) for d in BANK.signed_drugs}
     held = 0
     for e in REACHED:
         for cond in holding_conditions(e, CONDITION_PATTERNS):
@@ -91,16 +94,21 @@ def test_every_hold_names_only_signed_alternatives():
             turn, _, _ = walk(e, said)
             assert turn.kind == "hold", (e["ems_id"], said)
             held += 1
-            alt = turn.say.split(f"contraindicated with {cond}.")[1].strip()
-            if alt.startswith("Signed alternatives: "):
-                alts = alt[len("Signed alternatives: "):-1].split(", ")
-            elif alt:
-                alts = [alt[:-len(" is the signed alternative.")]]
-            else:
-                alts = []
-            assert {a.lower() for a in alts} <= names, alt
-            assert say_name(e["drug"]) not in {a.lower() for a in alts}
-    assert held > 0
+            assert turn.say.endswith(f" is contraindicated with {cond}."), (e["ems_id"], turn.say)
+            assert turn.text == turn.say and "alternative" not in turn.say.lower(), turn.say
+            named = {n for n in others - {say_name(e["drug"])}
+                     if re.search(rf"\b{re.escape(n)}\b", turn.say.lower())}
+            assert not named, (e["ems_id"], turn.say)
+    assert held == 86
+
+
+@pytest.mark.parametrize("asked", [
+    "ketamine for rsi iv eighty kilos hypertension",                    # was: Rocuronium is the signed alternative.
+    "ketamine for procedural sedation iv eighty kilos hypertension",    # was: Fentanyl is the signed alternative.
+])
+def test_a_held_ketamine_names_no_other_drug(asked):
+    turn = fresh().handle(asked)
+    assert (turn.kind, turn.text) == ("hold", "Held. Ketamine is contraindicated with hypertension.")
 
 
 # These condition words are also words of an EMS indication. After "for" they are read as
