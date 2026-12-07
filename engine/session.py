@@ -59,13 +59,14 @@ HELP_WRITTEN = (
     "Pocket gives signed drug doses and procedure steps by voice. Press the button, wait for "
     "the beep, speak, then press again. For a drug, say the drug, what it is for, the route and "
     "the weight. For example: fentanyl for pain, IV, eighty kilos. Pocket repeats what it heard. "
-    "Say yes to hear the dose, or no to cancel. For a procedure, say its name and the weight. For "
+    "Say confirm to hear the dose, or cancel. For a procedure, say its name and the weight. For "
     "example: RSI, eighty kilos. Then say next, back or repeat. Say new patient to start again. "
     "Say drugs or procedures to hear what Pocket knows. Say what can I say at any time.")
 _MENU_LETTERS = {"RSI": "R S I"}
 # "What can I say": only what works in the state Pocket is in.
 CAN_SAY_IDLE = "Say drugs, procedures, help, new patient, or a drug or procedure name."
-CAN_SAY_READBACK = "Say yes, no, repeat, or why."
+# At a read-back, confirm or cancel ("yes" and "no" still accepted; owner, 2026-12-06).
+CAN_SAY_READBACK = "Say confirm, cancel, repeat, or why."
 CAN_SAY_STEPS = "Say next, back, repeat, start over, failed airway, or home."
 CAN_SAY_WEIGHT = "Say the weight, for example eighty kilos."
 # Failed airway's question (owner, 2026-11-21): only "yes" or "no" answers it.
@@ -490,7 +491,7 @@ class Session:
             return turn
         say = turn.say
         if turn.kind == "readback" or say.endswith(SAY_CONFIRM_OR_CANCEL):
-            turn.data.update(asks="confirm", choices=[_tap("Yes", "confirm"), _tap("No", "cancel")])
+            turn.data.update(asks="confirm", choices=[_tap("Confirm", "confirm"), _tap("Cancel", "cancel")])
         elif turn.kind == "step":
             step = self._run.steps[self._run.i] if (self._run and self._run.steps
                                                     and self._run.i < len(self._run.steps)) else None

@@ -187,7 +187,7 @@ OWNER_HELP = (
     "Pocket gives signed drug doses and procedure steps by voice. Press the button, wait for "
     "the beep, speak, then press again. For a drug, say the drug, what it is for, the route and "
     "the weight. For example: fentanyl for pain, I V, eighty kilos. Pocket repeats what it heard. "
-    "Say yes to hear the dose, or no to cancel. For a procedure, say its name and the weight. For "
+    "Say confirm to hear the dose, or cancel. For a procedure, say its name and the weight. For "
     "example: R S I, eighty kilos. Then say next, back or repeat. Say new patient to start again. "
     "Say drugs or procedures to hear what Pocket knows. Say what can I say at any time.")
 
@@ -223,7 +223,7 @@ def test_3_each_help_example_asks_nothing_first():
 
 CAN_SAY = {
     "idle": "Say drugs, procedures, help, new patient, or a drug or procedure name.",
-    "read-back": "Say yes, no, repeat, or why.",
+    "read-back": "Say confirm, cancel, repeat, or why.",
     "procedure": "Say next, back, repeat, start over, failed airway, or home.",
     "question": "Say yes or no.",
 }
