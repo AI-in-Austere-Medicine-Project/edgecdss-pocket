@@ -63,13 +63,21 @@ def test_a_list_marked_retired_is_refused(tmp_path):
     load_bank(BANK_DIR)                                        # the list itself, unmarked, loads
 
 
-def test_no_code_on_the_device_loads_a_retired_bank():
-    # tools/latency_typed.py, a timer on the PFC replay, sat in tests/ until layout batch 3
-    # (2026-12-06); it is excluded by name, so any other tool that loads the PFC list fails here.
-    code = subprocess.run(["git", "grep", "-l", "-e", "retired_ok=True", "-e", "PFC_RETIRED", "--",
-                           "*.py", "*.sh", ":!tests", ":!tools/latency_typed.py"],
+def test_no_code_can_load_a_retired_bank():
+    """v2.0 clean slate (owner, 2026-12-07): the retired PFC list and its fixtures are gone from
+    main, kept at tag pre-v2.0-archive. No code can ask for a retired list any more."""
+    code = subprocess.run(["git", "grep", "-l", "-e", "retired_ok", "-e", "PFC_RETIRED", "-e", "RETIRED_DIR",
+                           "--", "*.py", "*.sh", ":!tests/test_one_list.py"],
                           cwd=ROOT, capture_output=True, text=True).stdout.split()
-    assert code == ["engine/bank.py"]
+    assert code == []
+
+
+def test_the_retired_list_and_its_fixtures_are_gone():
+    """Recover them with: git checkout pre-v2.0-archive -- bank/retired/pfc tests/replay_corpus.json
+    tests/fixtures/edgecdss_golden.json tools/gen_edgecdss_golden.py"""
+    for gone in ("bank/retired", "tests/replay_corpus.json", "tests/fixtures/edgecdss_golden.json",
+                 "tools/gen_edgecdss_golden.py"):
+        assert not (ROOT / gone).exists(), gone
 
 
 def test_the_device_and_power_up_load_the_ems_set():

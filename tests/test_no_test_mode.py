@@ -67,7 +67,7 @@ def test_the_old_switch_changes_nothing(monkeypatch):
 
 
 def test_there_is_no_way_to_ask_for_a_test_list():
-    assert list(inspect.signature(load_bank).parameters) == ["directory", "retired_ok"]
+    assert list(inspect.signature(load_bank).parameters) == ["directory"]   # no retired_ok (v2.0, 2026-12-07)
     for gone in ("testing", "TEST_NAMES", "_test_entry_problem"):
         assert not hasattr(bank_module, gone), gone
     for path in [*ROOT.glob("engine/*.py"), *ROOT.glob("voice/*.py"), *ROOT.glob("grammar/*.py")]:

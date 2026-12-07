@@ -15,7 +15,7 @@ from voice.hearing_list import grammar_words
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BANK = load_bank(BANK_DIR)
 VOCAB = build(BANK)
-CORPUS = json.loads((ROOT / "tests" / "replay_corpus.json").read_text())
+CORPUS = json.loads((ROOT / "tests" / "ems_replay_corpus.json").read_text())   # the EMS replay (2026-12-07)
 
 
 # ── what the medic is asked to say, and what is scored ─────────────────────
