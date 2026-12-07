@@ -75,7 +75,7 @@ For someone who has never used Pocket (owner, 2026-11-21). None of it ever speak
 - **"home"** returns here from anywhere: a waiting read-back is dropped and the steps end; the patient's weight and age stay ("new patient" clears them). It says "Pocket ready. Say drugs, procedures, or help."
 - **"drugs"** ("list drugs") reads the signed drugs in the loaded set, by the name each is heard as, then "Say a drug name to begin." **"procedures"** ("list procedures") reads the signed procedures, then "Say a procedure name to begin." Both lists come from the bank, never from a copy.
 - **"help"** says what Pocket does and how to ask, in the owner's words.
-- **"what can I say"** lists only what works now: at the start, "drugs, procedures, help, new patient, or a drug or procedure name"; at a read-back, "yes, no, repeat, or why"; in a procedure, "next, back, repeat, start over, failed airway, or home"; at a yes-or-no question, "yes or no"; waiting for a weight, how to say one; at "X or Y?", the two names.
+- **"what can I say"** lists only what works now: at the start, "drugs, procedures, help, new patient, or a drug or procedure name"; at a read-back, "confirm, cancel, repeat, or why"; in a procedure, "next, back, repeat, start over, failed airway, or home"; at a yes-or-no question, "yes or no"; waiting for a weight, how to say one; at "X or Y?", the two names.
 - "help", "what can I say", "drugs" and "procedures" change nothing: a read-back still waits (and is not a miss), a step or question still stands.
 
 ## Spellings from the teach page
