@@ -38,3 +38,10 @@ def test_the_readme_opens_with_the_shared_header():
 
 def test_the_notice_is_stated_once():
     assert README.count("Research prototype") == 1
+
+
+def test_the_readme_says_a_hold_names_no_alternative():
+    """Owner ruling 1, 2026-12-07 (Pocket #78): "A hold never names another drug as an
+    alternative. It says why it held and stops." The README must not describe an alternative."""
+    assert "it never names another drug" in README
+    assert "alternative" not in README.lower()
