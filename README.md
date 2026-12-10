@@ -13,7 +13,7 @@ A wearable that gives a signed drug dose in millilitres by voice. No language mo
 
 Say "fentanyl for pain, IV, twenty kilos." It says "Fentanyl, Pain management, eye vee, child, twenty kilos. Confirm?" Say "confirm." It says "Fentanyl twenty micrograms. Zero point four mils of fifty micrograms per mil. Use a one mil syringe." It logs the time.
 
-That is the signed 1 mcg/kg for a child (EMS-103): 0.4 mL of the kit's 50 mcg/mL vial. Pocket carries one drug list, the EMS set (owner, 2026-11-23); the PFC set is retired, kept unchanged in `bank/retired/pfc/` and never loaded. Pocket never dilutes (owner rule, 2026-11-22): a volume under 0.5 mL is said to the nearest 0.01 mL with "Use a one mil syringe.", and under 0.05 mL it is too small to draw. Volumes are rounded by band (under 1 mL to 0.01, 1 to 10 mL to 0.1, from 10 mL to 1 mL, never above the signed maximum), and the strength is said as the vial's label reads ("fifty micrograms per mil").
+That is the signed 1 mcg/kg for a child (EMS-103): 0.4 mL of the kit's 50 mcg/mL vial. Pocket carries one drug list, the EMS set (owner, 2026-11-23); the retired PFC set is kept, unchanged, at tag `pre-v2.0-archive`. Pocket never dilutes (owner rule, 2026-11-22): a volume under 0.5 mL is said to the nearest 0.01 mL with "Use a one mil syringe.", and under 0.05 mL it is too small to draw. Volumes are rounded by band (under 1 mL to 0.01, 1 to 10 mL to 0.1, from 10 mL to 1 mL, never above the signed maximum), and the strength is said as the vial's label reads ("fifty micrograms per mil").
 
 Part of the [AI in Austere Medicine Project](https://github.com/AI-in-Austere-Medicine-Project). 
 
@@ -165,7 +165,7 @@ Pocket has no test mode. Anything marked as a bench test list (an entry with sta
 
 ## Vials
 
-Pocket does not read an entry's `kit_vial` yet. Until it does, an entry that names its vial (a strength, or "none") speaks milligrams only: "Milligrams only, no volume." An entry with a null `kit_vial`, and every PFC entry (they carry none), takes its volume from the drug's one signed vial, as before.
+Pocket does not read an entry's `kit_vial` yet. Until it does, an entry that names its vial (a strength, or "none") speaks milligrams only: "Milligrams only, no volume." An entry with a null `kit_vial` takes its volume from the drug's one signed vial, as before.
 
 ## Repo layout
 
