@@ -35,7 +35,7 @@ def test_letters_are_said_as_letters_and_phrases_as_words():
 
 
 def test_the_check_is_of_this_grammar_in_the_held_out_voices():
-    digest = hashlib.sha256((ROOT / "grammar" / "vosk_grammar.json").read_bytes()).hexdigest()
+    digest = hashlib.sha256((ROOT / "voice" / "hearing_list.json").read_bytes()).hexdigest()
     assert D["grammar_sha256"] == digest
     assert D["voices"] == list(dryrun_drugs.VOICES)
     assert {r["word"] for r in D["rows"]} == {w["word"] for w in dryrun_words.words()}

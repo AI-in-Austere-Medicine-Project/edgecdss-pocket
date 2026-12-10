@@ -62,11 +62,11 @@ The Pi Zero 2 W runs Pocket, but below the memory floor. The Radxa ZERO 3W is re
 
 Drug names and aliases from the bank; indication names from the bank; routes (IV, IO, IM, IN, PO, NEB, "line", and "intravenous", "in the vein", "intramuscular", "intraosseous", "by mouth", "oral", "intranasal"); numbers, "kilos," "pounds," "estimated"; "child," "years"; conditions the medic can state ("burns," "crush injury," "head injury," "asthma"), each one found in the signed contraindications or cautions; control words: confirm, cancel, repeat, next, back, start over, why, new patient, log, battery; the home menu: home, drugs ("list drugs"), procedures ("list procedures"), help, what can I say; procedures: "RSI" ("r s i", "rapid sequence intubation") and "failed airway". About forty words plus numbers.
 
-What Vosk can hear (`grammar/vosk_grammar.json`) is narrower than what the typed parser reads (owner, 2026-11-15):
+What Vosk can hear (`voice/hearing_list.json`) is narrower than what the typed parser reads (owner, 2026-11-15):
 - **Signed drugs only.** The grammar's drug words, and their phonetic spellings, come only from the bank's signed drugs. An unsigned drug cannot be heard as itself or pull a nearby sound to it: said, it is "Not recognised." Typed, it still holds by name ("No signed dose for magnesium.").
 - **Typed numbers.** Typed digits are read as their words: "80kg", "80 kg" and "eighty kilos" are the same phrase (owner, 2026-11-21). A typed dose amount stays words, as a spoken one does, and is only read back. Vosk only ever gives words.
 - **Confused pairs ask first.** A pair that the owner's clips or the sound-alike checks confuse is listed in `grammar/confusable.json` with where it was seen. When it is heard, Pocket always asks "X or Y?" before the read-back, and the answer settles it. The pairs today are epinephrine and norepinephrine, and IM and IN said by letters. "intramuscular" and "intranasal" do not ask. Typed text cannot be misheard, so it does not ask.
-- **Words left out.** Three entries the parser reads are left out because they took the "v" of a spoken "i v" (`voice/grammar.py`, `NOT_IN_GRAMMAR`). "dvt" is now said as "blood clot" or "thrombosis"; "norepi" spelled "no ip" is left out, and norepinephrine is still heard by its other names.
+- **Words left out.** Three entries the parser reads are left out because they took the "v" of a spoken "i v" (`voice/hearing_list.py`, `NOT_IN_GRAMMAR`). "dvt" is now said as "blood clot" or "thrombosis"; "norepi" spelled "no ip" is left out, and norepinephrine is still heard by its other names.
 
 ## Home menu and help
 
@@ -94,7 +94,7 @@ For someone who has never used Pocket (owner, 2026-11-21). None of it ever speak
 
 ## On the device
 
-`python -m voice.device` is the voice session: press the headset button, hear the beep, speak; the answer is spoken. How to run it on the Radxa: [device/RADXA.md](device/RADXA.md#the-voice-session-2026-11-21). On the Radxa it starts by itself at power-up (`pocket.service`, `device/install.sh`): [device/RADXA.md](device/RADXA.md#power-up-and-power-off-2026-11-21).
+`python -m voice.push_to_talk` is the voice session: press the headset button, hear the beep, speak; the answer is spoken. How to run it on the Radxa: [device/RADXA.md](device/RADXA.md#the-voice-session-2026-11-21). On the Radxa it starts by itself at power-up (`pocket.service`, `device/install.sh`): [device/RADXA.md](device/RADXA.md#power-up-and-power-off-2026-11-21).
 
 ## Procedure steps
 

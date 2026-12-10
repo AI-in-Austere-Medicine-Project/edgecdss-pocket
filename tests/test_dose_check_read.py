@@ -78,5 +78,5 @@ def test_no_dose_or_other_signed_text_changed():
 def test_the_grammar_and_dry_runs_name_this_list():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    g = json.loads((root / "grammar" / "vosk_grammar.json").read_text())
+    g = json.loads((root / "voice" / "hearing_list.json").read_text())
     assert g["bank_hash"] == BANK.hash

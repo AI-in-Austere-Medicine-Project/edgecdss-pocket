@@ -1,4 +1,4 @@
-"""The device loop (voice/device.py): push-to-talk, the session, speech out.
+"""The device loop (voice/push_to_talk.py): push-to-talk, the session, speech out.
 
 The mic, button, decoders and speaker are stand-ins: the loop is what is tested. The
 session is the real one, on the signed bank.
@@ -9,7 +9,7 @@ import pathlib
 import pytest
 
 from engine.session import HELP_SPOKEN, START_UP_LINE, boot, jsonl_log
-from voice import device as dev
+from voice import push_to_talk as dev
 from voice import spoken
 from voice import speak
 from voice.speak import out_format, play_device, tone

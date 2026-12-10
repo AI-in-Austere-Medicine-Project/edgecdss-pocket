@@ -5,7 +5,7 @@
   python3 -m tools.dryrun_drugs score MODEL_DIR WAVDIR     -> results/dryrun_drugs.json
 
 Every sayable name of every signed drug (bank name, aliases, medic forms), said alone in
-voices not used to make the spellings. Each is decoded with grammar/vosk_grammar.json,
+voices not used to make the spellings. Each is decoded with voice/hearing_list.json,
 normalised, and handed to a fresh Session; the row records which drug the session then
 holds (or the drugs it asks between). Synthetic speech: a gate before the spoken replay,
 not a measurement of it.
@@ -52,7 +52,7 @@ def jobs(path):
 def score(model_dir, wavdir):
     import vosk
     vosk.SetLogLevel(-1)
-    gpath = ROOT / "grammar" / "vosk_grammar.json"
+    gpath = ROOT / "voice" / "hearing_list.json"
     g = json.loads(gpath.read_text())
     from voice.hear import Hearing
     vocab = build(load_bank(BANK_DIR))

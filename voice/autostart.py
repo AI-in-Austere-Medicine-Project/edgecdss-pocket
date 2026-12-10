@@ -10,7 +10,7 @@ The models load once. Then, for as long as the board has power:
     drop, "Pocket ready." The speaker's own button is push-to-talk (toggle: the JBL).
   - the mic: a USB sound card that can record. None: "No microphone found." through the
     speaker, again on a press, and a check every MIC_RETRY_S until one is plugged in.
-  - then the voice session (voice/device.py), the same session for the whole power-on:
+  - then the voice session (voice/push_to_talk.py), the same session for the whole power-on:
     a drop of the speaker or the mic goes back to waiting for it, and nothing is lost.
 
 A dose is logged (and fsynced, rule 3) before it is spoken. The board keeps no time
@@ -29,8 +29,8 @@ import subprocess
 import time
 
 from engine.session import boot, jsonl_log
-from voice import device as dev
-from voice.grammar import WrongModel, check_model
+from voice import push_to_talk as dev
+from voice.hearing_list import WrongModel, check_model
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 READY = "Pocket ready."

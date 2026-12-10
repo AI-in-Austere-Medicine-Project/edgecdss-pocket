@@ -6,7 +6,7 @@ check as dryrun_drugs.py, for the words that are not drug names.
   python3 -m tools.dryrun_words score MODEL_DIR WAVDIR     -> results/dryrun_words.json
 
 Each route (letters and words), procedure name and command, said alone in the three
-held-out voices, is decoded with grammar/vosk_grammar.json and read by the parser. A clip is
+held-out voices, is decoded with voice/hearing_list.json and read by the parser. A clip is
 heard when the parser reads the word's own meaning (its route, command, procedure or
 class) and nothing more. Synthetic speech: a gate before the medic's own voice, not a
 measurement of it.
@@ -56,7 +56,7 @@ def score(model_dir, wavdir):
     import vosk
     from voice.hear import Hearing
     vosk.SetLogLevel(-1)
-    gpath = ROOT / "grammar" / "vosk_grammar.json"
+    gpath = ROOT / "voice" / "hearing_list.json"
     vocab = build(load_bank(BANK_DIR))
     hearing = Hearing(vosk.Model(str(model_dir)), json.loads(gpath.read_text()), vocab)
     rows = []

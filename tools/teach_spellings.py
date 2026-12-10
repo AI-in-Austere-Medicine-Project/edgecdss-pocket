@@ -16,7 +16,7 @@
      teach takes with the spellings before and after. A new spelling that makes any clip
      heard as another drug is dropped, and the rest scored again.
   4. With --apply: grammar/sounds_like.json gets the kept spellings ("teach_added") and the
-     refusals ("teach_refused"), grammar/vosk_grammar.json is regenerated, and the
+     refusals ("teach_refused"), voice/hearing_list.json is regenerated, and the
      synthetic dry run is scored again; if it hears any drug as another, or fewer, nothing
      is kept. Without --apply nothing in the repo changes.
 
@@ -39,12 +39,12 @@ from engine.bank import BANK_DIR, load_bank
 from grammar.parser import parse
 from grammar.vocabulary import CONTROLS, FILLERS, build, menu_only_words
 from voice import spoken
-from voice.grammar import grammar_words, model_id
+from voice.hearing_list import grammar_words, model_id
 from tools.make_spellings import MAX_WORDS, NOT_A_NAME, keep
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOUNDS_LIKE = ROOT / "grammar" / "sounds_like.json"
-GRAMMAR = ROOT / "grammar" / "vosk_grammar.json"
+GRAMMAR = ROOT / "voice" / "hearing_list.json"
 CLIPS = pathlib.Path.home() / "pocket-web" / "owner-clips"
 GATE = pathlib.Path(os.getenv("POCKET_OWNER_CLIPS", ROOT / "bench-out" / "gate-radxa-usbmic-20261111"))
 MAX_CLIP_S = 15.0           # Pocket's own listening limit
@@ -336,7 +336,7 @@ def _apply(raw, kept, refused, model_dir, print) -> bool:
                          "for each name, owner and contributors, kept when safe; teach_refused says why not")
     SOUNDS_LIKE.write_text(json.dumps(new, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
     spoken._SPELLINGS = None
-    from voice import grammar as vg
+    from voice import hearing_list as vg
     g = vg.generate(model_dir)
     GRAMMAR.write_text(json.dumps(g, indent=1, sort_keys=True) + "\n")
     from tools import dryrun_drugs

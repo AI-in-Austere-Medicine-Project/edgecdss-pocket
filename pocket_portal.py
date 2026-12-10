@@ -18,7 +18,7 @@ from engine import session as _session
 from engine import words as _words
 from grammar import parser as _parser
 from grammar import vocabulary as _vocabulary
-from voice import grammar as _grammar
+from voice import hearing_list as _hearing_list
 from voice import spoken as _spoken
 
 __all__ = ["API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures",
@@ -168,12 +168,12 @@ def dry_run_misses(vocab) -> dict:
 def grammar_file() -> pathlib.Path:
     """The committed Vosk grammar: its bank_hash names the list and its model_sha256 the
     model folder it was made for."""
-    return ROOT / "grammar" / "vosk_grammar.json"
+    return ROOT / "voice" / "hearing_list.json"
 
 
 def model_fingerprint(model_dir) -> str:
     """sha256 over every file of a Vosk model folder, as the grammar's model_sha256."""
-    return _grammar.model_fingerprint(model_dir)
+    return _hearing_list.model_fingerprint(model_dir)
 
 
 def hearing(model, grammar: dict, bank):

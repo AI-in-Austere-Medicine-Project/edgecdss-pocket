@@ -1,4 +1,4 @@
-"""Bank -> Vosk grammar: python3 -m voice.grammar MODEL_DIR [OUT]
+"""Bank -> Vosk grammar: python3 -m voice.hearing_list MODEL_DIR [OUT]
 
 The grammar is every word in the bank's word list that the model's lexicon holds, the
 letters spelled names use, and "[unk]", so speech outside it comes back as "[unk]" and
@@ -101,7 +101,7 @@ def check_model(model_dir, grammar: dict) -> None:
         raise WrongModel(f"{WRONG_MODEL} (no model at {model_dir})")
     want = grammar.get("model_sha256")
     if not want or want != model_fingerprint(model_dir):
-        raise WrongModel(f"{WRONG_MODEL} (grammar/vosk_grammar.json model_sha256 "
+        raise WrongModel(f"{WRONG_MODEL} (voice/hearing_list.json model_sha256 "
                          f"{(want or 'missing')[:12]}, model folder {model_fingerprint(model_dir)[:12]})")
 
 
@@ -133,7 +133,7 @@ def generate(model_dir, bank_dir=None) -> dict:
 
 
 if __name__ == "__main__":
-    out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "grammar" / "vosk_grammar.json"
+    out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "voice" / "hearing_list.json"
     g = generate(sys.argv[1])
     out.write_text(json.dumps(g, indent=1, sort_keys=True) + "\n")
     print(f"{len(g['words'])} words; {len(g['not_in_model'])} bank words not in the model; "

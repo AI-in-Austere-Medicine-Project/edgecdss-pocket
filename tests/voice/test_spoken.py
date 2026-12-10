@@ -10,7 +10,7 @@ from engine.bank import PFC_RETIRED, load_bank
 from grammar.parser import parse
 from grammar.vocabulary import build
 from voice import bench, spoken
-from voice.grammar import grammar_words
+from voice.hearing_list import grammar_words
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BANK = load_bank(PFC_RETIRED, retired_ok=True)
@@ -86,7 +86,7 @@ def test_the_committed_grammar_file_matches_the_bank():
     from engine.bank import BANK_DIR
     ems = load_bank(BANK_DIR)                         # the one drug list (owner, 2026-11-23)
     words = build(ems).words()
-    g = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+    g = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
     assert g["bank_hash"] == ems.hash
     phrases = set(spoken.spellings())
     assert set(g["words"]) - {"[unk]"} <= words | set("abcdefghijklmnopqrstuvwxyz") | phrases
@@ -97,7 +97,7 @@ def test_the_committed_grammar_file_matches_the_bank():
 # ── the spoken replay ─────────────────────────────────────────────────────
 
 def test_the_spoken_replay_is_fifty_phrases_of_whole_cases_the_model_can_hear():
-    g = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+    g = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
     heard = set(g["words"])
     cases = bench.select(CORPUS, heard, 50)
     phrases = [t for c in cases for t in c["turns"]]

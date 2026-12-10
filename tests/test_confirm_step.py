@@ -28,7 +28,7 @@ import wave
 
 import pytest
 
-from voice.grammar import ADOPTED
+from voice.hearing_list import ADOPTED
 
 from engine.session import boot
 from grammar.parser import parse
@@ -39,7 +39,7 @@ from engine.bank import PFC_RETIRED  # the retired PFC set: fixture data (2026-1
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BANK = PFC_RETIRED
 VOCAB = build(load_bank(BANK, retired_ok=True))
-GRAMMAR = json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())
+GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 CLIPS = sorted((ROOT / "tests" / "fixtures" / "clips" / "confirm").glob("*.wav"))
 WORD_CLIPS = [c for c in CLIPS if c.stem.split("__")[1] in ("confirm", "yes", "correct", "affirmative",
                                                            "no", "cancel", "negative", "stop", "wrong")]

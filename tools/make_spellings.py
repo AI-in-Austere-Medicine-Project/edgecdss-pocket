@@ -24,7 +24,7 @@ import wave
 from engine.bank import BANK_DIR, load_bank
 from grammar.vocabulary import CONTROLS, build
 from voice import spoken
-from voice.grammar import grammar_words, model_id
+from voice.hearing_list import grammar_words, model_id
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "grammar" / "sounds_like.json"

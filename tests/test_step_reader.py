@@ -334,7 +334,7 @@ def test_p5_replaces_only_the_surgical_airway_line_for_a_child_under_12(start, p
 # ── hearing the words ───────────────────────────────────────────────────────
 
 def test_the_step_words_are_in_the_grammar():
-    words = set(json.loads((ROOT / "grammar" / "vosk_grammar.json").read_text())["words"])
+    words = set(json.loads((ROOT / "voice" / "hearing_list.json").read_text())["words"])
     for w in ("next", "back", "repeat", "failed", "airway", "r", "s", "i"):
         assert w in words, w
 
