@@ -82,7 +82,7 @@ def test_new_patient_clears_the_conditions(s):
 
 # ── 3. A stated contraindication holds ─────────────────────────────────────
 
-HELD_SUX = "Held. Succinylcholine is contraindicated with {}. Rocuronium is the signed alternative."
+HELD_SUX = "Held. Succinylcholine is contraindicated with {}."   # no alternative named (owner, 2026-12-07)
 
 
 def test_the_owners_example_holds(s):
@@ -111,25 +111,25 @@ def test_a_condition_said_at_the_read_back_holds(s):
     assert s.handle("confirm").say == "Nothing to confirm."
 
 
-def test_a_child_is_held_too_with_the_childs_alternative(s):
+def test_a_child_is_held_too(s):
     turn = s.handle("succinylcholine for rsi child three years fifteen kilos burns")
     assert turn.text == HELD_SUX.format("burns")
 
 
-def test_after_the_hold_the_alternative_doses(s):
+def test_after_the_hold_another_drug_can_be_asked_for(s):
     s.handle(f"{SUX_RSI} burns")
     assert s.handle("rocuronium for rsi").kind == "readback"
     dose = s.handle("confirm")
     assert dose.say.startswith("Rocuronium") and dose.after == []
 
 
-def test_an_alternative_is_named_only_when_this_patient_can_have_it(s):
-    # Lorazepam lists glaucoma; midazolam's seizure entry does not.
+def test_a_hold_names_no_other_drug_even_one_this_patient_could_have(s):
+    # Lorazepam lists glaucoma; midazolam's seizure entry does not (owner, 2026-12-07).
     assert s.handle("lorazepam for seizure iv eighty kilos glaucoma").text == (
-        "Held. Lorazepam is contraindicated with glaucoma. Midazolam is the signed alternative.")
+        "Held. Lorazepam is contraindicated with glaucoma.")
 
 
-def test_an_alternative_contraindicated_too_is_not_named(s):
+def test_a_drug_both_list_holds_the_same_way(s):
     # Both list sleep apnoea.
     assert s.handle("midazolam for seizure iv eighty kilos sleep apnea").text == (
         "Held. Midazolam is contraindicated with sleep apnoea.")
@@ -144,7 +144,7 @@ def test_a_relative_or_qualified_contraindication_does_not_hold(s):
     assert dose.after[0].startswith("Contraindicated: Uncontrolled hypertension is a relative")
 
 
-def test_every_hold_names_only_signed_alternatives():
+def test_every_hold_says_why_and_stops():
     from engine.session import holding_conditions
     from engine.words import say_name
     names = {say_name(d) for d in {e["drug"] for e in BANK.entries}}
@@ -155,15 +155,9 @@ def test_every_hold_names_only_signed_alternatives():
             turn, _ = _walk_to(e, said)
             assert turn.kind == "hold", (key(e), said)
             held += 1
-            alt = turn.say.split(f"contraindicated with {cond}.")[1].strip()
-            if alt.startswith("Signed alternatives: "):
-                alts = alt[len("Signed alternatives: "):-1].split(", ")
-            elif alt:
-                alts = [alt[:-len(" is the signed alternative.")]]
-            else:
-                alts = []
-            assert {a.lower() for a in alts} <= names, alt
-            assert say_name(e["drug"]) not in {a.lower() for a in alts}
+            assert turn.say.endswith(f" is contraindicated with {cond}."), turn.say   # and stops
+            assert not any(re.search(rf"\b{re.escape(n)}\b", turn.say.lower())
+                           for n in names - {say_name(e["drug"])}), turn.say
     assert held > 0
 
 

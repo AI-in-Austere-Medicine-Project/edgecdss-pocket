@@ -201,7 +201,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. *
 | `test_ems_procedures.py` | RSI and failed airway on the EMS list: step text kept, each dose linked or held. | hand | T |
 | `test_ems_set.py` | Every EMS entry signed, the record never claims an item review that did not happen, weight floors, silent entries, vials. | hand | T |
 | `test_ems_reachable.py` | Every signed EMS entry by typed words alone (171 of 178; the 7 that cannot be are named, with why): it reads back as that entry, and the dose spoken and logged is that entry's. | hand | T |
-| `test_ems_cautions.py` | The cautions rulings on the EMS list: nothing follows a dose unless a stated condition is named; no spoken mL without a computed volume; the quote under "why" word for word (less PL/OLMC text); holds name only signed alternatives. | hand | T |
+| `test_ems_cautions.py` | The cautions rulings on the EMS list: nothing follows a dose unless a stated condition is named; no spoken mL without a computed volume; the quote under "why" word for word (less PL/OLMC text); a hold says why it held and stops, naming no other drug (owner, 2026-12-07). | hand | T |
 | `test_ems_vocabulary.py` | The word list on the EMS list: every signed drug and indication can be said, nothing outside it is recognised, no name is guessed, the names you took out are gone. | hand | T |
 | `test_ems_replay.py` | The EMS replay phrases (`ems_replay_corpus.json`) give exactly the expected answers. | hand | T |
 | `test_ems_printed_volume.py` | **The independent dose check:** where the signed formulary row prints a dose and a volume, Pocket's volume equals it (80 entries); where it prints a per-kg dose with a volume cap, Pocket never passes it (24 entries). | hand | T |

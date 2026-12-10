@@ -811,30 +811,13 @@ class Session:
             return self._hold(NO_DOSE_AT_WEIGHT)
         held = holding_conditions(entry[0], patient.conditions)
         if held:
-            return self._contraindicated(entry[0], name, held, years)
+            return self._contraindicated(entry[0], name, held)
         return self._read_back(entry[0], name, cls, own or several > 1, route_said)
 
-    def _contraindicated(self, entry, name, held, years) -> Turn:
-        """A gate, as EdgeCDSS's A12: no read-back, no dose. Names the other signed drugs
-        for the same indication that this patient's conditions do not hold."""
-        base = entry["indication"].split(" — ")[0]
-        alts = []
-        for e in self.bank.entries:
-            if (e["drug"] == entry["drug"] or e["indication_class"] != entry["indication_class"]
-                    or e["indication"].split(" — ")[0] != base
-                    or not contracts.fits_population(e, self.patient.is_child)
-                    or contracts.age_exclusion(e, years) is not None
-                    or holding_conditions(e, self.patient.conditions)):
-                continue
-            alt = words.sentence(words.say_name(e["drug"]))
-            if alt not in alts:
-                alts.append(alt)
-        say = f"Held. {words.sentence(name)} is contraindicated with {_choice(held, ' and ')}."
-        if len(alts) == 1:
-            say += f" {alts[0]} is the signed alternative."
-        elif alts:
-            say += f" Signed alternatives: {', '.join(alts)}."
-        return self._hold(say)
+    def _contraindicated(self, entry, name, held) -> Turn:
+        """A gate, as EdgeCDSS's A12: no read-back, no dose. It says why it held and stops: a
+        hold never names another drug as an alternative (owner ruling, 2026-12-07)."""
+        return self._hold(f"Held. {words.sentence(name)} is contraindicated with {_choice(held, ' and ')}.")
 
     def _read_back(self, entry, name, cls, name_label, route_said) -> Turn:
         self._pending = entry
