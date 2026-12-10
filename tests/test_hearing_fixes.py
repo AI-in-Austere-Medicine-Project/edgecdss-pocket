@@ -15,6 +15,11 @@ kilos", "i'd it eighty", "ip eighty", "i viewed eighty"). The owner's gate clips
 owner's voice and stay out of the repo: POCKET_OWNER_CLIPS (default bench-out/
 gate-radxa-usbmic-20261111); those tests skip without them, and without the Vosk model
 (POCKET_VOSK_MODEL).
+
+Now on the EMS list (2026-12-07): the session checks run on the EMS list, was the retired PFC
+list. The W1 clips are unchanged; the EMS list signs no IV ketamine for agitation, so what
+they are checked against is the hold that names that drug, indication and route, with the
+weight checked on the parse.
 """
 import json
 import os
@@ -25,14 +30,14 @@ import pytest
 
 from voice.hearing_list import ADOPTED
 
-from engine.bank import BANK_DIR, PFC_RETIRED, load_bank
+from engine.bank import BANK_DIR, load_bank
 from engine.session import Session, boot
 from grammar.parser import parse
 from grammar.vocabulary import build
 from voice import spoken
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BANK = load_bank(PFC_RETIRED, retired_ok=True)
+BANK = load_bank(BANK_DIR)
 # The grammar hears the one drug list, the EMS set (owner, 2026-11-23).
 VOCAB = build(load_bank(BANK_DIR))
 GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
@@ -109,7 +114,8 @@ def test_the_w1_clips_parse_as_iv(hearing, clip):
     """Including the clips heard as "i dvt kilos" on the old grammar."""
     heard, text, _ = _heard(hearing, clip)
     assert _routes(text) == ["IV"], heard
-    assert Session(BANK).handle(text, spoken=True).text == "Ketamine, agitation, eye vee, eighty kilos. Confirm?"
+    assert Session(BANK).handle(text, spoken=True).text == "No signed eye vee dose of ketamine for agitation."
+    assert parse(text, VOCAB).weight.value == 80, heard
 
 
 def test_there_are_w1_iv_fixtures_including_the_i_dvt_ones():
@@ -142,7 +148,7 @@ def test_no_spelling_of_an_unsigned_drug_is_in_the_grammar():
     for token, ss in SOUNDS["spellings"].items():
         if not set(token.split()) <= signed_words | set(spoken.SPELLED):
             assert not set(ss) & entries, token
-    assert "ertapenem" not in unsigned        # signed: its spellings stay
+    assert "amiodarone" not in unsigned       # signed: its spellings stay (was ertapenem, PFC)
 
 
 def test_an_unsigned_name_heard_is_not_recognised():
@@ -152,7 +158,7 @@ def test_an_unsigned_name_heard_is_not_recognised():
 
 def test_typed_an_unsigned_drug_still_holds_by_name():
     """The grammar change is for hearing; typed text is read as before (README C2)."""
-    assert boot(PFC_RETIRED, retired_ok=True).handle("magnesium").text == "No signed dose for magnesium."
+    assert boot(BANK_DIR).handle("morphine").text == "No signed dose for morphine."   # was magnesium, signed on EMS
 
 
 # ── 3. cefazolin ────────────────────────────────────────────────────────────
@@ -183,7 +189,7 @@ def test_hearing_either_drug_of_a_pair_asks_x_or_y_first(pair):
     a, b = sorted(pair)
     ask = f"{a.capitalize()} or {b}?"
     for said in pair:
-        s = boot(PFC_RETIRED, retired_ok=True)
+        s = boot(BANK_DIR)
         turn = s.handle(f"{said} eighty kilos", spoken=True)
         assert turn.kind == "ask" and turn.say == ask, (said, turn.text)
         answer = s.handle(said, spoken=True)
@@ -191,17 +197,17 @@ def test_hearing_either_drug_of_a_pair_asks_x_or_y_first(pair):
 
 
 def test_the_pair_is_asked_before_the_read_back():
-    s = boot(PFC_RETIRED, retired_ok=True)
+    s = boot(BANK_DIR)
     turns = [s.handle(p, spoken=True) for p in
              ("epinephrine for anaphylaxis intramuscular eighty kilos", "epinephrine")]
     assert turns[0].say == "Epinephrine or norepinephrine?"
     assert turns[1].kind == "readback"
-    assert turns[1].say.startswith("Epinephrine, anaphylaxis, eye em")
+    assert turns[1].say.startswith("Epinephrine, Anaphylaxis or Respiratory Distress, eye em")
 
 
 def test_a_letter_spelled_im_or_in_asks_im_or_in_first():
     for said in ("i m", "im", "i n", "in"):
-        s = boot(PFC_RETIRED, retired_ok=True)
+        s = boot(BANK_DIR)
         turn = s.handle(f"fentanyl for pain {said} eighty kilos", spoken=True)
         assert turn.say == "Eye em or intranasal?", (said, turn.text)
         answer = s.handle("intranasal", spoken=True)
@@ -209,23 +215,23 @@ def test_a_letter_spelled_im_or_in_asks_im_or_in_first():
 
 
 def test_the_route_answer_may_be_the_letters_again():
-    s = boot(PFC_RETIRED, retired_ok=True)
+    s = boot(BANK_DIR)
     s.handle("fentanyl for pain i n eighty kilos", spoken=True)
-    assert s.handle("i n", spoken=True).say == "Fentanyl, pain, intranasal, eighty kilos. Confirm?"
+    assert s.handle("i n", spoken=True).say == "Fentanyl, Pain management, intranasal, eighty kilos. Confirm?"
 
 
 def test_the_whole_route_words_do_not_ask():
     for said, route in (("intramuscular", "eye em"), ("intranasal", "intranasal")):
-        s = boot(PFC_RETIRED, retired_ok=True)
-        turn = s.handle(f"ketamine for agitation {said} eighty kilos" if route == "eye em"
+        s = boot(BANK_DIR)
+        turn = s.handle(f"ketamine for pain {said} eighty kilos" if route == "eye em"
                         else f"fentanyl for pain {said} eighty kilos", spoken=True)
         assert turn.kind == "readback" and f", {route}," in turn.say, turn.text
 
 
 def test_typed_text_cannot_be_misheard_so_it_does_not_ask():
-    s = boot(PFC_RETIRED, retired_ok=True)
+    s = boot(BANK_DIR)
     assert s.handle("fentanyl for pain in eighty kilos").kind == "readback"
-    s = boot(PFC_RETIRED, retired_ok=True)
+    s = boot(BANK_DIR)
     assert s.handle("epinephrine for anaphylaxis im eighty kilos").kind == "readback"
 
 
@@ -305,7 +311,8 @@ OWNER_SPELLINGS = {"ertapenem": ["attempt then", "or attempt then"],
 @pytest.mark.parametrize("drug,said", [(d, s) for d, ss in OWNER_SPELLINGS.items() for s in ss])
 def test_the_owners_gate_misses_are_spelled_and_parse_as_that_drug_alone(drug, said):
     """All three were signed only in the PFC set, retired 2026-11-23: the spellings stay for
-    the record, out of the grammar; with the retired bank they still parse as that drug."""
+    the record, out of the grammar; they still parse as that drug (on the EMS list, as a
+    name with no signed dose)."""
     assert said in SOUNDS["spellings"][drug]
     assert said not in GRAMMAR["words"]
     p = parse(spoken.normalise(said), build(BANK))

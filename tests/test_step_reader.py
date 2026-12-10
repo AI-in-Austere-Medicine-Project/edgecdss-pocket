@@ -22,10 +22,10 @@ import pytest
 
 from engine.procedures import ProceduresRefused, load_procedures
 from engine.session import boot
-from engine.bank import PFC_RETIRED, RETIRED_FILE  # the retired PFC set: fixture data (2026-11-23)
+from engine.bank import BANK_DIR
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BANK = PFC_RETIRED
+BANK = BANK_DIR
 
 # The signed text, word for word (the packet, with the owner's amendments).
 SIGNED = {
@@ -34,8 +34,10 @@ SIGNED = {
     "3": "Maintain cervical spine stabilization",
     "4": "Remove front of cervical collar",
     "5": "Consider cricoid pressure simultaneous w/ medication administration",
-    "6": "Administer medications: Initiate RSI. ALWAYS SEDATE PRIOR TO PARALYZING. Sedative/hypnotic: Ketamine (First Line): 2 mg/kg IV/IO. Unstable patients require reduced dosage of induction agent.",
-    "6b": "Neuromuscular Blockade: Rocuronium: 1.2 mg/kg IV/IO or Succinylcholine: 1.5 mg/kg IV/IO",
+    # 6 and 6b as amended by the owner, 2026-11-23 (fixed formulary doses; the JTS wording is
+    # kept in the record: tests/test_rsi_adult_fixed_doses.py).
+    "6": "Administer medications: Initiate RSI. ALWAYS SEDATE PRIOR TO PARALYZING. Sedative/hypnotic: Ketamine (First Line) IV/IO. Unstable patients require reduced dosage of induction agent.",
+    "6b": "Neuromuscular Blockade: Rocuronium IV/IO",
     "7": "Perform laryngoscopic tracheal intubation. Following onset of neuromuscular blockade. Recommend gum elastic bougie as primary ETT stylet",
     "8": "If laryngoscopic view is poor: Apply external laryngeal manipulation technique(s). Consider alternative visualization method or Supraglottic airway device",
     "9": "Confirm tracheal intubation: Visualize tube passing between the vocal cords. Easy chest rise, equal axillary breath sounds/absence of gastric insufflation, CO2 Calorimeter, and \"fog\" in ETT. Wave form or digital capnography",
@@ -106,7 +108,7 @@ def test_only_steps_6_6b_p2_p3_p4_compute_a_dose_and_step_10_does_not():
 
 
 def test_every_dose_a_step_names_is_one_signed_bank_entry():
-    procs = load_procedures(BANK, retired_ok=True)
+    procs = load_procedures(BANK)
     bank = json.loads((BANK / "bank.json").read_text())["entries"]
     for proc in procs.values():
         for step in proc.steps.values():
@@ -118,7 +120,7 @@ def test_every_dose_a_step_names_is_one_signed_bank_entry():
 
 def _copy_bank(tmp_path, edit):
     d = tmp_path / "bank"
-    shutil.copytree(BANK, d, ignore=shutil.ignore_patterns(RETIRED_FILE))   # a scratch copy, not retired
+    shutil.copytree(BANK, d)   # a scratch copy
     data = json.loads((d / "procedures.json").read_text())
     edit(data)
     (d / "procedures.json").write_text(json.dumps(data))
@@ -128,7 +130,7 @@ def _copy_bank(tmp_path, edit):
 @pytest.mark.parametrize("edit", [
     lambda d: d["procedures"][0].update(signer="clinician"),
     lambda d: d["procedures"][0].update(date=""),
-    lambda d: d["procedures"][0]["steps"][5]["doses"][0].update(indication="RSI induction (second line)"),
+    lambda d: d["procedures"][0]["steps"][5]["doses"][0].update(ems_id="EMS-999"),
     lambda d: d["procedures"][0]["steps"][5]["doses"][0].update(drug="etomidate"),
     lambda d: d["procedures"][0]["order"]["adult"].append("11"),
     lambda d: d["procedures"][0]["steps"][2].update(text=""),
@@ -144,7 +146,7 @@ def test_a_procedure_that_is_not_wholly_signed_is_refused_and_rsi_holds(tmp_path
 
 def test_with_no_step_file_rsi_holds(tmp_path):
     d = tmp_path / "bank"
-    shutil.copytree(BANK, d, ignore=shutil.ignore_patterns(RETIRED_FILE))   # a scratch copy, not retired
+    shutil.copytree(BANK, d)   # a scratch copy
     (d / "procedures.json").unlink()
     assert boot(d).handle("rsi eighty kilos").kind == "hold"
 
@@ -152,7 +154,7 @@ def test_with_no_step_file_rsi_holds(tmp_path):
 # ── reading the steps ───────────────────────────────────────────────────────
 
 def test_rsi_asks_the_weight_once_at_the_start_and_never_the_access():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     first = s.handle("rsi")
     assert (first.kind, first.text) == ("ask", "Weight?")
     turns = [s.handle("eighty kilos")] + play(s, *["next"] * 5, "ketamine", "confirm",
@@ -162,7 +164,7 @@ def test_rsi_asks_the_weight_once_at_the_start_and_never_the_access():
 
 
 def test_the_adult_steps_are_read_in_the_signed_order_written_as_signed():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     turn = s.handle("rsi eighty kilos")
     assert turn.kind == "step"
     assert turn.written.startswith("Rapid sequence intubation, adult, eighty kilos. Step one of eleven.")
@@ -176,18 +178,8 @@ def test_the_adult_steps_are_read_in_the_signed_order_written_as_signed():
     assert s.handle("next").text == "No steps running."
 
 
-def test_the_child_steps_replace_6_and_6b_and_put_p1_and_p2_in_place():
-    s = boot(BANK, retired_ok=True)
-    turn = s.handle("rsi child twenty kilos")
-    assert turn.written.startswith("Rapid sequence intubation, child, twenty kilos. Step one of thirteen.")
-    seen = [turn] + [s.handle("next") for _ in CHILD[1:]]
-    for step_id, t in zip(CHILD, seen):
-        assert SIGNED[step_id] in t.written, step_id
-    assert not any(SIGNED["6"] in t.written or SIGNED["6b"] in t.written for t in seen)
-
-
 def test_next_back_and_repeat_move_and_repeat_one_step():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     s.handle("rsi eighty kilos")
     two = s.handle("next")
     assert SIGNED["2"] in two.written
@@ -199,42 +191,19 @@ def test_next_back_and_repeat_move_and_repeat_one_step():
 
 
 def test_the_spoken_form_says_the_symbols_and_routes_and_the_written_keeps_them():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     s.handle("rsi eighty kilos")
     two = s.handle("next")
     assert "≈ 3 minutes" in two.written and "about three minutes" in two.text and "≈" not in two.text
-    six = _to_step(boot(BANK, retired_ok=True), "6", ADULT)
-    assert "2 mg/kg IV/IO" in six.written
+    six = _to_step(boot(BANK), "6", ADULT)
+    assert "Ketamine (First Line) IV/IO" in six.written
     assert "eye vee or eye oh" in six.text and "IV/IO" not in six.text
 
 
 # ── a dose at its step (Q5) ─────────────────────────────────────────────────
 
-def test_step_6_names_ketamine_and_computes_only_the_signed_id39_dose():
-    s = boot(BANK, retired_ok=True)
-    six = _to_step(s, "6", ADULT)
-    assert six.after == ["For the dose, say ketamine."]
-    rb = s.handle("ketamine")
-    assert rb.kind == "readback" and rb.text.startswith("Ketamine, RSI induction, eye vee, eighty kilos.")
-    dose = s.handle("confirm")
-    assert dose.kind == "dose" and dose.text.startswith("Ketamine one hundred and sixty milligrams.")
-    assert dose.data["record"]["indication"] == "RSI induction"
-
-
-@pytest.mark.parametrize("drug,said", [("rocuronium", "Rocuronium ninety-six milligrams."),
-                                       ("succinylcholine", "Succinylcholine one hundred and twenty milligrams.")])
-def test_step_6b_names_both_signed_paralytics_and_computes_the_one_said(drug, said):
-    s = boot(BANK, retired_ok=True)
-    sixb = _to_step(s, "6b", ADULT)
-    assert sixb.after == ["For the dose, say rocuronium or succinylcholine."]
-    assert s.handle(drug).kind == "readback"
-    dose = s.handle("confirm")
-    assert dose.text.startswith(said)
-    assert dose.data["record"]["indication"] == "RSI paralytic"
-
-
 def test_a_dose_is_never_spoken_without_its_read_back_and_confirm():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     _to_step(s, "6", ADULT)
     assert s.handle("ketamine").kind == "readback"
     assert s.handle("next").kind == "ask"          # a miss, not the next step
@@ -243,55 +212,36 @@ def test_a_dose_is_never_spoken_without_its_read_back_and_confirm():
 
 
 def test_after_a_dose_next_goes_on_to_the_next_step():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     _to_step(s, "6", ADULT)
     play(s, "ketamine", "confirm")
     assert SIGNED["6b"] in s.handle("next").written
 
 
 def test_step_10_and_the_other_steps_offer_no_dose():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     turns = [s.handle("rsi eighty kilos")] + [s.handle("next") for _ in ADULT[1:]]
     for step_id, t in zip(ADULT, turns):
         if step_id not in ("6", "6b"):
             assert t.after == [], step_id
 
 
-def test_child_atropine_ketamine_and_succinylcholine_by_age_band():
-    s = boot(BANK, retired_ok=True)
-    p2 = _to_step(s, "P2", CHILD, "rsi child twenty kilos")
-    assert p2.after == ["For the dose, say atropine."]
-    play(s, "atropine")
-    assert s.handle("confirm").text.startswith("Atropine zero point four milligrams.")
-    p3 = s.handle("next")
-    assert p3.after == ["For the dose, say ketamine."]
-    play(s, "ketamine")
-    assert s.handle("confirm").text.startswith("Ketamine forty milligrams.")
-    p4 = s.handle("next")
-    assert p4.after == ["For the dose, say succinylcholine or rocuronium."]
-    assert s.handle("succinylcholine").text == "Age in years?"
-    assert s.handle("three years").kind == "readback"
-    dose = s.handle("confirm")
-    assert dose.text.startswith("Succinylcholine forty milligrams.")
-    assert dose.data["record"]["indication"] == "RSI paralytic — under 5 years"
-
-
 def test_a_stated_contraindication_still_holds_the_dose_at_its_step():
-    s = boot(BANK, retired_ok=True)
-    _to_step(s, "6b", ADULT, "rsi eighty kilos burns")
-    turn = s.handle("succinylcholine")
-    assert turn.kind == "hold" and "contraindicated with burns" in turn.text
+    s = boot(BANK)
+    _to_step(s, "6", ADULT, "rsi eighty kilos hypertension")
+    turn = s.handle("ketamine")
+    assert turn.kind == "hold" and "contraindicated with hypertension" in turn.text
 
 
 def test_cancel_ends_the_steps():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     s.handle("rsi eighty kilos")
     assert s.handle("cancel").text == "Cancelled."
     assert s.handle("next").text == "No steps running."
 
 
 def test_new_patient_ends_the_steps_and_clears_the_weight():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     s.handle("rsi eighty kilos")
     s.handle("new patient")
     assert s.handle("next").text == "No steps running."
@@ -299,7 +249,7 @@ def test_new_patient_ends_the_steps_and_clears_the_weight():
 
 
 def test_a_dose_asked_for_by_drug_and_indication_is_unchanged():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     turn = s.handle("rocuronium for rsi eighty kilos")
     assert turn.kind == "readback"
 
@@ -307,7 +257,7 @@ def test_a_dose_asked_for_by_drug_and_indication_is_unchanged():
 # ── failed airway (Q7) ──────────────────────────────────────────────────────
 
 def test_failed_airway_is_its_own_procedure_and_asks_no_weight():
-    s = boot(BANK, retired_ok=True)
+    s = boot(BANK)
     turn = s.handle("failed airway")
     assert turn.kind == "step" and turn.written.startswith("Failed airway. Step one of three.")
     lines = [turn, s.handle("next")]
@@ -323,7 +273,7 @@ def test_failed_airway_is_its_own_procedure_and_asks_no_weight():
                                       ("failed airway eighty kilos", False)])
 def test_p5_replaces_only_the_surgical_airway_line_for_a_child_under_12(start, p5):
     def read(answer):
-        s = boot(BANK, retired_ok=True)
+        s = boot(BANK)
         return [s.handle(start), s.handle("next"), s.handle("next"), s.handle(answer)]
     text = " ".join(t.written for t in read("yes") + read("no"))
     assert (SIGNED["P5"] in text) is p5

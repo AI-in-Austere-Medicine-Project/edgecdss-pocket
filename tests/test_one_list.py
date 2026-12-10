@@ -5,22 +5,19 @@ the file in the repo, unloaded and marked retired with the date. Do not delete s
 
 This replaces the set choice of 2026-11-22 (#32).
 """
-import hashlib
 import json
 import pathlib
+import shutil
 import subprocess
 
 import pytest
 
-from engine.bank import BANK_DIR, PFC_RETIRED, RETIRED_FILE, BankRefused, load_bank
+from engine.bank import BANK_DIR, RETIRED_FILE, BankRefused, load_bank
 from engine.session import START_UP_LINE, boot
 from grammar.vocabulary import CONTROLS
 from voice import spoken
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RETIRED_DRUGS = ["artesunate", "calcium gluconate", "cefazolin", "ceftriaxone", "ertapenem",
-                 "levetiracetam", "lorazepam", "morphine", "moxifloxacin", "phytomenadione",
-                 "propofol", "sodium chloride 3%", "succinylcholine"]
 
 
 def test_pocket_loads_the_ems_set_and_nothing_else():
@@ -55,18 +52,15 @@ def test_a_drug_only_the_retired_set_signed_holds_and_names_no_other_set(name):
     assert t.say in (f"No signed dose for {name}.", "Not recognised."), t.say
 
 
-def test_the_pfc_bank_is_retired_unchanged_and_never_loaded():
-    mark = json.loads((PFC_RETIRED / RETIRED_FILE).read_text())
-    assert mark["date"] == "2026-11-23" and mark["set"] == "PFC" and "Do not delete signed work" in mark["decision"]
-    man = json.loads((PFC_RETIRED / "manifest.json").read_text())
-    for name in ("bank.json", "kit.json"):                     # the signed files, byte for byte
-        assert hashlib.sha256((PFC_RETIRED / name).read_bytes()).hexdigest() == man["sha256"][name]
-    assert man["sha256"]["bank.json"].startswith("934ca9b6")
+def test_a_list_marked_retired_is_refused(tmp_path):
+    """A list with a retired marker is never loaded (the PFC list was retired so, 2026-11-23)."""
+    d = tmp_path / "ems"
+    shutil.copytree(BANK_DIR, d)
+    (d / RETIRED_FILE).write_text(json.dumps({"date": "2026-11-23", "by": "owner"}))
     with pytest.raises(BankRefused, match="retired on 2026-11-23"):
-        load_bank(PFC_RETIRED)
-    assert boot(PFC_RETIRED).refused == "this bank was retired on 2026-11-23"
-    pfc = load_bank(PFC_RETIRED, retired_ok=True)              # the tests' fixture, by name only
-    assert sorted((pfc.signed_drugs | pfc.silent_drugs) - (boot().bank.signed_drugs | boot().bank.silent_drugs)) == RETIRED_DRUGS
+        load_bank(d)
+    assert boot(d).refused == "this bank was retired on 2026-11-23"
+    load_bank(BANK_DIR)                                        # the list itself, unmarked, loads
 
 
 def test_no_code_on_the_device_loads_a_retired_bank():

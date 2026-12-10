@@ -7,7 +7,7 @@ that only a retired PFC drug used is in it, so a retired name cannot pull a soun
 import json
 import pathlib
 
-from engine.bank import BANK_DIR, PFC_RETIRED, load_bank
+from engine.bank import BANK_DIR, load_bank
 from engine.session import boot
 from grammar.vocabulary import MEDIC_NAMES, build
 
@@ -15,6 +15,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 GRAMMAR = json.loads((ROOT / "voice" / "hearing_list.json").read_text())
 EMS = load_bank(BANK_DIR)
 VOCAB = build(EMS)
+# The names and aliases of the drugs only the retired PFC list signed (its bank.json, as
+# it stood at tag pre-v2.0-archive): none is an EMS drug.
+RETIRED_NAMES = ["3% nacl", "3% saline", "3% sodium chloride", "artesunate", "ativan", "calcium gluconate",
+                 "cefazolin", "ceftriaxone", "diprivan", "ertapenem", "hypertonic saline", "keppra",
+                 "levetiracetam", "lorazepam", "morphia", "morphine", "moxifloxacin", "phytomenadione",
+                 "phytonadione", "propofol", "rocephin", "sodium chloride 3%", "succinylcholine", "succs",
+                 "sux", "suxamethonium", "vitamin k", "vitamin k1"]
 
 
 def test_the_vocabulary_is_the_ems_set():
@@ -31,10 +38,7 @@ def test_the_grammar_is_built_from_the_ems_set_and_every_signed_drug_can_be_said
 
 
 def test_no_word_only_a_retired_drug_used_is_in_the_grammar():
-    pfc = load_bank(PFC_RETIRED, retired_ok=True)
-    retired = (pfc.signed_drugs | pfc.silent_drugs) - VOCAB.signed
-    names = {t for e in pfc.entries if e["drug"] in retired for t in [e["drug"], *e["aliases"]]}
-    only = {w for t in names for w in t.lower().replace("-", " ").split()} - VOCAB.words(signed_only=True)
+    only = {w for t in RETIRED_NAMES for w in t.lower().replace("-", " ").split()} - VOCAB.words(signed_only=True)
     assert {"artesunate", "keppra", "levetiracetam", "succinylcholine", "ertapenem"} <= only
     heard = {w for e in GRAMMAR["words"] for w in e.split()}
     assert not only & heard, sorted(only & heard)

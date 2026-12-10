@@ -25,10 +25,10 @@ import pytest
 
 from engine.session import START_UP_LINE, boot, jsonl_log
 from voice import autostart as au
-from engine.bank import PFC_RETIRED  # the retired PFC set: fixture data (2026-11-23)
+from engine.bank import BANK_DIR
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BANK = PFC_RETIRED
+BANK = BANK_DIR
 JBL = "2C:FD:B4:DD:BD:A5"
 MIC = ["arecord", "-q", "-D", "plughw:CARD=Microphone,DEV=0"]
 
@@ -164,7 +164,7 @@ def make(tmp_path, board=None, heard=(), log=None):
     def make_mic(cmd):
         mics.append(Mic(cmd))
         return mics[-1]
-    session = boot(BANK, retired_ok=True, log=log)
+    session = boot(BANK, log=log)
     p = au.Pocket(board, session, Hearing(heard), speaker, tmp_path, make_mic=make_mic,
                   clock=clock, sleep=sleep, say_log=lambda *a, **k: None)
     return p, board, speaker, clock, sleeps, mics
@@ -323,7 +323,7 @@ def test_a_dose_by_voice_on_power_up_is_logged_with_the_boot_id_and_uptime(tmp_p
     clock = Clock()
     board = Board(clock)
     log = au.stamped_log(tmp_path / "doses.jsonl", board)
-    p, board, speaker, clock, _, _ = make(tmp_path, board, heard=["ketamine for agitation i v eighty kilos",
+    p, board, speaker, clock, _, _ = make(tmp_path, board, heard=["ketamine for procedural sedation i v eighty kilos",
                                                                    "confirm"], log=log)
     seq = iter([None, "down", "down", "down", "down"])
 
@@ -340,7 +340,7 @@ def test_a_dose_by_voice_on_power_up_is_logged_with_the_boot_id_and_uptime(tmp_p
     assert [x.get("event") for x in lines] == ["boot", None]
     assert lines[1]["drug"] == "ketamine"
     assert all(x["boot_id"] == "b00t1d" and x["uptime_s"] >= 10 for x in lines)
-    assert any(s.startswith("Ketamine one hundred and sixty milligrams.") for s in speaker.said)
+    assert any(s.startswith("Ketamine one hundred milligrams.") for s in speaker.said)
 
 
 def test_the_dose_log_fsyncs_each_line_and_the_directory_once(tmp_path, monkeypatch):

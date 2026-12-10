@@ -14,10 +14,7 @@ import pathlib
 import pytest
 
 from engine.session import admin_time, boot
-from engine.bank import BANK_DIR, PFC_RETIRED  # the retired PFC set: fixture data (2026-11-23)
-
-BANK = PFC_RETIRED
-PFC = json.loads((BANK / "bank.json").read_text())["entries"]
+from engine.bank import BANK_DIR
 
 
 def _entry(serve=(), quote="", set_="PFC"):
@@ -48,28 +45,20 @@ def test_the_same_time_twice_is_said_once():
     assert admin_time(_entry(["over 10 minutes", "Loading dose over 10 minutes."])) == "Over ten minutes."
 
 
-def test_an_ems_rows_route_cell_counts_and_a_pfc_quote_does_not():
+def test_an_ems_rows_route_cell_counts():
+    """Was ..._and_a_pfc_quote_does_not: its PFC-quote half went with the retired PFC list."""
     assert admin_time(_entry([], "Pain | 0.2mg/kg Max: 0.1mL | IV/IO infusion over 10min", "EMS")) == "Over ten minutes."
     assert admin_time(_entry([], "Over 10 min is the indication | 1 mg | IV", "EMS")) is None   # route cell only
-    ket_im = [e for e in PFC if e["drug"] == "ketamine" and e["route"] == "IM" and "over 1 min" in (e["quote"] or "")]
-    assert ket_im and admin_time(ket_im[0]) is None
-
-
-def test_every_signed_pfc_entry_that_states_a_time_says_it():
-    timed = [e for e in PFC if admin_time(e)]
-    assert len(timed) == 13
-    assert {e["drug"] for e in timed} == {"ketamine", "fentanyl", "ceftriaxone", "tranexamic acid",
-                                          "levetiracetam", "calcium gluconate", "sodium chloride 3%"}
 
 
 def test_the_time_follows_the_dose_and_volume():
-    s = boot(BANK, retired_ok=True)
-    s.handle("tranexamic acid for haemorrhage iv adult")
-    assert s.handle("confirm").say == "Tranexamic acid two grams. Twenty mils of one thousand per ten. Over ten minutes."
-    s = boot(BANK, retired_ok=True)
-    s.handle("ceftriaxone for sepsis iv adult")
-    assert s.handle("confirm").say == ("Ceftriaxone two grams. No signed vial, no volume. "
-                                       "Over ten minutes or over thirty minutes.")
+    s = boot(BANK_DIR)
+    s.handle("calcium chloride for hyperkalemia iv adult")
+    assert s.handle("confirm").say == "Calcium chloride one gram. Ten mils of one gram per ten. Over three minutes."
+    s = boot(BANK_DIR)
+    s.handle("acetaminophen for fever iv adult")
+    assert s.handle("confirm").say == ("Acetaminophen one gram. Milligrams only, no volume. "
+                                       "Over ten minutes.")
 
 
 def test_ems_entries_say_their_time_including_the_owners_four_rulings():

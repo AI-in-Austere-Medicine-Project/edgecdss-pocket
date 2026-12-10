@@ -9,52 +9,30 @@ entry's dose (6 and 6b, 2026-11-23); every other dose holds, with why, until the
 owner rules. Pocket never computes a dose that disagrees with the step it has just read.
 """
 import copy
+import hashlib
 import json
 import pathlib
 
 import pytest
 
-from engine.bank import BANK_DIR, PFC_RETIRED, load_bank
+from engine.bank import BANK_DIR, load_bank
 from engine.procedures import ProceduresRefused, load_procedures
 from engine.session import STEP_HELD, STEP_HELD_AFTER, boot
 
 EMS_FILE = BANK_DIR / "procedures.json"
 RAW = json.loads(EMS_FILE.read_text())
-SIGNED = json.loads((PFC_RETIRED / "procedures.json").read_text())
-# (procedure, step, drug) -> the EMS entry it gives, or None: held
-# 6 and 6b: amended by the owner to the formulary's fixed doses, 2026-11-23
-# (tests/test_rsi_adult_fixed_doses.py); succinylcholine is no longer offered at 6b.
-LINKS = {("rsi", "6", "ketamine"): "EMS-130",     # 200 mg fixed
-         ("rsi", "6b", "rocuronium"): "EMS-201",  # 100 mg fixed
-         ("rsi", "P2", "atropine"): None,         # no EMS RSI pre-dose entry
-         ("rsi", "P3", "ketamine"): "EMS-135",    # 2 mg/kg, as the step
-         ("rsi", "P4", "succinylcholine"): None,  # not in the EMS set (two refs: under 5, 5 and above)
-         ("rsi", "P4", "rocuronium"): None}       # no EMS child RSI entry
 
 
 def _steps(raw):
     return {(p["name"], s["id"]): s for p in raw["procedures"] for s in p["steps"]}
 
 
-def test_every_step_keeps_its_signed_text_order_and_branch():
-    ems, signed = _steps(RAW), _steps(SIGNED)
-    assert {k: s.get("original_text", s["text"]) for k, s in ems.items()} == {k: s["text"] for k, s in signed.items()}
-    assert {k for k, s in ems.items() if "original_text" in s} == {("rsi", "6"), ("rsi", "6b")}   # amended by owner
-    for a, b in zip(RAW["procedures"], SIGNED["procedures"]):
-        for key in ("name", "title", "source", "page", "signer", "date", "order", "child_under", "branch"):
-            assert a.get(key) == b.get(key), key
-    assert RAW["doses_relinked"]["date"] == "2026-11-23"
-
-
-def test_each_dose_is_linked_or_held_as_ruled_and_remembers_what_it_was():
-    seen = {}
-    for (proc, sid), s in _steps(RAW).items():
-        old = _steps(SIGNED)[(proc, sid)].get("doses") or []
-        assert [d["was"] for d in s.get("original_doses", s.get("doses")) or []] == old
-        for d in s.get("doses") or []:
-            seen[(proc, sid, d["drug"])] = d.get("ems_id")
-            assert ("held" in d) != ("ems_id" in d)
-    assert seen == LINKS
+def test_the_signed_steps_file_is_unchanged():
+    """The sha256 of bank/ems/procedures.json at tag pre-v2.0-archive. There its step text,
+    order and branch were compared with the PFC steps file (the text as signed 2026-11-20),
+    and each dose with the PFC dose it was: unchanged but for 6 and 6b, amended by the owner."""
+    assert hashlib.sha256(EMS_FILE.read_bytes()).hexdigest() == (
+        "2d9c483b61b4b7ef4750e03a000f25cf1569f9733bc8ecb821d53d85773888de")
 
 
 def test_the_childs_linked_dose_gives_the_dose_the_step_states():

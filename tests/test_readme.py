@@ -27,8 +27,9 @@ A wearable voice dose assistant. Signed doses only, no language model, no networ
 
 > **Research prototype.** Not validated for clinical use. Not for patient care. Simulated scenarios only. Enter no patient information (PHI).
 
-[Project site](https://ai-in-austere-medicine-project.github.io/pi-cloud-cdss/web/) · [Portal](https://cdss.arcanekg.com) · [Substack](https://aiamp.substack.com)
+[Project site](https://ai-in-austere-medicine-project.github.io/pi-cloud-cdss/web/) · [Portal](https://cdss.arcanekg.com/pocket) · [Substack](https://aiamp.substack.com)
 """
+# The Portal link goes to Pocket's own page, /pocket (owner's edit 01f57ed, 2026-12-07; kept, 2026-12-10).
 
 
 def test_the_readme_opens_with_the_shared_header():

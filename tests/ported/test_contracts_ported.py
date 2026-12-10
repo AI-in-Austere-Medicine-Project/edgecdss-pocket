@@ -2,65 +2,65 @@
 the age and population tests of test_drug_contracts.py, keeping their cases and
 values. Real-entry tests read the exported bank; the rest use the same fixtures.
 EdgeCDSS's dose_range / max_single / min_single are `rule`, `cap.max_single` and
-`floor` here. What was not ported, and why: tests/ported/PORTED.md."""
+`floor` here. What was not ported, and why: tests/ported/PORTED.md.
+
+Now on the EMS list (2026-12-07): each real-entry case is the EMS entry with the same unit
+or property (named by its EMS id), was the retired PFC entry; where the EMS list has no
+entry with the property, the case is a small fixture entry, as the other cases here are."""
 import pathlib
 
 import pytest
 
 from engine import contracts as dc
-from engine.bank import PFC_RETIRED, load_bank
+from engine.bank import BANK_DIR, load_bank
 
-BANK = load_bank(PFC_RETIRED, retired_ok=True)
+BANK = load_bank(BANK_DIR)
 
 
-def entry_for(drug, **match):
+def entry_for(drug, ems_id):
     for e in BANK.entries:
-        if e["drug"] == drug and all(e.get(k) == v for k, v in match.items()):
+        if e["drug"] == drug and e["ems_id"] == ems_id:
             return e
-    raise AssertionError(f"no {drug} entry matching {match}")
+    raise AssertionError(f"no {drug} entry {ems_id}")
 
 
 def test_grams_are_not_milligrams_dextrose():
-    r = dc.resolve_dose(entry_for("dextrose", indication="symptomatic hypoglycaemia",
-                                  population="adult"), 80.0)
+    r = dc.resolve_dose(entry_for("dextrose", "EMS-050"), 80.0)        # hypoglycaemia IV adult 25 g
     assert r["kind"] == dc.MASS
     assert r["dose_mg"] == 25000.0
     assert (r["display_value"], r["display_units"]) == (25.0, "g")
 
 
 def test_grams_are_not_milligrams_calcium():
-    r = dc.resolve_dose(entry_for("calcium gluconate",
-                                  indication="hyperkalaemia — membrane stabilisation",
-                                  population="adult"), 80.0)
+    r = dc.resolve_dose(entry_for("calcium chloride", "EMS-032"), 80.0)   # hyperkalaemia IV adult 1 g
     assert r["dose_mg"] == 1000.0
     assert (r["display_value"], r["display_units"]) == (1.0, "g")
 
 
-def test_micrograms_are_not_milligrams_epinephrine():
-    r = dc.resolve_dose(entry_for("epinephrine", indication="symptomatic bradycardia — push dose",
-                                  population="adult"), 80.0)
-    assert r["dose_mg"] == pytest.approx(0.01)
-    assert (r["display_value"], r["display_units"]) == (10.0, "mcg")
+def test_micrograms_are_not_milligrams_norepinephrine():
+    """Was epinephrine's push dose; the EMS list signs epinephrine in micrograms only as a
+    rate, so this is norepinephrine's push dose, 24-32 mcg (served from the low end)."""
+    r = dc.resolve_dose(entry_for("norepinephrine", "EMS-182"), 80.0)
+    assert r["dose_mg"] == pytest.approx(0.024)
+    assert (r["display_value"], r["display_units"]) == (24.0, "mcg")
 
 
 def test_micrograms_per_kg_fentanyl():
-    r = dc.resolve_dose(entry_for("fentanyl", indication="acute pain / analgesia", route="IN"), 80.0)
+    r = dc.resolve_dose(entry_for("fentanyl", "EMS-103"), 80.0)       # pain IV peds 1 mcg/kg
     assert r["dose_mg"] == pytest.approx(0.08)
     assert (r["display_value"], r["display_units"]) == (80.0, "mcg")
 
 
 def test_grams_per_kg_dextrose_paediatric():
-    r = dc.resolve_dose(entry_for("dextrose", indication="symptomatic hypoglycaemia",
-                                  population="peds"), 20.0)
+    r = dc.resolve_dose(entry_for("dextrose", "EMS-051"), 10.0)       # hypoglycaemia IV peds 1 g/kg
     assert r["dose_mg"] == 10000.0
     assert (r["display_value"], r["display_units"]) == (10.0, "g")
 
 
 def test_milligrams_per_kg_still_work():
-    r = dc.resolve_dose(entry_for("morphine", indication="acute pain / analgesia",
-                                  population="adult", route="IV"), 70.0)
-    assert r["dose_mg"] == 7.0
-    assert (r["display_value"], r["display_units"]) == (7.0, "mg")
+    r = dc.resolve_dose(entry_for("diltiazem", "EMS-053"), 70.0)      # SVT IV adult 0.25 mg/kg
+    assert r["dose_mg"] == 17.5
+    assert (r["display_value"], r["display_units"]) == (17.5, "mg")
 
 
 @pytest.mark.parametrize("units,per_kg", [
@@ -83,8 +83,7 @@ def test_units_contradicting_per_kg_refuse(units, per_kg):
 
 
 def test_a_rate_never_becomes_a_bolus():
-    r = dc.resolve_dose(entry_for("epinephrine", indication="symptomatic bradycardia — infusion",
-                                  population="adult"), 80.0)
+    r = dc.resolve_dose(entry_for("epinephrine", "EMS-075"), 80.0)    # bradycardia IV adult 2-20 mcg/min
     assert r["kind"] == dc.RATE
     assert r["dose_mg"] is None
     assert "not a bolus" in r["reason"]
@@ -96,12 +95,11 @@ def test_a_mcg_per_hour_rate_is_a_rate():
 
 
 def test_a_weight_based_dose_without_a_weight_refuses():
-    assert dc.resolve_dose(entry_for("morphine", indication="acute pain / analgesia",
-                                     population="adult", route="IV"), None)["dose_mg"] is None
+    assert dc.resolve_dose(entry_for("diltiazem", "EMS-053"), None)["dose_mg"] is None
 
 
 def test_an_unusable_max_single_unit_refuses_the_whole_entry():
-    e = dict(entry_for("fentanyl", indication="acute pain / analgesia", route="IN"))
+    e = dict(entry_for("fentanyl", "EMS-092"))                         # pain IN adult
     e["cap"] = {"max_single": {"value": 100.0, "units": "IU", "rule": "x"}, "max_cumulative": None}
     r = dc.resolve_dose(e, 80.0)
     assert r["dose_mg"] is None and "max_single" in r["reason"]
@@ -214,10 +212,15 @@ def test_ruling_2_an_age_band_is_read_from_the_label():
 
 def test_the_population_specific_entry_replaces_the_shared_one():
     """Owner ruling 2026-09-18 (#65): ketamine analgesia serves SMOG's paediatric
-    0.2 mg/kg to children, not NASEMSO's all-ages 0.25 mg/kg."""
+    0.2 mg/kg to children, not NASEMSO's all-ages 0.25 mg/kg.
+
+    The EMS list has no shared adult|peds entry, so the two are fixture entries with the
+    retired PFC entries' drug, indication, route, population and rule."""
     label = "moderate to severe pain / analgesia"
-    shared = entry_for("ketamine", indication=label, population="adult|peds")
-    peds = entry_for("ketamine", indication=label, population="peds", route="IV")
+    shared = {"drug": "ketamine", "indication": label, "route": "IV", "population": "adult|peds",
+              "rule": {"min": 0.25, "max": 0.25, "units": "mg/kg", "per_kg": True}}
+    peds = {"drug": "ketamine", "indication": label, "route": "IV", "population": "peds",
+            "rule": {"min": 0.2, "max": 0.2, "units": "mg/kg", "per_kg": True}}
     assert dc.prefer_population_specific([shared, peds]) == [peds]
 
 

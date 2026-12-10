@@ -1,19 +1,20 @@
 """Routes as they sound (owner's choices, 2026-11-19): IV "eye vee", IM "eye em", IO "eye
 oh", IN "intranasal", PO "pee oh", NEB "nebuliser". No spoken line has a bare route
 abbreviation: not a read-back, question or hold, and not the signed text when it is
-spoken ("why", cautions). The signed text, the bank and the log keep the letters."""
+spoken ("why", cautions). The signed text, the bank and the log keep the letters.
+
+The examples are now on the EMS list (2026-12-07); the retired PFC list is no longer used."""
 import json
 import re
 
 import pytest
 
-from engine import words
-from engine.session import Session, boot
-from test_reachable import BANK, ROOT, key, request
-from grammar.vocabulary import label_tokens, build
-from engine.bank import PFC_RETIRED  # the retired PFC set: fixture data (2026-11-23)
+from engine import indications, words
+from engine.bank import BANK_DIR, load_bank
+from engine.session import Session
+from tests.test_ems_reachable import LOG, UNREACHABLE, fresh, phrases
 
-VOCAB = build(BANK)
+BANK = load_bank(BANK_DIR)
 BARE = re.compile(r"(?<![A-Za-z])(IV|IM|IO|IN|PO|NEB)(?![A-Za-z])")
 CHOSEN = {"IV": "eye vee", "IM": "eye em", "IO": "eye oh", "IN": "intranasal",
           "PO": "pee oh", "NEB": "nebuliser"}
@@ -43,21 +44,32 @@ def test_say_routes(text, said):
     assert words.say_routes(text) == said
 
 
-@pytest.mark.parametrize("e", BANK.entries, ids=key)
-def test_every_signed_entry_spoken_without_bare_routes(e):
-    s = boot(PFC_RETIRED, retired_ok=True)
-    turn = s.handle(request(e))
-    for _ in range(4):
+def _read_back(e):
+    """The session and read-back of e, asked with the typed words of test_ems_reachable;
+    no turn on the way has a bare route."""
+    for first, more, _kg in phrases(e):
+        s = fresh()
+        turn = s.handle(first)
         _no_bare(turn)
-        if turn.kind != "ask" or not turn.say.startswith("Which one"):
-            break
-        turn = s.handle(" ".join(sorted(label_tokens(e["indication"]) & VOCAB.label_words)))
+        if turn.kind == "ask" and turn.say.startswith("Which one"):
+            tell = indications.TELL.get(e["ems_id"])
+            turn = s.handle(tell[1][0] if tell else more)
+            _no_bare(turn)
+        if turn.kind == "readback" and s._pending["ems_id"] == e["ems_id"]:
+            return s, turn
+    raise AssertionError(f"{e['ems_id']} not reached")
+
+
+@pytest.mark.parametrize("e", [e for e in BANK.entries if e["ems_id"] not in UNREACHABLE],
+                         ids=lambda e: e["ems_id"])
+def test_every_signed_entry_spoken_without_bare_routes(e):
+    s, turn = _read_back(e)
     assert turn.kind == "readback", turn.text
     assert CHOSEN[e["route"]] in turn.say, turn.say
     for said in ("why", "repeat", "confirm", "why", "repeat"):
         turn = s.handle(said)
         _no_bare(turn)
-    assert s.records[-1]["route"] in CHOSEN   # the log keeps the letters
+    assert LOG[-1]["route"] in CHOSEN   # the log keeps the letters (the shared session logs to LOG)
 
 
 def test_questions_and_holds_say_routes():
@@ -68,7 +80,7 @@ def test_questions_and_holds_say_routes():
     _no_bare(asked)
     held = Session(BANK)
     held.handle("eighty kilos")
-    turn = held.handle("morphine for pain po")
+    turn = held.handle("ketamine for pain po")
     _no_bare(turn)
     io = Session(BANK).handle("ketamine for agitation io eighty kilos")
     assert "eye oh" in io.say, io.say
@@ -76,15 +88,15 @@ def test_questions_and_holds_say_routes():
 
 def test_confusable_route_question_said_as_routes():
     s = Session(BANK)
-    turn = s.handle("ketamine for pain i n eighty kilos")
+    turn = s.handle("fentanyl for pain i n eighty kilos", spoken=True)   # "IM or IN?"
     _no_bare(turn)
 
 
 def test_signed_text_and_log_keep_the_letters():
-    bank = json.loads((PFC_RETIRED / "bank.json").read_text())
+    bank = json.loads((BANK_DIR / "bank.json").read_text())
     assert any("IV/IO" in c for e in bank["entries"] for c in e["serve_cautions"])
     s = Session(BANK)
-    s.handle("morphine for pain iv eighty kilos")
+    s.handle("fentanyl for pain iv eighty kilos")
     dose = s.handle("confirm")
     assert dose.kind == "dose"
     assert dose.data["record"]["route"] == "IV"
