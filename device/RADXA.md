@@ -1,6 +1,6 @@
 # Radxa Zero: the primary board
 
-The Pi Zero 2 W is below the memory floor ([device/BOARDS.md](BOARDS.md)). These
+The Pi Zero 2 W is below the memory floor (`device/BOARDS.md`, at tag `pre-v2.0-archive`). These
 steps match the Pi's, with the differences called out. **Nothing here has run on a Radxa
 yet.** The image choice is from published reports, and step 5 is the check that decides it.
 
@@ -48,7 +48,7 @@ to spare. Step 8 measures it.
 5. **Headset mic: the gate.** Pair TK-01 (98:D3:31:03:10:42): `bluetoothctl`, then
    `power on`, `scan on`, `pair`, `trust`, `connect`. Then:
    - The repo's bluealsa drop-in adds `hfp-ag` and `hsp-ag`; `device/install.sh` writes it (at first
-     bring-up it was the Pi Zero's `device/pi-zero/setup_voice.sh`, now not maintained).
+     bring-up it was the Pi Zero's `device/pi-zero/setup_voice.sh` (at tag `pre-v2.0-archive`), now not maintained).
      Bring it in early: `git clone` the repo, run the script once (it is safe to run again),
      reconnect the headset.
    - `bluealsa-cli list-pcms` must show `.../dev_98_D3_31_03_10_42/hfpag/source`.
@@ -62,15 +62,15 @@ to spare. Step 8 measures it.
    `andrew` must be in group `input` (`sudo usermod -aG input andrew`, then log in again).
    Hold the button for 2 s, then press it once quickly, while reading the node, to choose
    `--mode hold` or `--mode toggle`.
-7. **Voice.** (First bring-up; `device/install.sh` does this now.) `bash device/pi-zero/setup_voice.sh` created the venv `~/pocket-venv`, installs vosk
+7. **Voice.** (First bring-up; `device/install.sh` does this now.) `bash device/pi-zero/setup_voice.sh` (at tag `pre-v2.0-archive`) created the venv `~/pocket-venv`, installs vosk
    0.3.45, downloads the model with its checksum check, and checks the committed grammar
    against this model and bank. For Piper: `~/pocket-venv/bin/pip install piper-tts`, and
    en_US-lessac-low into `models/piper/` (sha256 of the .onnx:
    `f7d01dde371555732c4c314111ac79672b1a5ce2fc19266ab42178fd8df7f375`).
-8. **Memory.** (First bring-up only; not maintained: `install.sh` puts no swap on the card.) `bash device/pi-zero/memory.sh` added the 512 MB swap file under the image's zram and
+8. **Memory.** (First bring-up only; not maintained: `install.sh` puts no swap on the card.) `bash device/pi-zero/memory.sh` (at tag `pre-v2.0-archive`) added the 512 MB swap file under the image's zram and
    writes pocket.slice. Then
    `~/pocket-venv/bin/python -m tools.memprobe models/vosk-model-small-en-us-0.15 --mic --piper models/piper/en_US-lessac-low.onnx --json bench-out/mem.json`.
-   Record the table in device/BOARDS.md. Pass: at least 100 MB available at every stage and
+   Record the table in device/BOARDS.md (now at tag `pre-v2.0-archive`). Pass: at least 100 MB available at every stage and
    nothing in swap.
 9. **Drug-name gate, then the spoken replay** (as planned on the Pi):
    - `~/pocket-venv/bin/python -m voice.bench models/vosk-model-small-en-us-0.15 --names --mode <m>`:
@@ -240,10 +240,10 @@ What risk remains:
 ## What changes from the Pi
 
 - **Memory.** The memory floor is met on a 1 GB or larger board. The memory controller is
-  normally on (Armbian and Radxa OS do not disable it). `device/pi-zero/memory.sh` (not maintained) then reports
+  normally on (Armbian and Radxa OS do not disable it). `device/pi-zero/memory.sh` (at tag `pre-v2.0-archive`) (not maintained) then reports
   "memory controller delegated", and the pocket.slice ceiling holds. Its defaults (high 260M,
   max 300M, swap 96M) were placeholders sized for the Pi. Set them from step 8
-  (`POCKET_MEMORY_MAX=... bash device/pi-zero/memory.sh`): about 1.5× the measured peak.
+  (`POCKET_MEMORY_MAX=... bash device/pi-zero/memory.sh`, at tag `pre-v2.0-archive`): about 1.5× the measured peak.
 - **Swap.** Armbian sets up zram with `armbian-zram-config`; Radxa OS's setup has not been
   checked. The swap file goes under whichever is there, as on the Pi.
 - **Bluetooth.** The controller is a different chip (AIC8800 or Broadcom, not the Pi's

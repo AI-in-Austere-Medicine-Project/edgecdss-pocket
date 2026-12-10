@@ -2,8 +2,8 @@
 of the work-order log. Change how entries are added so PRs stop colliding there."
 
 Each new entry is its own file, docs/log/<date>-<short-name>.md, so two PRs never edit the same
-lines. The log in docs/WORK_ORDER.md keeps every entry made before 2026-12-05 where it is and
-ends with a line saying where new entries go; nothing is added after that line.
+lines. docs/WORK_ORDER.md ends with a line saying where new entries go; nothing is added after
+that line. The log before v2.0 is at tag pre-v2.0-archive (owner, 2026-12-07).
 """
 import pathlib
 import re

@@ -54,27 +54,18 @@ The only drug content Pocket can speak. Nothing else in the repo holds a dose.
 | `pocket-wifi-up.service` | Runs the Wi-Fi script once. | hand | I, T |
 | `pocket-wifi-up.timer` | Runs the Wi-Fi script every 30 seconds. | hand | I, T |
 | `RADXA.md` | Board notes: which board and image, setup steps, what was measured (memory, hearing on your voice), the voice session, how each word is said, and power-up and power-off. | hand | H |
-| `BOARDS.md` | Boards tried: why the Pi Zero 2 W was dropped and the Radxa chosen. | hand | H |
-
-### `device/pi-zero/`: the dropped Pi Zero 2 W, not maintained (moved here 2026-12-05)
-
-| File | What it does | Made by | Used by |
-|---|---|---|---|
-| `README.md` | Says these scripts are not maintained, why the board was dropped, and that `install.sh` sets up the Radxa. | hand | H |
-| `setup_voice.sh` | Set up hearing on the **Raspberry Pi Zero 2 W**: Vosk, the model and the grammar. Not maintained. | hand | **unused**; T (`test_model_fingerprint.py` still checks it refuses a grammar for another model) |
-| `memory.sh` | A memory guard (swap file and a memory ceiling) for the **Pi Zero 2 W**. Not maintained. | hand | **unused** |
 
 ## `docs/`
 
 | File | What it does | Made by | Used by |
 |---|---|---|---|
-| `WORK_ORDER.md` | ✍ **Your standing rules and owner rules** (including the PL/OLMC rule, 2026-11-23) and the dated log of every ruling and what changed up to 2026-12-05; later entries are in `log/`. | hand | H, T (`test_pl_olmc_ignored.py`, `test_work_order_log.py`) |
-| `ROADMAP.md` | The planned sections of work and how to get involved. | hand | H |
+| `WORK_ORDER.md` | ✍ **Your standing rules and owner rules:** the PL/OLMC rule (2026-11-23) and your bulk-signature rules (2026-11-22), which `bank/ems/manifest.json` names. The log before v2.0 is at tag `pre-v2.0-archive`; entries from v2.0 are in `log/`. | hand | H, T (`test_pl_olmc_ignored.py`, `test_work_order_log.py`) |
+| `ROADMAP.md` | What v2.0 is, what v2.1 adds, the eight sections of work (each linked from its issue, #11–18) and how to get involved. | hand | H |
 | `pocket-board.jpg` | Photo of the board, shown in the README. | hand (photo) | H (README) |
 | `FILE_MAP.md` | This map. | hand | H, T (`test_file_map.py`) |
 | `MISPRINTS.md` | The 20 lines of the formulary that look like misprints (2026-12-06): what each page prints, what Pocket says instead, and the ruling or declared strength that decides it; drip rates on "why". | hand | H |
 | `NEXT_SIGNING.md` | ✍ Changes to the signed list that wait for the next time you sign it for another reason (nothing waiting; "fent" left the list on 2026-12-06). | hand | H, T (`test_next_signing.py`) |
-| `log/*.md` (any number of files) | ✍ **The work-order log from 2026-12-05 on:** one file per ruling or change, named by date, so PRs do not collide. Read in name order after the log in `WORK_ORDER.md`. | hand | H, T (`test_work_order_log.py`) |
+| `log/*.md` (any number of files) | ✍ **The work-order log:** one file per ruling or change, named by date, so PRs do not collide. Read in name order. The entries before v2.0 are at tag `pre-v2.0-archive`. | hand | H, T (`test_work_order_log.py`) |
 
 ### `docs/history/`: records kept, not read by Pocket
 
@@ -154,7 +145,7 @@ Yours: `say_all.py` (listening) and `teach_spellings.py`. The rest are the devel
 | `make_spellings.py` | Finds sound-alike spellings by letting the model hear synthetic clips of each name. | hand | H, T (via `teach_spellings.py`) |
 | `teach_spellings.py` | **Yours.** The spelling step from the teach page, in one command. It reads your clips and contributors' results, keeps the safe spellings, refuses the rest with reasons, and with `--apply` writes `sounds_like.json` and `voice/hearing_list.json`. | hand | H, T |
 | `say_all.py` | **Yours.** Speaks every name Pocket says, numbered, so you can note the ones that sound wrong. | hand | H (on the board), T |
-| `memprobe.py` | Measures the device's memory at each stage of start-up. | hand | H (`device/RADXA.md`, `device/BOARDS.md`) |
+| `memprobe.py` | Measures the device's memory at each stage of start-up. | hand | H (`device/RADXA.md`) |
 | `latency_typed.py` | Times one typed phrase from text in to words out, over the EMS replay. | hand | H |
 
 ## `results/`: hearing results (outputs, not code)
@@ -198,7 +189,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_indications.py` | Every indication offered is one of the drug's signed entries, and every unsigned drug and indication pair holds (the whole list). | hand | T |
 | `test_indication_words.py` | Your words for each signed use (2026-12-06): each accepted word reaches every entry of its use; plurals count; a word fitting two uses asks and never picks; a word signed only for another drug holds and names this drug's uses; the refused words and why; your five rulings on the #55 findings; the questions that tell apart two entries of one use. | hand | T |
 | `test_kit_vial_pinned.py` | An entry pinned to a vial says milligrams only. | hand | T |
-| `test_model_fingerprint.py` | The Vosk model's fingerprint covers every file in its folder; the board's start-up, install.sh and the Pi Zero's setup_voice.sh refuse a grammar made for another model: "Hearing is for another model." | hand | T |
+| `test_model_fingerprint.py` | The Vosk model's fingerprint covers every file in its folder; the board's start-up and install.sh refuse a grammar made for another model: "Hearing is for another model." | hand | T |
 | `test_one_list.py` | One drug list: no set switching, a list marked retired refused, and the retired PFC list gone from main. | hand | T |
 | `test_pl_olmc_ignored.py` | Provider levels and OLMC are never said or used to hold a dose. | hand | T |
 | `test_pronunciations.py` | Your 46 signed pronunciations: each read by you, the sounds-like column made from the phones, an unread line refused; the build's inputs pinned and its graph keeps the closed list. | hand | T |
@@ -271,7 +262,7 @@ Take "ketamine for RSI, IV, eighty kilos" on the board.
 Redone 2026-12-05. Each item says which clean-up PR fixes it: **A** (checks for the list in use), **B** (dead code), **C** (one interface for the portal), **layout** (the folder proposal, which moves nothing until you approve it), or **keep** (it stays, with the reason).
 
 **Dead**
-1. `device/setup_voice.sh` and `device/memory.sh` are for the Raspberry Pi Zero 2 W, which was dropped. Only the board notes and one test (`test_model_fingerprint.py` checks `setup_voice.sh` refuses a wrong model) still name them. **Done in B:** moved to `device/pi-zero/`, marked "not maintained" (a note in each and a README); not deleted. The board notes and the test point at the new place.
+1. `device/setup_voice.sh` and `device/memory.sh` are for the Raspberry Pi Zero 2 W, which was dropped. Only the board notes and one test (`test_model_fingerprint.py` checks `setup_voice.sh` refuses a wrong model) still name them. **Done in B:** moved to `device/pi-zero/`, marked "not maintained" (a note in each and a README); not deleted. The board notes and the test point at the new place. **Removed in the v2.0 clean-up, PR C (2026-12-07):** `device/pi-zero/` and `device/BOARDS.md` are kept at tag `pre-v2.0-archive`.
 2. `memory.sh` says "A later pocket.service sets Slice=pocket.slice"; `pocket.service` does not. **Done in B:** the line is gone and the note says so.
 3. Two-list leftovers in live code, `engine/session.py`: the set names and `set_name` ("PFC set", "EMS set"), the "P F C" and "E M S" menu letters, and a PFC-only ketamine dilution rule. Only one list loads. **Done in B:** gone. The boot log still records the set, now read from the list's own manifest ("EMS set"; the retired PFC files name none). The README's "say E M S set" line went too.
 4. The bench test-list switch in `engine/bank.py` (`POCKET_TEST`, the "EMS-TEST" set and its file names). No test list ships; only `test_test_bank.py` builds one to exercise the switch. **Done in B:** both removed. Anything marked test is still refused (`test_no_test_mode.py`). The portal calls `load_bank(d, test=False)` and reads `bank.test`; it changes with the portal PR after C, and must not be pinned to a Pocket commit after B before then.
