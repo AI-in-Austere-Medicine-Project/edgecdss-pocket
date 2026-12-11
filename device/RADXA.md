@@ -1,8 +1,8 @@
 # Radxa Zero: the primary board
 
-The Pi Zero 2 W is below the memory floor (`device/BOARDS.md`, at tag `pre-v2.0-archive`). These
-steps match the Pi's, with the differences called out. **Nothing here has run on a Radxa
-yet.** The image choice is from published reports, and step 5 is the check that decides it.
+Pocket runs on a Radxa ZERO 3W with Radxa OS (measured below, from 2026-11-11). The Pi Zero 2 W
+was below the memory floor; its notes and scripts are kept at tag `pre-v2.0-archive`, not on main.
+The image choices for the other boards are from published reports and have not been run.
 
 ## Which board, which image
 
@@ -25,7 +25,7 @@ to the console (step 2) so the desktop and its PipeWire don't hold memory or the
 
 RAM: the floor is Vosk, Piper and the engine (about 300 MB together on the Pi) with at
 least 100 MB free. Every Radxa Zero variant has 1 GB or more, which clears it with room
-to spare. Step 8 measures it.
+to spare. Step 7 measures it.
 
 ## Steps
 
@@ -41,16 +41,31 @@ to spare. Step 8 measures it.
    to `~/.ssh/authorized_keys`. Make the journal persistent so a failure leaves a log:
    `sudo mkdir -p /var/log/journal && sudo systemctl restart systemd-journald`. On the Pi it
    was volatile, and the crash's log was lost.
-4. **Bluetooth up.** `sudo apt install bluez bluez-alsa-utils alsa-utils sox git python3-venv`.
-   - Armbian on an AIC8800: if `bluetoothctl list` shows no controller, check `rfkill list`
-     (one report found it soft-blocked after first boot: `sudo rfkill unblock bluetooth`).
+4. **Install.** One command, which needs the network and sudo while it runs and is safe to run
+   again (see "Power-up and power-off" below):
+
+       git clone https://github.com/AI-in-Austere-Medicine-Project/edgecdss-pocket ~/edgecdss-pocket \
+         && bash ~/edgecdss-pocket/device/install.sh --speaker MAC
+
+   `device/install.sh`:
+   - installs the packages and builds bluez-alsa 4.3.1 from source with mSBC and `bluealsa-cli`
+     (Debian 12's 4.0.0 has neither), then writes the bluealsa drop-in (`hfp-ag`, no `hsp-ag`)
+     and ALSA's speex resampler;
+   - adds the user to `audio`, `bluetooth` and `input`;
+   - makes the venv `~/pocket-venv` (vosk 0.3.45, piper-tts 1.8.0), downloads the hearing model
+     named in `model/adopted.json` and the Piper voice en_US-lessac-low, each checked by sha256,
+     and checks `voice/hearing_list.json` against that model and the bank;
+   - pairs and trusts the speaker;
+   - sets the board up for a power cut at any time, starts the Wi-Fi keeper, and starts
+     `pocket.service`.
+
+   If Bluetooth shows no controller (`bluetoothctl list`):
+   - Armbian on an AIC8800: check `rfkill list` (one report found it soft-blocked after first
+     boot: `sudo rfkill unblock bluetooth`).
    - Radxa OS: the image brings the controller up itself.
-5. **Headset mic: the gate.** Pair TK-01 (98:D3:31:03:10:42): `bluetoothctl`, then
-   `power on`, `scan on`, `pair`, `trust`, `connect`. Then:
-   - The repo's bluealsa drop-in adds `hfp-ag` and `hsp-ag`; `device/install.sh` writes it (at first
-     bring-up it was the Pi Zero's `device/pi-zero/setup_voice.sh` (at tag `pre-v2.0-archive`), now not maintained).
-     Bring it in early: `git clone` the repo, run the script once (it is safe to run again),
-     reconnect the headset.
+5. **Headset mic.** Bluetooth mic input is parked (owner, 2026-11-21); Pocket uses a USB mic. To
+   test a headset: pair it (`bluetoothctl`, then `power on`, `scan on`, `pair`, `trust`,
+   `connect`; TK-01 is 98:D3:31:03:10:42). Then:
    - `bluealsa-cli list-pcms` must show `.../dev_98_D3_31_03_10_42/hfpag/source`.
    - Record five seconds and play them back:
      `arecord -D bluealsa:DEV=98:D3:31:03:10:42,PROFILE=sco -f S16_LE -r 16000 -c 1 -d 5 /tmp/t.wav`,
@@ -58,24 +73,19 @@ to spare. Step 8 measures it.
      image or controller lacks wide-band speech: record it as a finding.
    - If PipeWire is running (desktop image), it and bluealsa fight over the headset. Keep
      bluealsa: `systemctl --user mask --now wireplumber pipewire pipewire-pulse`.
-6. **Button.** `grep -A4 AVRCP /proc/bus/input/devices` shows the headset's event node.
-   `andrew` must be in group `input` (`sudo usermod -aG input andrew`, then log in again).
-   Hold the button for 2 s, then press it once quickly, while reading the node, to choose
-   `--mode hold` or `--mode toggle`.
-7. **Voice.** (First bring-up; `device/install.sh` does this now.) `bash device/pi-zero/setup_voice.sh` (at tag `pre-v2.0-archive`) created the venv `~/pocket-venv`, installs vosk
-   0.3.45, downloads the model with its checksum check, and checks the committed grammar
-   against this model and bank. For Piper: `~/pocket-venv/bin/pip install piper-tts`, and
-   en_US-lessac-low into `models/piper/` (sha256 of the .onnx:
-   `f7d01dde371555732c4c314111ac79672b1a5ce2fc19266ab42178fd8df7f375`).
-8. **Memory.** (First bring-up only; not maintained: `install.sh` puts no swap on the card.) `bash device/pi-zero/memory.sh` (at tag `pre-v2.0-archive`) added the 512 MB swap file under the image's zram and
-   writes pocket.slice. Then
-   `~/pocket-venv/bin/python -m tools.memprobe models/vosk-model-small-en-us-0.15 --mic --piper models/piper/en_US-lessac-low.onnx --json bench-out/mem.json`.
-   Record the table in device/BOARDS.md (now at tag `pre-v2.0-archive`). Pass: at least 100 MB available at every stage and
-   nothing in swap.
-9. **Drug-name gate, then the spoken replay** (as planned on the Pi):
-   - `~/pocket-venv/bin/python -m voice.bench models/vosk-model-small-en-us-0.15 --names --mode <m>`:
+6. **Button.** `grep -A4 AVRCP /proc/bus/input/devices` shows the headset's event node. Log in
+   again after step 4, so the `input` group applies. Hold the button for 2 s, then press it once
+   quickly, while reading the node, to choose `--mode hold` or `--mode toggle`.
+7. **Memory.** Stop Pocket first (`sudo systemctl stop pocket`), then, with `MODEL` the `name`
+   in `model/adopted.json`:
+   `~/pocket-venv/bin/python -m tools.memprobe models/$MODEL --mic --piper models/piper/en_US-lessac-low.onnx --json bench-out/mem.json`.
+   Pass: at least 100 MB available at every stage and nothing in swap. Record the table below.
+   There is no swap file and no memory ceiling: `install.sh` puts no swap on the card.
+8. **Drug-name gate, then the spoken replay:**
+   - `~/pocket-venv/bin/python -m voice.bench models/$MODEL --names --mode <m>`:
      the owner says the 25 names and 6 medic forms, and each must be heard as its drug.
    - Then the replay without `--names`: 50 phrases, WER and release-to-parse latency.
+   - `sudo systemctl start pocket` afterwards.
 
 ## Measured on the ZERO 3W (2026-11-11)
 
@@ -123,7 +133,7 @@ is held, and its other buttons send nothing: `--mode toggle` with the JBL.
 
 **Memory** (`memprobe --mic` with the USB mic, console boot): peak 329 MB (Piper spoke),
 7132 MB available at the lowest, nothing in swap; Vosk finish 122 ms after release, 8 s of
-audio decoded in 3.3 s, Piper says the dose sentence in 1.86 s. `memory.sh` run with
+audio decoded in 3.3 s, Piper says the dose sentence in 1.86 s. `memory.sh` (the Pi Zero script, now at tag `pre-v2.0-archive`) run with
 `POCKET_MEMORY_HIGH=450M POCKET_MEMORY_MAX=500M` (about 1.5x the peak); the memory
 controller is delegated and the swap file sits under zram (3.8 GB, priority 100).
 
@@ -239,13 +249,11 @@ What risk remains:
 
 ## What changes from the Pi
 
-- **Memory.** The memory floor is met on a 1 GB or larger board. The memory controller is
-  normally on (Armbian and Radxa OS do not disable it). `device/pi-zero/memory.sh` (at tag `pre-v2.0-archive`) (not maintained) then reports
-  "memory controller delegated", and the pocket.slice ceiling holds. Its defaults (high 260M,
-  max 300M, swap 96M) were placeholders sized for the Pi. Set them from step 8
-  (`POCKET_MEMORY_MAX=... bash device/pi-zero/memory.sh`, at tag `pre-v2.0-archive`): about 1.5× the measured peak.
-- **Swap.** Armbian sets up zram with `armbian-zram-config`; Radxa OS's setup has not been
-  checked. The swap file goes under whichever is there, as on the Pi.
+- **Memory.** The memory floor is met on a 1 GB or larger board: the ZERO 3W's peak was 329 MB
+  of 8 GB. Pocket sets no memory ceiling.
+- **Swap.** None on the card: `install.sh` comments any swap out of `/etc/fstab`, so that power
+  can be cut at any time. zram, which is in RAM, is left as the image sets it up (Armbian's
+  `armbian-zram-config`; Radxa OS had 3.8 GB).
 - **Bluetooth.** The controller is a different chip (AIC8800 or Broadcom, not the Pi's
   CYW43436). Bring-up is image-specific (step 4), and wide-band speech (mSBC) must be
   rechecked (step 5).
@@ -256,8 +264,8 @@ What risk remains:
   vosk 0.3.45 and piper-tts have aarch64 wheels for both. The engine needs nothing newer
   than 3.11. Run the tests on the board once:
   `~/pocket-venv/bin/pip install pytest && ~/pocket-venv/bin/python -m pytest -q`.
-- **Unchanged.** The model, grammar, spellings, bank, engine, bench and setup scripts. The
-  committed grammar is checked against the model's own `am/final.mdl` hash, so it is valid
+- **Unchanged.** The model, hearing list, spellings, bank, engine and bench. The
+  committed hearing list is checked against the model's files (`model_sha256`), so it is valid
   on any board running the same model.
 
 ## Sources
