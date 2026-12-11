@@ -1,6 +1,6 @@
 # What was ported from EdgeCDSS, and what was not
 
-Source: EdgeCDSS `server/` at the commit named in the retired PFC list's manifest (`bank/retired/pfc/manifest.json`, kept at tag `pre-v2.0-archive`). The README said "same tests"; this is how far that goes.
+Source: EdgeCDSS `server/` at commit `0b0af9b` (2026-11-04), the commit the retired PFC list was exported from. That list and its manifest are kept at tag `pre-v2.0-archive`, not on main. The README said "same tests"; this is how far that goes.
 
 **On the EMS list (2026-12-07).** The ported tests now run on the EMS list, not the retired PFC list. A case that used a PFC entry uses the EMS entry with the same unit or rule; the values in a few cases changed with it (mg/kg is diltiazem 0.25 mg/kg, 17.5 mg at 70 kg; micrograms is norepinephrine's 24 mcg push dose). Where no EMS entry has the property (the population-specific entry, the age floor of #65), the case runs on synthetic copies of entries, marked so in the test.
 
