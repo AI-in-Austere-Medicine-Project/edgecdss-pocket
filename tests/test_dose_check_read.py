@@ -25,6 +25,8 @@ NOTE = ("dose-check packet, read against the page by the owner, 2026-12-06: the 
 # Everything in the list except each entry's review, review_note and the "fent" alias, as
 # signed on 2026-11-22 (Pocket main 0013df3).
 UNCHANGED = "938c9cbdcff784eeb7a22036ffcc6ae01b7e7a7a56d41db05a2e6b2820b7f01f"
+# The label before v2.0; the v2.0 label changed nothing else (tests/test_list_label.py, 2026-12-11).
+OLD_LABEL = "1.5.0+2026-11-22.ems-signed"
 
 
 def test_the_seventeen_are_individually_read():
@@ -70,7 +72,7 @@ def test_no_dose_or_other_signed_text_changed():
         e["aliases"] = [a for a in e.get("aliases") or [] if a != "fent"]
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],
-                      b["unsigned_left_out"], b["bank_version"], b["set"], b["notice"]],
+                      b["unsigned_left_out"], OLD_LABEL, b["set"], b["notice"]],
                       sort_keys=True, ensure_ascii=False)
     assert hashlib.sha256(blob.encode()).hexdigest() == UNCHANGED
 

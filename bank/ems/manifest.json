@@ -1,5 +1,5 @@
 {
- "bank_version": "1.5.0+2026-11-22.ems-signed",
+ "bank_version": "2.0.0+2026-12-11.ems-signed",
  "converted_by": "EdgeCDSS export_pocket_bank.py (EMS set, 2026-11-15); signed in Pocket",
  "counts": {
   "bulk_signed": 137,
@@ -17,7 +17,7 @@
  "notice": "Research prototype, not for patient care.",
  "set": "EMS",
  "sha256": {
-  "bank.json": "6b5cb599766398face646d95a8d95df3b9e3cd2518dcc3da501c104668be4682",
+  "bank.json": "f0e2ea05a7090b0321b7d6c7c210a1a4fc76dcec935cc1954b8115e339984bd9",
   "kit.json": "dc2ba5a1885784334e9f4c11eca7369cea0d44e45dc535bb372ce570b6b28aff"
  },
  "signature": {

@@ -19,10 +19,10 @@ def test_the_label_left_the_fingerprints_alone():
     """The label changed no fingerprint. The bank's moved once since, with the dose-check
     signing of 2026-12-06 (tests/test_dose_check_read.py), then with the dose rulings of the same day
     (tests/test_dose_rulings_read.py), EMS-004's adult-dose cap (tests/test_adult_dose_cap.py) and
-    the child caps (tests/test_child_cap.py);
+    the child caps (tests/test_child_cap.py), and with the v2.0 label (tests/test_list_label.py);
     the kit's has not."""
     for name in ("bank.json", "kit.json"):
         assert hashlib.sha256((BANK_DIR / name).read_bytes()).hexdigest() == MANIFEST["sha256"][name]
     assert MANIFEST["sha256"] == {
-        "bank.json": "6b5cb599766398face646d95a8d95df3b9e3cd2518dcc3da501c104668be4682",   # 2026-12-06, child caps
+        "bank.json": "f0e2ea05a7090b0321b7d6c7c210a1a4fc76dcec935cc1954b8115e339984bd9",   # 2026-12-11, the v2.0 label
         "kit.json": "dc2ba5a1885784334e9f4c11eca7369cea0d44e45dc535bb372ce570b6b28aff"}

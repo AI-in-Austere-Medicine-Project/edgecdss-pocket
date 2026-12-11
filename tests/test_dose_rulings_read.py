@@ -51,6 +51,8 @@ RULED = {
 }
 # Everything in the list except review, review_note, disagreement and ruling of the seven
 # ruled entries, as on main 6630c1a: the hash below.
+# The label before v2.0; the v2.0 label changed nothing else (tests/test_list_label.py, 2026-12-11).
+OLD_LABEL = "1.5.0+2026-11-22.ems-signed"
 
 
 def test_each_ruled_entry_is_individually_read():
@@ -89,7 +91,7 @@ def _rest() -> str:
                 e.pop("ruling", None)
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],
-                      b["unsigned_left_out"], b["bank_version"], b["set"], b["notice"]],
+                      b["unsigned_left_out"], OLD_LABEL, b["set"], b["notice"]],
                       sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode()).hexdigest()
 
