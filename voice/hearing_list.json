@@ -1,6 +1,6 @@
 {
- "bank_hash": "6b5cb599766398face646d95a8d95df3b9e3cd2518dcc3da501c104668be4682",
- "bank_version": "1.5.0+2026-11-22.ems-signed",
+ "bank_hash": "f0e2ea05a7090b0321b7d6c7c210a1a4fc76dcec935cc1954b8115e339984bd9",
+ "bank_version": "2.0.0+2026-12-11.ems-signed",
  "base_words": [
   "[unk]",
   "a",
