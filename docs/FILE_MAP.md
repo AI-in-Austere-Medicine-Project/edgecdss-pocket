@@ -174,6 +174,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_cautions.py` | Dose first; a caution is said only when it names a condition you stated, and the rest go to "why". | hand | T |
 | `test_confirm_step.py` | The confirm step: "why" and "repeat" at the read-back, two misses cancel, the 30-second expiry, the cancel words. Uses the confirm clips. | hand | T |
 | `test_declared_strengths.py` | Your declared standard strengths give volumes; tablets stay milligrams only. | hand | T |
+| `test_device_docs.py` | `device/RADXA.md`'s steps and `tests/ported/PORTED.md` name only files, modules and the hearing model that are on main; nothing that left for tag `pre-v2.0-archive` (clean-up 2.3, 2.4). | hand | T |
 | `test_push_to_talk.py` | The push-to-talk loop, with a stand-in mic, button and speaker. | hand | T |
 | `test_ems_procedures.py` | RSI and failed airway on the EMS list: step text kept, each dose linked or held. | hand | T |
 | `test_ems_set.py` | Every EMS entry signed, the record never claims an item review that did not happen, weight floors, silent entries, vials. | hand | T |
