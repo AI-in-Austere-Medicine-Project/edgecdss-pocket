@@ -195,6 +195,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_pl_olmc_ignored.py` | Provider levels and OLMC are never said or used to hold a dose. | hand | T |
 | `test_pronunciations.py` | Your 46 signed pronunciations: each read by you, the sounds-like column made from the phones, an unread line refused; the build's inputs pinned and its graph keeps the closed list. | hand | T |
 | `test_readme.py` | The README's worked example is the engine's own output, word for word. Also: the README opens with the shared project header (was `test_readme_header.py`). | hand | T |
+| `test_readme_v2.py` | The v2.0 README: every count it states is read from the list (drugs, entries said, signed one by one or in bulk, silent, words heard), and no outdated line from clean-up 2b comes back. | hand | T |
 | `test_rounding_labels.py` | Volumes rounded by band; strengths said as the label reads ("five hundred per ten"). Also: under 0.5 mL, the nearest 0.01 mL and "Use a one mil syringe."; no dilution (was `test_one_mil_syringe.py`). | hand | T |
 | `test_rsi_adult_fixed_doses.py` | RSI 6 and 6b: ketamine 200 mg, rocuronium 100 mg, no succinylcholine, original text kept. | hand | T |
 | `test_rsi_child_holds.py` | RSI holds whole for a child, by age, weight or "child". | hand | T |
