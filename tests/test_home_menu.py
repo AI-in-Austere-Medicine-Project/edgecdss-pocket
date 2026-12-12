@@ -323,17 +323,16 @@ def test_5_there_is_a_piper_and_three_kokoro_takes_of_every_new_phrase():
     assert len(CLIPS) == 4 * len(NEW_PHRASES)
 
 
-# FINDING 2026-12-07, found when this test moved to the EMS list: the hearing list (EMS since
-# 2026-11-23) hears this clip as "list drugs asa", and on the EMS list "asa" is aspirin, so the
-# device answers "One command at a time." (no dose) where the PFC word list read no drug. The
-# owner rules on it in its own PR; strict, so it fails here once it is fixed.
-HEARD_AS_A_DRUG = {"kokoro__list_drugs__bf_lily"}
-
-
+# FINDING 2026-12-07, found when this test moved to the EMS list: the hearing list heard this
+# clip as "list drugs asa", and on the EMS list "asa" is aspirin, so the device answered "One
+# command at a time." Step 6a: "asa" leaves the hearing list (typed, it is still aspirin).
 def _clips():
-    return [pytest.param(c, marks=pytest.mark.xfail(strict=True, reason="heard as 'list drugs asa', "
-                                                    "and asa is aspirin on the EMS list (finding 2026-12-07)"))
-            if c.stem in HEARD_AS_A_DRUG else c for c in CLIPS]
+    return list(CLIPS)
+
+
+def test_asa_is_not_in_the_hearing_list_but_typed_it_is_still_aspirin():
+    assert "asa" not in GRAMMAR["words"] and "asa" not in GRAMMAR["base_words"]
+    assert parse("asa", VOCAB).drugs == ["aspirin"]
 
 
 @pytest.mark.parametrize("clip", _clips(), ids=lambda c: c.stem)

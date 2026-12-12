@@ -135,25 +135,10 @@ def test_a_relative_or_qualified_contraindication_does_not_hold(s):
 
 # ── the condition words ────────────────────────────────────────────────────
 
-# Read as conditions, but no signed EMS contraindication or caution names them.
-NAMES_NO_EMS_LINE = {
-    "altered", "altered mental status", "aneurysm", "aortic aneurysm", "aortic dissection", "asthma",
-    "asthmatic", "blood clot", "brain tumor", "brain tumour", "burn", "burns", "cephalosporin allergy",
-    "crush", "crush injury", "delirium tremens", "denervation", "diabetic coma", "digoxin toxicity",
-    "dvt", "egg allergy", "elderly", "enlarged prostate", "eye injury", "head injury", "head trauma",
-    "high potassium", "hypercalcaemia", "hypercalcemia", "hyperglycaemia", "hyperglycemia",
-    "hyperkalaemic", "hyperkalemic", "hypokalaemia", "hypokalemia", "hypothermia", "hypothermic",
-    "hypoxia", "hypoxic", "i c p", "icp", "ileus", "in labor", "in labour", "intracranial bleed",
-    "intubated", "m a o i", "maoi", "on digoxin", "peanut allergy", "penicillin allergy",
-    "pyloric stenosis", "raised icp", "sarcoidosis", "sleep apnea", "sleep apnoea", "soy allergy",
-    "spinal cord injury", "spinal injury", "subarachnoid haemorrhage", "subarachnoid hemorrhage",
-    "thrombosis", "unable to swallow",
-}
-_NO_LINE = pytest.mark.xfail(strict=True, reason="names no line on the EMS list (finding 2026-12-07; fixed in its own PR)")
-
-
-@pytest.mark.parametrize("term", [pytest.param(t, marks=_NO_LINE) if t in NAMES_NO_EMS_LINE else t
-                                  for t in sorted(CONDITIONS)])
+# Step 6a (owner, the removals sign-off of 2026-12-06): the 63 condition words left over from
+# the PFC list, which no signed EMS contraindication or served caution names, are gone, so
+# every condition word Pocket reads names a signed line.
+@pytest.mark.parametrize("term", sorted(CONDITIONS))
 def test_every_condition_word_names_at_least_one_signed_line(term):
     pattern = re.compile(CONDITION_PATTERNS[CONDITIONS[term]], re.I)
     lines = [t for e in BANK.entries for t in e["contraindications"] + e["serve_cautions"]]
