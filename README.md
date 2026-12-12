@@ -71,6 +71,7 @@ Hardware and set-up: [device/RADXA.md](device/RADXA.md). What each file does: [d
 - Tablets are said in milligrams only. Pocket does not dilute.
 - An entry that names its own vial is said in milligrams only, with no volume, until Pocket reads the entry's vial.
 - RSI holds for a child: the formulary has no child paralytic.
+- Pocket understands nine stated conditions, and any other condition word stops the request ("Not recognised."). "A fib" is not yet heard.
 - No field evaluation yet.
 
 ## What is next: v2.1

@@ -1,0 +1,1 @@
+- 2026-12-12 (owner, v2.0 step 3): the README's known limits gain one line: Pocket understands nine stated conditions (after step 6a, #86), any other condition word stops the request ("Not recognised."), and "A fib" is not yet heard (heard as "fib" in all three synthetic voices on the round 4 model, #87). `test_readme_v2` ties "nine" to `grammar/vocabulary.CONDITION_PATTERNS`.
