@@ -51,49 +51,22 @@ NUMBERS = ("zero one two three four five six seven eight nine ten eleven twelve 
 # Left out because the word already means something else to the grammar: shock and seizure
 # (indications), TBI (a label word). Hypotension is a condition since the owner's ruling of
 # 2026-12-06 ("Midazolam is contraindicated with hypotension."); after "for" it is still the use
-# asked for (epinephrine, norepinephrine). Hyperkalaemia is an indication too, so
-# it is said as "hyperkalemic" or "high potassium" and read back as "hyperkalaemia".
+# asked for (epinephrine, norepinephrine). Step 6a (owner, 2026-12-06 removals sign-off): only
+# conditions a signed EMS contraindication or served caution names; the 63 words left over
+# from the PFC list (burns, head injury, asthma, penicillin allergy, ...) are gone.
 CONDITION_PATTERNS = {
-    "burns": r"\bburns?\b", "crush injury": r"\bcrush", "spinal cord injury": r"spinal cord",
-    "denervation": r"denervation", "head injury": r"head (injur|trauma)", "raised icp": r"\bicp\b",
     "hypertension": r"hypertens", "hypovolaemia": r"hypovol|volume.deplet|volume deficit",
-    "hypoxia": r"hypox", "asthma": r"asthma", "sleep apnoea": r"sleep apno?ea",
     "respiratory depression": r"respiratory (insufficiency/)?depression", "glaucoma": r"glaucoma",
-    "alcohol intoxication": r"alcohol (intoxication|toxicity)", "liver disease": r"hepatic|liver", "renal failure": r"renal|dialysis",
-    "elderly": r"elderly", "in labour": r"\blabou?r\b", "hyperkalaemia": r"hyperkal", "egg allergy": r"\beggs?\b",
-    "soy allergy": r"\bsoy", "peanut allergy": r"peanut", "penicillin allergy": r"penicillin",
-    "cephalosporin allergy": r"cephalosporin", "diabetic coma": r"diabetic coma",
-    "hyperglycaemia": r"hyperglyc", "hypercalcaemia": r"hypercalc", "hypokalaemia": r"hypokal",
-    "digoxin toxicity": r"digoxin|digitalis", "maoi": r"\bmaoi", "hypothermia": r"hypotherm",
-    "eye injury": r"eye injur", "altered mental status": r"altered mental",
-    "unable to swallow": r"swallow", "aortic aneurysm": r"aneurysm|dissection",
-    "qt prolongation": r"\bqt\b", "ileus": r"ileus",
-    "subarachnoid haemorrhage": r"subarachnoid", "intracranial bleed": r"intracranial|intracerebral",
-    "thrombosis": r"thromb|\bdvt\b", "enlarged prostate": r"prostat",
-    "pyloric stenosis": r"pyloric", "sarcoidosis": r"sarcoid", "brain tumour": r"brain tumou?r",
-    "delirium tremens": r"delirium tremens", "intubated": r"\bintubated\b",
-    "hypotension": r"hypotens",
+    "alcohol intoxication": r"alcohol (intoxication|toxicity)", "liver disease": r"hepatic|liver",
+    "renal failure": r"renal|dialysis", "qt prolongation": r"\bqt\b", "hypotension": r"hypotens",
 }
 _CONDITION_VARIANTS = {
-    "burn": "burns", "crush": "crush injury", "spinal injury": "spinal cord injury",
-    "head trauma": "head injury", "icp": "raised icp", "i c p": "raised icp",
     "hypertensive": "hypertension", "hypovolemia": "hypovolaemia", "hypovolemic": "hypovolaemia",
-    "hypovolaemic": "hypovolaemia", "hypoxic": "hypoxia", "asthmatic": "asthma",
-    "sleep apnea": "sleep apnoea", "intoxicated": "alcohol intoxication", "drunk": "alcohol intoxication", "liver failure": "liver disease",
-    "kidney failure": "renal failure", "dialysis": "renal failure", "in labor": "in labour",
-    "hyperkalemic": "hyperkalaemia", "hyperkalaemic": "hyperkalaemia",
-    "high potassium": "hyperkalaemia",
-    "hyperglycemia": "hyperglycaemia", "hypercalcemia": "hypercalcaemia",
-    "hypokalemia": "hypokalaemia", "on digoxin": "digoxin toxicity", "m a o i": "maoi",
-    "hypothermic": "hypothermia", "altered": "altered mental status",
-    "aneurysm": "aortic aneurysm", "aortic dissection": "aortic aneurysm", "long qt": "qt prolongation",
-    "subarachnoid hemorrhage": "subarachnoid haemorrhage", "dvt": "thrombosis",
-    "blood clot": "thrombosis", "brain tumor": "brain tumour",
-    "hypotensive": "hypotension",
+    "hypovolaemic": "hypovolaemia", "intoxicated": "alcohol intoxication", "drunk": "alcohol intoxication",
+    "liver failure": "liver disease", "kidney failure": "renal failure", "dialysis": "renal failure",
+    "long qt": "qt prolongation", "hypotensive": "hypotension",
 }
-_NOT_SAID_AS_ITSELF = {"hyperkalaemia"}
-CONDITIONS = {**{c: c for c in CONDITION_PATTERNS if c not in _NOT_SAID_AS_ITSELF},
-              **_CONDITION_VARIANTS}
+CONDITIONS = {**{c: c for c in CONDITION_PATTERNS}, **_CONDITION_VARIANTS}
 
 
 # Pairs the clips or the sound-alike checks confuse: hearing either one always asks

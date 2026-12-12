@@ -19,15 +19,17 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 ADOPTED = json.loads((ROOT / "model" / "adopted.json").read_text())
 LETTERS = set("abcdefghijklmnopqrstuvwxyz")
 # Grammar entries left out although the parser reads them (owner, 2026-11-15, hearing
-# fixes): each one took the "v" of a spoken "i v" (the W1 tunnel clips: "i dvt kilos",
-# "ip eighty kilos"). The typed parser still reads "dvt"; said, it is "blood clot" or
-# "thrombosis". "norepi" is still heard as norepinephrine, levophed and noradrenaline.
-NOT_IN_GRAMMAR = {"dvt": "took the v of i v (i dvt kilos)",
-                  "no ip": "norepi: its ip took the v of i v",
+# fixes): each one took the "v" of a spoken "i v" (the W1 tunnel clips: "ip eighty kilos").
+# "norepi" is still heard as norepinephrine, levophed and noradrenaline. ("dvt" was here too;
+# step 6a took it out of the parser's words, with the other PFC condition words.)
+NOT_IN_GRAMMAR = {"no ip": "norepi: its ip took the v of i v",
                   "nor ip": "norepi: its ip took the v of i v",
                   # Owner's indication words, 2026-12-06: "ob" (of "ob seizures") took "epi" as
                   # "i ob" in the words dry run. Said, "eclampsia" asks for the same entry.
-                  "ob": "took epi (heard i ob)"}
+                  "ob": "took epi (heard i ob)",
+                  # Step 6a (owner, 2026-12-12): the "list drugs" clip was heard as "list drugs
+                  # asa", and asa is aspirin. Typed, "asa" is still aspirin; said, it is "aspirin".
+                  "asa": "took part of list drugs (heard list drugs asa)"}
 
 
 def letters_needed(keep: set) -> set:

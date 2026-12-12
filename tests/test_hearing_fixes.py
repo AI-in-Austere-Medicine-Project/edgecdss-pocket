@@ -103,9 +103,10 @@ def test_every_route_word_can_be_heard(said, route):
 
 
 def test_the_i_dvt_kilos_hearing_can_no_longer_happen():
-    """"dvt" took the v of "i v": it is not in the grammar (typed, it is still a condition)."""
+    """"dvt" took the v of "i v": it is not in the grammar. Since step 6a (2026-12-12) it is
+    not a condition either: no signed EMS line names thrombosis."""
     assert "dvt" not in GRAMMAR["words"] and "dvt" not in GRAMMAR["base_words"]
-    assert parse("txa for haemorrhage dvt", VOCAB).conditions == ["thrombosis"]
+    assert parse("txa for haemorrhage dvt", VOCAB).conditions == []
 
 
 @needs_model
