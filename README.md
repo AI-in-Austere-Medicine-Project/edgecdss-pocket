@@ -18,7 +18,7 @@ Say "fentanyl for pain, IV, twenty kilos." It says "Fentanyl, Pain management, e
 
 That is the signed 1 mcg/kg for a child (EMS-103): 0.4 mL of the kit's 50 mcg/mL vial.
 
-A condition that a signed contraindication names holds the dose, with no read-back. Say "ketamine for rsi iv eighty kilos hypertension." It says "Held. Ketamine is contraindicated with hypertension." A hold says why it held and stops; it never names another drug (owner, 2026-12-07).
+A condition that a signed contraindication names holds the dose, with no read-back. Say "ketamine for rsi iv eighty kilos hypertension." It says "Held. Ketamine is contraindicated with uncontrolled hypertension." A hold says why it held and stops; it never names another drug (owner, 2026-12-07).
 
 ## v2.0 goals
 

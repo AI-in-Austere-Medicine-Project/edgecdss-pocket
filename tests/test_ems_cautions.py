@@ -15,7 +15,7 @@ import pytest
 
 from engine import indications
 from engine.bank import BANK_DIR, load_bank
-from engine.session import NO_DOSE_AT_WEIGHT, boot, holding_conditions, without_pl_olmc
+from engine.session import NO_DOSE_AT_WEIGHT, boot, held_lines, holding_conditions, without_pl_olmc
 from engine.words import say_name
 from grammar.vocabulary import CONDITIONS, CONDITION_PATTERNS, build
 from tests.test_ems_reachable import UNREACHABLE, fresh, phrases
@@ -94,7 +94,9 @@ def test_every_hold_says_why_and_stops():
             turn, _, _ = walk(e, said)
             assert turn.kind == "hold", (e["ems_id"], said)
             held += 1
-            assert turn.say.endswith(f" is contraindicated with {cond}."), (e["ems_id"], turn.say)
+            line = held_lines(e, [cond])[0]   # the signed text, not the word said (owner ruling 2, 2026-12-12)
+            assert " is contraindicated " in turn.written and turn.written.endswith(
+                f"{line[:1].lower() + line[1:] if not line[1:2].isupper() else line}."), (e["ems_id"], turn.written)
             assert turn.text == turn.say and "alternative" not in turn.say.lower(), turn.say
             named = {n for n in others - {say_name(e["drug"])}
                      if re.search(rf"\b{re.escape(n)}\b", turn.say.lower())}
@@ -108,7 +110,7 @@ def test_every_hold_says_why_and_stops():
 ])
 def test_a_held_ketamine_names_no_other_drug(asked):
     turn = fresh().handle(asked)
-    assert (turn.kind, turn.text) == ("hold", "Held. Ketamine is contraindicated with hypertension.")
+    assert (turn.kind, turn.text) == ("hold", "Held. Ketamine is contraindicated with uncontrolled hypertension.")
 
 
 # These condition words are also words of an EMS indication. After "for" they are read as

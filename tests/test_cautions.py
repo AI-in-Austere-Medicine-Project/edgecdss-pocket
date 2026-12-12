@@ -85,20 +85,20 @@ HELD_KETAMINE = "Held. Ketamine is contraindicated with {}."   # no alternative 
 
 def test_a_condition_said_first_holds_the_later_request(s):
     s.handle("hypertension")
-    assert s.handle(KETAMINE_RSI).text == HELD_KETAMINE.format("hypertension")
+    assert s.handle(KETAMINE_RSI).text == HELD_KETAMINE.format("uncontrolled hypertension")
 
 
 def test_a_condition_said_at_the_read_back_holds(s):
     assert s.handle(KETAMINE_RSI).kind == "readback"
-    assert s.handle("hypertension").text == HELD_KETAMINE.format("hypertension")
+    assert s.handle("hypertension").text == HELD_KETAMINE.format("uncontrolled hypertension")
     assert s.handle("confirm").say == "Nothing to confirm."
 
 
 def test_a_child_is_held_too(s):
-    assert s.handle(f"{KETAMINE_RSI} hypertension").text == HELD_KETAMINE.format("hypertension")
+    assert s.handle(f"{KETAMINE_RSI} hypertension").text == HELD_KETAMINE.format("uncontrolled hypertension")
     s.handle("new patient")
     turn = s.handle("ketamine for rsi child six years twenty kilos hypertension")
-    assert turn.text == HELD_KETAMINE.format("hypertension")
+    assert turn.text == HELD_KETAMINE.format("uncontrolled hypertension")
 
 
 def test_after_the_hold_another_drug_can_be_asked_for(s):
@@ -111,7 +111,7 @@ def test_after_the_hold_another_drug_can_be_asked_for(s):
 def test_a_hold_names_no_other_drug_even_one_this_patient_could_have(s):
     # Ketamine lists uncontrolled hypertension; fentanyl's procedural sedation entry does not.
     assert s.handle("ketamine for procedural sedation iv eighty kilos hypertension").text == (
-        "Held. Ketamine is contraindicated with hypertension.")
+        "Held. Ketamine is contraindicated with uncontrolled hypertension.")
 
 
 def test_a_drug_both_list_holds_the_same_way():
@@ -121,7 +121,7 @@ def test_a_drug_both_list_holds_the_same_way():
     s = Session(_with(lambda e: e["drug"] == "fentanyl" and e["indication"] == "Procedural Sedation",
                       contraindications=lambda e: e["contraindications"] + ["Uncontrolled hypertension"]))
     assert s.handle("ketamine for procedural sedation iv eighty kilos hypertension").text == (
-        "Held. Ketamine is contraindicated with hypertension.")
+        "Held. Ketamine is contraindicated with uncontrolled hypertension.")
 
 
 def test_a_relative_or_qualified_contraindication_does_not_hold(s):
