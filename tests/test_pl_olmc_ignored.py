@@ -30,7 +30,7 @@ def test_pocket_never_says_a_provider_level_or_olmc():
 
 def test_the_conditions_path_says_none_either():
     for e in BANK.entries:
-        for line in caution_lines(e, True, conditions=["hypovolaemia", "burns", "asthma", "head injury", "hypertension"]):
+        for line in caution_lines(e, True, conditions=["hypovolaemia", "respiratory depression", "renal failure", "qt prolongation", "hypertension"]):
             assert not PL_OLMC.search(line), (e["ems_id"], line)
 
 

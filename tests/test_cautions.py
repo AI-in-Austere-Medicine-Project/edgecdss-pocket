@@ -146,8 +146,8 @@ def test_every_condition_word_names_at_least_one_signed_line(term):
 
 
 def test_a_condition_is_heard_whole(s):
-    p = s.parse("spinal cord injury")
-    assert p.conditions == ["spinal cord injury"] and p.labels == []
+    p = s.parse("respiratory depression")
+    assert p.conditions == ["respiratory depression"] and p.labels == []
 
 
 # ── 2. No spoken mL unless a volume was computed ───────────────────────────

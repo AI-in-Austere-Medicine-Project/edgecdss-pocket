@@ -332,7 +332,7 @@ def _clips():
 
 def test_asa_is_not_in_the_hearing_list_but_typed_it_is_still_aspirin():
     assert "asa" not in GRAMMAR["words"] and "asa" not in GRAMMAR["base_words"]
-    assert parse("asa", VOCAB).drugs == ["aspirin"]
+    assert [d.generics for d in parse("asa", VOCAB).drugs] == [("aspirin",)]
 
 
 @pytest.mark.parametrize("clip", _clips(), ids=lambda c: c.stem)
@@ -358,7 +358,8 @@ def test_5_each_new_phrase_is_heard_as_itself_never_as_a_drug_or_a_dose_word(hea
 # 2026-11-22: the grammar hears both sets' names and indications (1,034 entries, was 715):
 # 25 of 28; each miss is "Not recognised." and nothing else.
 # 2026-12-01: the rebuilt model (fewer spellings, 484 entries): "home" heard as itself, 26 of 28.
-KNOWN_MISSES = {"kokoro__drugs__bf_lily": "drugs s", "kokoro__list_drugs__bf_lily": "list drugs asa"}
+# 2026-12-12, step 6a: with "asa" out of the hearing list, "list drugs" is heard as itself, 27 of 28.
+KNOWN_MISSES = {"kokoro__drugs__bf_lily": "drugs s"}
 
 
 # ── 7. never a dose ─────────────────────────────────────────────────────────
