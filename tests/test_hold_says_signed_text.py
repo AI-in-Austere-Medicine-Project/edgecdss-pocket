@@ -1,0 +1,91 @@
+"""Ruling 2 (owner, 2026-12-12): a hold speaks the signed contraindication text, not the
+shorter word the medic said.
+
+- No hold is loosened: every word that fires a hold today still fires it.
+- "Held. Ketamine is contraindicated with uncontrolled hypertension."
+- Droperidol and ondansetron: "long qt" and "qt prolongation" hold on each drug's own signed
+  "Long QT/QTc" line and cite that line, not the drug-interaction line.
+- Magnesium: "renal failure" and "kidney failure" still hold, and the hold says the signed text.
+- Adenosine and the other close calls follow the same rule.
+"""
+import pytest
+
+from engine.bank import BANK_DIR, load_bank
+from engine.session import held_lines, holding_conditions
+from grammar.vocabulary import CONDITIONS, CONDITION_PATTERNS
+from tests.test_ems_cautions import REACHED, walk
+from tests.test_ems_reachable import fresh
+
+BANK = load_bank(BANK_DIR)
+
+
+def _said(line: str) -> str:
+    return line if line[1:2].isupper() else line[:1].lower() + line[1:]
+
+
+# Every (entry, condition word) that holds today, counted on main before this ruling.
+HOLDS = [(e, word) for e in REACHED for cond in holding_conditions(e, CONDITION_PATTERNS)
+         for word, c in CONDITIONS.items() if c == cond]
+
+
+def test_every_word_that_held_still_holds_and_says_a_signed_line():
+    assert len(HOLDS) == 168
+    for e, word in HOLDS:
+        turn, _, _ = walk(e, word)
+        assert turn.kind == "hold", (e["ems_id"], word, turn.say)
+        lines = held_lines(e, [CONDITIONS[word]])
+        assert lines and all(line in e["contraindications"] for line in lines), (e["ems_id"], word)
+        assert turn.written.endswith(" is contraindicated with "
+                                     + " and ".join(_said(line) for line in lines) + "."), (e["ems_id"], turn.written)
+
+
+@pytest.mark.parametrize("asked,said", [
+    ("ketamine for rsi iv eighty kilos hypertension",
+     "Held. Ketamine is contraindicated with uncontrolled hypertension."),
+    ("ketamine for rsi iv eighty kilos hypertensive",
+     "Held. Ketamine is contraindicated with uncontrolled hypertension."),
+    ("midazolam for seizure iv eighty kilos glaucoma",
+     "Held. Midazolam is contraindicated with closed-angle glaucoma."),
+    ("acetaminophen for fever po eighty kilos liver failure",
+     "Held. Acetaminophen is contraindicated with severe hepatic impairment."),
+    ("adenosine for svt iv eighty kilos long qt",
+     "Held. Adenosine is contraindicated with history of long QT syndrome."),
+    ("ondansetron for nausea im eighty kilos long qt",
+     "Held. Ondansetron is contraindicated with long QT/QTc."),
+    ("ondansetron for nausea im eighty kilos qt prolongation",
+     "Held. Ondansetron is contraindicated with long QT/QTc."),
+])
+def test_the_hold_says_the_signed_text(asked, said):
+    turn = fresh().handle(asked)
+    assert (turn.kind, turn.written) == ("hold", said), turn.written
+
+
+@pytest.mark.parametrize("word", ["long qt", "qt prolongation"])
+@pytest.mark.parametrize("drug", ["droperidol", "ondansetron"])
+def test_qt_cites_the_drugs_own_long_qt_line_not_the_interaction_line(drug, word):
+    for e in (e for e in REACHED if e["drug"] == drug):
+        assert held_lines(e, [CONDITIONS[word]]) == ["Long QT/QTc"], e["ems_id"]
+        turn, _, _ = walk(e, word)
+        assert turn.written.endswith(" is contraindicated with long QT/QTc."), (e["ems_id"], turn.written)
+
+
+@pytest.mark.parametrize("word", ["renal failure", "kidney failure", "dialysis"])
+def test_magnesium_still_holds_on_renal_words_and_says_the_signed_text(word):
+    held = [e for e in REACHED if e["drug"] == "magnesium sulfate"]
+    assert held
+    for e in held:
+        turn, _, _ = walk(e, word)
+        assert turn.kind == "hold", (e["ems_id"], word)
+        assert turn.written.endswith(" is contraindicated with routine dialysis patients."), turn.written
+
+
+def test_an_interaction_line_alone_still_holds():
+    """No hold is loosened: a line that names a drug interaction is cited when it is the
+    only signed line the condition matches. SYNTHETIC DATA, not a signed entry."""
+    e = {"contraindications": ["Do not use concurrently with Ondansetron within 1 hour due to QT prolongation"]}
+    assert held_lines(e, ["qt prolongation"]) == e["contraindications"]
+
+
+def test_two_conditions_on_one_line_say_it_once():
+    e = {"contraindications": ["Long QT/QTc"]}
+    assert held_lines(e, ["qt prolongation", "qt prolongation"]) == ["Long QT/QTc"]
