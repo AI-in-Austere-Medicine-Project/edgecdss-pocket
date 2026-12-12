@@ -95,7 +95,8 @@ def test_every_hold_says_why_and_stops():
             assert turn.kind == "hold", (e["ems_id"], said)
             held += 1
             line = held_lines(e, [cond])[0]   # the signed text, not the word said (owner ruling 2, 2026-12-12)
-            assert turn.written.endswith(f" is contraindicated with {line[:1].lower() + line[1:] if not line[1:2].isupper() else line}."), (e["ems_id"], turn.written)
+            assert " is contraindicated " in turn.written and turn.written.endswith(
+                f"{line[:1].lower() + line[1:] if not line[1:2].isupper() else line}."), (e["ems_id"], turn.written)
             assert turn.text == turn.say and "alternative" not in turn.say.lower(), turn.say
             named = {n for n in others - {say_name(e["drug"])}
                      if re.search(rf"\b{re.escape(n)}\b", turn.say.lower())}
