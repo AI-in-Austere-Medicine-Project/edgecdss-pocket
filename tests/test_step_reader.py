@@ -91,7 +91,8 @@ def test_the_failed_airway_lines_are_the_signed_fa_text_and_p5():
     b = proc["branch"]                          # owner, 2026-11-21: asked, then one branch
     assert " ".join(steps[i]["text"] for i in proc["order"]["adult"] + [b["yes"], b["no"]]) == FA
     assert steps["P5"]["text"] == SIGNED["P5"]
-    assert proc["child_under"] == {"years": 12, "replace": "FA3", "with": "P5"}
+    # Owner, 2026-12-12: P5 replaces the surgical cricothyroidotomy wording on both branches.
+    assert proc["child_under"] == {"years": 12, "replace": {"FA3": "P5", "FA4": "FA4C"}}
     assert steps["FA3"]["text"].startswith("YES → Surgical airway")
 
 
@@ -271,7 +272,7 @@ def test_failed_airway_is_its_own_procedure_and_asks_no_weight():
                                       ("failed airway child twenty kilos", True),
                                       ("failed airway child fourteen years", False),
                                       ("failed airway eighty kilos", False)])
-def test_p5_replaces_only_the_surgical_airway_line_for_a_child_under_12(start, p5):
+def test_p5_replaces_the_surgical_airway_wording_on_both_branches_for_a_child_under_12(start, p5):
     def read(answer):
         s = boot(BANK)
         return [s.handle(start), s.handle("next"), s.handle("next"), s.handle(answer)]
@@ -279,6 +280,7 @@ def test_p5_replaces_only_the_surgical_airway_line_for_a_child_under_12(start, p
     assert (SIGNED["P5"] in text) is p5
     assert ("YES → Surgical airway (Cricothyroidotomy or tracheostomy)." in text) is not p5
     assert "NO → Emergency pathway. Seconds matter." in text
+    assert ("Supraglottic airway or Surgical cricothyroidotomy." in text) is not p5   # owner, 2026-12-12
 
 
 # ── hearing the words ───────────────────────────────────────────────────────

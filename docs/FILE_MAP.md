@@ -199,6 +199,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_readme_v2.py` | The v2.0 README: every count it states is read from the list (drugs, entries said, signed one by one or in bulk, silent, words heard), and no outdated line from clean-up 2b comes back. | hand | T |
 | `test_rounding_labels.py` | Volumes rounded by band; strengths said as the label reads ("five hundred per ten"). Also: under 0.5 mL, the nearest 0.01 mL and "Use a one mil syringe."; no dilution (was `test_one_mil_syringe.py`). | hand | T |
 | `test_rsi_adult_fixed_doses.py` | RSI 6 and 6b: ketamine 200 mg, rocuronium 100 mg, no succinylcholine, original text kept. | hand | T |
+| `test_failed_airway_child_both_branches.py` | Failed airway for a child under 12 or of unknown age: the under-12 line on both branches. | hand | T |
 | `test_rsi_child_holds.py` | RSI holds whole for a child, by age, weight or "child". | hand | T |
 | `test_rsi_fixes.py` | Fixes from your typed RSI run: "80kg", "repeat", "start over", the failed-airway question. | hand | T |
 | `test_say_all.py` | The say-every-name tool. | hand | T |

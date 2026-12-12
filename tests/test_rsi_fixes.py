@@ -31,6 +31,7 @@ FA3 = "YES → Surgical airway (Cricothyroidotomy or tracheostomy)."
 FA4 = "NO → Emergency pathway. Seconds matter. Supraglottic airway or Surgical cricothyroidotomy."
 P5 = ("Avoid surgical airway in <12 years old - use needle cricothyroidotomy (12-14 gauge), "
       "tracheostomy preferred over surgical cricothyroidotomy")
+FA4C = "NO → Emergency pathway. Seconds matter. Supraglottic airway. " + P5   # owner, 2026-12-12
 ASK = "Can you mask ventilate? Say yes or no."
 STEP_6 = "Administer medications: Initiate RSI."
 
@@ -222,11 +223,12 @@ def test_the_answer_reads_its_branch_in_the_signed_text(answer, text):
 
 @pytest.mark.parametrize("start", ["failed airway child six years", "failed airway child 6 years",
                                    "failed airway child twenty kilos", "failed airway child"])
-def test_a_child_under_12_or_of_unknown_age_hears_p5_on_yes(start):
+def test_a_child_under_12_or_of_unknown_age_hears_p5_on_both_branches(start):
+    # Owner, 2026-12-12: P5 replaces the surgical cricothyroidotomy wording on yes and no.
     s, *_ = _to_question(start)
     assert s.handle("yes").written == f"Step three of three. {P5}"
     s, *_ = _to_question(start)
-    assert s.handle("no").written == f"Step three of three. {FA4}"
+    assert s.handle("no").written == f"Step three of three. {FA4C}"
 
 
 def test_a_child_of_14_hears_the_surgical_airway_line_on_yes():
@@ -257,7 +259,7 @@ def test_the_question_is_signed_text_and_the_branches_are_the_signed_steps():
     raw = json.loads((BANK / "procedures.json").read_text())
     fa = next(p for p in raw["procedures"] if p["name"] == "failed airway")
     steps = {s["id"]: s["text"] for s in fa["steps"]}
-    assert steps == {"FA1": FA1, "FA2": FA2, "FA3": FA3, "FA4": FA4, "P5": P5}
+    assert steps == {"FA1": FA1, "FA2": FA2, "FA3": FA3, "FA4": FA4, "P5": P5, "FA4C": FA4C}
     assert fa["order"] == {"adult": ["FA1", "FA2"], "child": ["FA1", "FA2"]}
     assert fa["branch"] == {"ask": "Can you mask ventilate?", "yes": "FA3", "no": "FA4"}
     assert fa["branch"]["ask"].lower() in steps["FA1"].lower()
