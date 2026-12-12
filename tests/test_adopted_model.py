@@ -44,6 +44,17 @@ def test_every_signed_word_is_known_to_the_model():
     assert not {w for w, _, _, _ in rows()} & set(GRAMMAR["not_in_model"])
 
 
+def test_the_model_hears_every_word_of_the_list_but_two_heard_another_way():
+    """Round 4 (owner, 2026-12-12): "txa" is heard by its letters, "intraosseous" by its spellings."""
+    assert GRAMMAR["not_in_model"] == ["intraosseous", "txa"]
+
+
+def test_the_old_am_hash_and_the_dropped_board_script_are_gone():
+    """model_am_sha256 was kept "for one release" (FILE_MAP item 5); setup_voice.sh left with the Pi Zero."""
+    assert "model_am_sha256" not in GRAMMAR
+    assert "setup_voice" not in json.dumps(ADOPTED)
+
+
 def _model():
     if not MODEL.is_dir():
         pytest.skip(f"no Vosk model at {MODEL}")

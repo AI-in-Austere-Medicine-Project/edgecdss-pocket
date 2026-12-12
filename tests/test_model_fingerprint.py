@@ -33,11 +33,13 @@ def fake_model(d: pathlib.Path) -> pathlib.Path:
 
 def test_one_byte_of_the_graph_changes_the_fingerprint_but_not_the_old_am_hash(tmp_path):
     m = fake_model(tmp_path / "m")
+    am = (m / "am" / "final.mdl").read_bytes()
     before = model_id(m)
     (m / "graph" / "Gr.fst").write_bytes(b"gR")
     after = model_id(m)
-    assert after["model_am_sha256"] == before["model_am_sha256"]     # why the old check was blind
+    assert (m / "am" / "final.mdl").read_bytes() == am               # why the old am-only check was blind
     assert after["model_sha256"] != before["model_sha256"]
+    assert set(after) == {"model", "model_sha256"}                    # model_am_sha256 gone (2026-12-12)
 
 
 def test_the_fingerprint_is_the_folder_contents_not_its_place_or_name(tmp_path):
@@ -53,7 +55,8 @@ def test_the_fingerprint_is_the_folder_contents_not_its_place_or_name(tmp_path):
 def test_check_model_refuses_another_model_a_missing_fingerprint_and_no_folder(tmp_path):
     m = fake_model(tmp_path / "m")
     check_model(m, {"model_sha256": model_fingerprint(m)})
-    for grammar in ({"model_sha256": "0" * 64}, {}, {"model_am_sha256": model_id(m)["model_am_sha256"]}):
+    import hashlib
+    for grammar in ({"model_sha256": "0" * 64}, {}, {"model_am_sha256": hashlib.sha256(b"am").hexdigest()}):
         with pytest.raises(WrongModel) as e:
             check_model(m, grammar)
         assert str(e.value.code).startswith(WRONG_MODEL)

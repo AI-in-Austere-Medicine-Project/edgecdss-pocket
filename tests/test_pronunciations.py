@@ -19,6 +19,9 @@ norepinephrine ondansetron pralidoxime protopam proventil rocuronium subutex tra
 ventolin versed xylocaine""".split())
 BY_EAR = set("acetaminophen adenosine buprenorphine diltiazem epinephrine glucagon".split())   # 2026-12-03
 BY_EAR_2 = {"lidocaine", "naloxone", "olanzapine", "cardizem"}                                           # 2026-12-05
+# Round 4 (owner, by ear, 2026-12-12): every word of the hearing list the model could not hear,
+# but "txa" (heard by its letters) and "intraosseous" (heard by its spellings). All 52 readings right.
+ROUND_4 = set("""afib anticonvulsant atro atrop atrov bronchospasm cardioversion emesis epilepticus epistaxis etoh extrapyramidal gluca hydrofluoric hyperk hyperkalaemia hyperkalemia hyperkalemic hypoglycaemia hypotensive hypovolaemia hypovolaemic hypovolemia hypovolemic neonate organophosphate phenobarbital pointes psvt pulseless pvtach rass rvr stemi stridor supraventricular tach torsade torsades toxicologic ttm""".split())
 
 
 def test_the_file_is_fit_to_build_from():
@@ -26,7 +29,8 @@ def test_the_file_is_fit_to_build_from():
 
 
 def test_the_signed_words_each_read_by_the_owner():
-    assert {r[0] for r in rows()} == SIGNED | BY_EAR | BY_EAR_2
+    assert {r[0] for r in rows()} == SIGNED | BY_EAR | BY_EAR_2 | ROUND_4
+    assert len([r for r in rows() if r[0] in ROUND_4]) == 52
     assert [r[1] for r in rows() if r[0] == "diltiazem"] == ["D IH L T AY AH Z EH M", "D IH L T IY AH Z EH M"]  # TYE said; TEE heard too
     assert [r[1] for r in rows() if r[0] == "lidocaine"] == ["L AY D OW K EY N"]     # owner: "drop the second lido"
     assert [r[1:] for r in rows() if r[0] == "cyanokit"][1] == (
@@ -40,9 +44,11 @@ def test_the_signed_words_each_read_by_the_owner():
                                                               ("cyanokit", "owner 2026-12-05"),
                                                               ("diltiazem", "owner 2026-12-05")}} == {**dict.fromkeys(SIGNED, "owner 2026-12-01"),
                                             **dict.fromkeys(BY_EAR, "owner 2026-12-03"),
-                                            **dict.fromkeys(BY_EAR_2, "owner 2026-12-05")}
+                                            **dict.fromkeys(BY_EAR_2, "owner 2026-12-05"),
+                                            **dict.fromkeys(ROUND_4, "owner 2026-12-12")}
     assert "Signed by the owner, Andrew Azelton, 2026-12-01" in TSV.read_text()
     assert "Signed by the owner, Andrew Azelton, 2026-12-05: the readings ruled by ear on 2026-12-03 and 2026-12-05" in TSV.read_text()
+    assert "Signed by the owner, Andrew Azelton, 2026-12-12: round 4, all 52 readings right by ear" in TSV.read_text()
 
 
 def test_the_owner_s_exact_phones():
@@ -53,7 +59,8 @@ def test_the_owner_s_exact_phones():
         w, p = line.split(" ", 1)
         assert (w, p) in got
     said_two_ways = {w for w, *_ in rows() if sum(r[0] == w for r in rows()) == 2}
-    assert said_two_ways == {"amiodarone", "cyanokit", "diltiazem", "epinephrine", "fentanyl", "glucagen", "levophed", "norepinephrine", "versed"}
+    assert said_two_ways == {"amiodarone", "cyanokit", "diltiazem", "epinephrine", "fentanyl", "glucagen", "levophed", "norepinephrine", "versed",
+                             "anticonvulsant", "extrapyramidal", "hydrofluoric", "hypovolaemia", "hypovolaemic", "hypovolemia", "hypovolemic", "neonate", "organophosphate", "supraventricular", "torsades"}   # round 4
 
 
 def test_sounds_like_is_made_from_the_phones():
