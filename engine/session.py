@@ -118,6 +118,30 @@ def holding_conditions(e: dict, conditions) -> list:
             if any(re.search(CONDITION_PATTERNS[c], line, re.I) for line in lines)]
 
 
+# A line that warns against another drug ("Do not use ... due to QT prolongation") is not a
+# condition of the patient: it is cited only when no other signed line names the condition.
+_INTERACTION = re.compile(r"(?i)^do not use\b")
+
+
+def held_lines(e: dict, conditions) -> list:
+    """The signed contraindication lines a hold on these conditions says, once each, in the
+    entry's order (owner ruling 2, 2026-12-12): the signed text, not the word the medic said.
+    Every condition holding_conditions holds on names at least one line here."""
+    lines = [c for c in e["contraindications"] if not _QUALIFIED.search(c)]
+    out = []
+    for c in conditions:
+        named = [line for line in lines if re.search(CONDITION_PATTERNS[c], line, re.I)]
+        named = [line for line in named if not _INTERACTION.search(line)] or named
+        out += [line for line in named if line not in out]
+    return [line for line in lines if line in out]
+
+
+def _said_line(line: str) -> str:
+    """A signed line after "is contraindicated with": its first letter lowered, unless the
+    line starts with letters in capitals ("QT")."""
+    return line if line[1:2].isupper() else line[:1].lower() + line[1:]
+
+
 def _said(turn: Turn) -> Turn:
     """Both forms of a turn (owner, 2026-11-19): spoken, with routes in words, in `say`
     and `after`; written, with the letters, in `written` and `written_after`. Every turn
@@ -816,8 +840,10 @@ class Session:
 
     def _contraindicated(self, entry, name, held) -> Turn:
         """A gate, as EdgeCDSS's A12: no read-back, no dose. It says why it held and stops: a
-        hold never names another drug as an alternative (owner ruling, 2026-12-07)."""
-        return self._hold(f"Held. {words.sentence(name)} is contraindicated with {_choice(held, ' and ')}.")
+        hold never names another drug as an alternative (owner ruling, 2026-12-07). It says the
+        signed contraindication text, not the shorter word said (owner ruling 2, 2026-12-12)."""
+        said = [_said_line(line) for line in held_lines(entry, held)]
+        return self._hold(f"Held. {words.sentence(name)} is contraindicated with {_choice(said, ' and ')}.")
 
     def _read_back(self, entry, name, cls, name_label, route_said) -> Turn:
         self._pending = entry

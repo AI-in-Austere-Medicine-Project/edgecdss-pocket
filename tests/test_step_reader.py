@@ -230,7 +230,7 @@ def test_a_stated_contraindication_still_holds_the_dose_at_its_step():
     s = boot(BANK)
     _to_step(s, "6", ADULT, "rsi eighty kilos hypertension")
     turn = s.handle("ketamine")
-    assert turn.kind == "hold" and "contraindicated with hypertension" in turn.text
+    assert turn.kind == "hold" and "contraindicated with uncontrolled hypertension" in turn.text
 
 
 def test_cancel_ends_the_steps():
