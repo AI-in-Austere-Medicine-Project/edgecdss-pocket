@@ -42,7 +42,7 @@ A condition that a signed contraindication names holds the dose, with no read-ba
 | of these, signed in bulk, against written rules | 113 |
 | Signed but silent (not in the 178; Pocket cannot say them yet) | 28 |
 | Procedures | 2: RSI (adult) and failed airway |
-| Words it can hear | 517 |
+| Words it can hear | 558 |
 
 The counts above are of the 178 entries Pocket can say. The list's manifest (`bank/ems/manifest.json`) counts all 206 signed entries, the 28 silent ones included: 69 read individually and 137 signed in bulk.
 
@@ -53,7 +53,7 @@ Every entry comes from a published EMS agency medication formulary and names its
 **Hears** (Vosk) › **Rulebook** (signed doses, plain code) › **Speaks** (Piper)
 
 - **AI.** No chatbot. Two small neural networks: one hears, one speaks. Plain code does the rest, so it cannot invent a dose.
-- **Hearing.** Vosk. It hears only Pocket's own 517 words. Anything else is "Not recognised".
+- **Hearing.** Vosk. It hears only Pocket's own 558 words. Anything else is "Not recognised".
 - **Doses.** 178 entries for 29 drugs from a published EMS formulary. Procedure steps from Joint Trauma System guidelines. Each is signed by a clinician against its source page. Same request, same answer.
 - **Read-back.** Pocket repeats the request and waits for "confirm". A mishearing shows before any dose.
 - **Voice.** Piper. It reads the finished line and adds nothing.

@@ -5,6 +5,8 @@
 # Added on the owner's reading, 2026-12-05 (say_all block 2): lidocaine, naloxone, olanzapine. Also epinephrine's second reading, ep-ih-NEF-reen, for hearing only.
 # 2026-12-05 (owner, block 3): fent taken out of Pocket; glucagen also said with "gon"; cardizem added. Lidocaine LY-doh-kayn only (LY-duh-kayn dropped); cyanokit also SYE-an-oh-kit.
 # Diltiazem also dil-TEE-uh-zem, for hearing only (owner, 2026-12-05).
+# Signed by the owner, Andrew Azelton, 2026-12-12: round 4, all 52 readings right by ear (pocket_v2_pronunciations_round4.pdf):
+#   the 41 words of the hearing list the model could not hear, less txa (heard by letters) and intraosseous (by spellings).
 # Columns (tab-separated): word, phones (CMU, no stress), sounds like (made from the phones by
 # python3 -m model.lexicon respell; never typed), read. A word listed here loses every dictionary
 # pronunciation and has only these lines; two lines for one word: said both ways.
@@ -13,14 +15,22 @@ acetaminophen	AH S IY T AH M IH N AH F EH N	uh-see-tuh-mih-nuh-fehn	owner 2026-1
 acetylsalicylic	AH S IY T AH L S AE L IH S IH L IH K	uh-see-tuhl-sa-lih-sih-lihk	owner 2026-12-01
 adenocard	AH D EH N AH K AA R D	uh-deh-nuh-kahrd	owner 2026-12-01
 adenosine	AH D EH N AH S IY N	uh-deh-nuh-seen	owner 2026-12-03
+afib	EY F IH B	ay-fihb	owner 2026-12-12
 amio	AE M IY OW	a-mee-oh	owner 2026-12-01
 amiodarone	AE M IY OW D AH R OW N	a-mee-oh-duh-rohn	owner 2026-12-01
 amiodarone	AH M IY OW D AH R OW N	uh-mee-oh-duh-rohn	owner 2026-12-01
+anticonvulsant	AE N T IY K AH N V AH L S AH N T	an-tee-kuhn-vuhl-suhnt	owner 2026-12-12
+anticonvulsant	AE N T AY K AH N V AH L S AH N T	an-ty-kuhn-vuhl-suhnt	owner 2026-12-12
+atro	AE T R OW	a-troh	owner 2026-12-12
+atrop	AE T R AA P	a-trahp	owner 2026-12-12
 atropen	AE T R OW P EH N	a-troh-pehn	owner 2026-12-01
 atropine	AE T R OW P IY N	a-troh-peen	owner 2026-12-01
+atrov	AE T R OW V	a-trohv	owner 2026-12-12
 atrovent	AE T R OW V EH N T	a-troh-vehnt	owner 2026-12-01
 bicarb	B AY K AA R B	by-kahrb	owner 2026-12-01
+bronchospasm	B R AA NG K OW S P AE Z AH M	brahng-koh-spa-zuhm	owner 2026-12-12
 buprenorphine	B Y UW P R EH N AO R F IY N	byoo-preh-nawr-feen	owner 2026-12-03
+cardioversion	K AA R D IY OW V ER ZH AH N	kahr-dee-oh-ver-zhuhn	owner 2026-12-12
 cardizem	K AA R D IH Z EH M	kahr-dih-zehm	owner 2026-12-05
 cordarone	K AO R D ER OW N	kawr-der-ohn	owner 2026-12-01
 cyanokit	S AY AE N AH K IH T	sy-a-nuh-kiht	owner 2026-12-01
@@ -30,15 +40,38 @@ diltiazem	D IH L T AY AH Z EH M	dihl-ty-uh-zehm	owner 2026-12-03
 diltiazem	D IH L T IY AH Z EH M	dihl-tee-uh-zehm	owner 2026-12-05
 diphenhydramine	D AY F EH N HH AY D R AH M IY N	dy-fehn-hy-druh-meen	owner 2026-12-01
 droperidol	D R OW P EH R IH D AA L	droh-peh-rih-dahl	owner 2026-12-01
+emesis	EH M AH S IH S	eh-muh-sihs	owner 2026-12-12
 epi	EH P IY	eh-pee	owner 2026-12-01
+epilepticus	EH P AH L EH P T IH K AH S	eh-puh-lehp-tih-kuhs	owner 2026-12-12
 epinephrine	EH P IH N EH F R IH N	eh-pih-neh-frihn	owner 2026-12-03
 epinephrine	EH P IH N EH F R IY N	eh-pih-neh-freen	owner 2026-12-05
+epistaxis	EH P IH S T AE K S IH S	eh-pih-stak-sihs	owner 2026-12-12
+etoh	IY T IY OW EY CH	ee-tee-oh-aych	owner 2026-12-12
+extrapyramidal	EH K S T R AH P ER AE M AH D AH L	ehk-struh-per-a-muh-duhl	owner 2026-12-12
+extrapyramidal	EH K S T R AH P IH R AE M IH D AH L	ehk-struh-pih-ra-mih-duhl	owner 2026-12-12
 fentanyl	F EH N T AH N IH L	fehn-tuh-nihl	owner 2026-12-01
 fentanyl	F EH N T N IH L	fehnt-nihl	owner 2026-12-01
+gluca	G L UW K AH	gloo-kuh	owner 2026-12-12
 glucagen	G L UW K AH JH EH N	gloo-kuh-jehn	owner 2026-12-01
 glucagen	G L UW K AH G AA N	gloo-kuh-gahn	owner 2026-12-05
 glucagon	G L UW K AH G AA N	gloo-kuh-gahn	owner 2026-12-03
+hydrofluoric	HH AY D R OW F L AO R IH K	hy-droh-flaw-rihk	owner 2026-12-12
+hydrofluoric	HH AY D R OW F L UH R IH K	hy-droh-fluu-rihk	owner 2026-12-12
 hydroxocobalamin	HH AY D R AA K S OW K OW B AE L AH M IH N	hy-drahk-soh-koh-ba-luh-mihn	owner 2026-12-01
+hyperk	HH AY P ER K EY	hy-per-kay	owner 2026-12-12
+hyperkalaemia	HH AY P ER K AH L IY M IY AH	hy-per-kuh-lee-mee-uh	owner 2026-12-12
+hyperkalemia	HH AY P ER K AH L IY M IY AH	hy-per-kuh-lee-mee-uh	owner 2026-12-12
+hyperkalemic	HH AY P ER K AH L IY M IH K	hy-per-kuh-lee-mihk	owner 2026-12-12
+hypoglycaemia	HH AY P OW G L AY S IY M IY AH	hy-poh-gly-see-mee-uh	owner 2026-12-12
+hypotensive	HH AY P OW T EH N S IH V	hy-poh-tehn-sihv	owner 2026-12-12
+hypovolaemia	HH AY P OW V AA L IY M IY AH	hy-poh-vah-lee-mee-uh	owner 2026-12-12
+hypovolaemia	HH AY P OW V OW L IY M IY AH	hy-poh-voh-lee-mee-uh	owner 2026-12-12
+hypovolaemic	HH AY P OW V AA L IY M IH K	hy-poh-vah-lee-mihk	owner 2026-12-12
+hypovolaemic	HH AY P OW V OW L IY M IH K	hy-poh-voh-lee-mihk	owner 2026-12-12
+hypovolemia	HH AY P OW V AA L IY M IY AH	hy-poh-vah-lee-mee-uh	owner 2026-12-12
+hypovolemia	HH AY P OW V OW L IY M IY AH	hy-poh-voh-lee-mee-uh	owner 2026-12-12
+hypovolemic	HH AY P OW V AA L IY M IH K	hy-poh-vah-lee-mihk	owner 2026-12-12
+hypovolemic	HH AY P OW V OW L IY M IH K	hy-poh-voh-lee-mihk	owner 2026-12-12
 inapsine	IH N AE P S IY N	ih-nap-seen	owner 2026-12-01
 ipratropium	IH P R AH T R OW P IY AH M	ih-pruh-troh-pee-uhm	owner 2026-12-01
 ketalar	K EH T AH L AA R	keh-tuh-lahr	owner 2026-12-01
@@ -49,17 +82,38 @@ lignocaine	L IH G N AH K EY N	lihg-nuh-kayn	owner 2026-12-01
 midaz	M IH D AE Z	mih-daz	owner 2026-12-01
 naloxone	N AE L AA K S OW N	na-lahk-sohn	owner 2026-12-05
 narcan	N AA R K AE N	nahr-kan	owner 2026-12-01
+neonate	N IY OW N EY T	nee-oh-nayt	owner 2026-12-12
+neonate	N IY AH N EY T	nee-uh-nayt	owner 2026-12-12
 norepi	N AO R EH P IY	naw-reh-pee	owner 2026-12-01
 norepinephrine	N AO R EH P AH N EH F R IH N	naw-reh-puh-neh-frihn	owner 2026-12-01
 norepinephrine	N AO R EH P IH N EH F R IY N	naw-reh-pih-neh-freen	owner 2026-12-01
 olanzapine	OW L AE N Z AH P IY N	oh-lan-zuh-peen	owner 2026-12-05
 ondansetron	AA N D AE N S EH T R AA N	ahn-dan-seh-trahn	owner 2026-12-01
+organophosphate	AO R G AE N OW F AA S F EY T	awr-ga-noh-fahs-fayt	owner 2026-12-12
+organophosphate	AO R G AH N OW F AA S F EY T	awr-guh-noh-fahs-fayt	owner 2026-12-12
+phenobarbital	F IY N OW B AA R B IH T AA L	fee-noh-bahr-bih-tahl	owner 2026-12-12
+pointes	P W AE N T	pwant	owner 2026-12-12
 pralidoxime	P R AE L IH D AA K S IY M	pra-lih-dahk-seem	owner 2026-12-01
 protopam	P R OW T AH P AE M	proh-tuh-pam	owner 2026-12-01
 proventil	P R OW V EH N T IH L	proh-vehn-tihl	owner 2026-12-01
+psvt	P IY EH S V IY T IY	pee-ehs-vee-tee	owner 2026-12-12
+pulseless	P AH L S L AH S	puhl-sluhs	owner 2026-12-12
+pvtach	P IY V IY T AE K	pee-vee-tak	owner 2026-12-12
+rass	R AE S	ras	owner 2026-12-12
 rocuronium	R OW K Y UH R OW N IY AH M	roh-kyuu-roh-nee-uhm	owner 2026-12-01
+rvr	AA R V IY AA R	ahr-vee-ahr	owner 2026-12-12
+stemi	S T EH M IY	steh-mee	owner 2026-12-12
+stridor	S T R AY D ER	stry-der	owner 2026-12-12
 subutex	S AH B Y AH T EH K S	suh-byuh-tehks	owner 2026-12-01
+supraventricular	S UW P R AH V EH N T R IH K Y UW L ER	soo-pruh-vehn-trih-kyoo-ler	owner 2026-12-12
+supraventricular	S UW P R AH V EH N T R IH K Y AH L ER	soo-pruh-vehn-trih-kyuh-ler	owner 2026-12-12
+tach	T AE K	tak	owner 2026-12-12
+torsade	T AO R S AA D	tawr-sahd	owner 2026-12-12
+torsades	T AO R S AA D	tawr-sahd	owner 2026-12-12
+torsades	T AO R S AA D Z	tawr-sahdz	owner 2026-12-12
+toxicologic	T AA K S IH K AH L AA JH IH K	tahk-sih-kuh-lah-jihk	owner 2026-12-12
 tranexamic	T R AE N EH K S AE M IH K	tra-nehk-sa-mihk	owner 2026-12-01
+ttm	T IY T IY EH M	tee-tee-ehm	owner 2026-12-12
 ventolin	V EH N T OW L IH N	vehn-toh-lihn	owner 2026-12-01
 versed	V ER S EY D	ver-sayd	owner 2026-12-01
 versed	V ER S EH D	ver-sehd	owner 2026-12-01

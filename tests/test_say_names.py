@@ -25,7 +25,9 @@ def test_every_signed_word_is_spoken_as_its_first_signed_line():
     """Unless the owner ruled it by ear since: the voice only (versed 2026-12-03; pralidoxime,
     atropen 2026-12-05: "Keep my signed hearing lines ... these changes are for speech only")."""
     signed = {}
-    for w, phones, _, _ in signed_rows():
+    for w, phones, _, read in signed_rows():
+        if read == "owner 2026-12-12":     # round 4: signed for hearing only; the voice is unchanged
+            continue
         signed.setdefault(w, []).append(phones)
     spoken = {w: (re.sub(r"\d", "", p), source) for w, p, source, _ in ROWS}
     assert len(ROWS) == len(spoken) and set(signed) <= set(spoken)

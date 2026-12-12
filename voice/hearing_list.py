@@ -91,10 +91,10 @@ def model_fingerprint(model_dir) -> str:
 
 
 def model_id(model_dir) -> dict:
-    """model_am_sha256 stays for one release, for readers that still compare it (the portal)."""
+    """The model's name and fingerprint. (model_am_sha256, kept for one release for the portal,
+    left with the round 4 rebuild, 2026-12-12.)"""
     d = pathlib.Path(model_dir)
-    h = hashlib.sha256((d / "am" / "final.mdl").read_bytes()).hexdigest()
-    return {"model": d.name, "model_am_sha256": h, "model_sha256": model_fingerprint(d)}
+    return {"model": d.name, "model_sha256": model_fingerprint(d)}
 
 
 def check_model(model_dir, grammar: dict) -> None:

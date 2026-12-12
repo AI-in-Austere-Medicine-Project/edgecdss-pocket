@@ -85,12 +85,6 @@ def test_roc_still_asks():
 
 # ── the dry run: synthetic held-out voices, before the spoken replay ─────────
 
-# Step 6a (2026-12-12) changed the hearing list; the synthetic dry runs were recorded on the one
-# before it. They are run again after the step 2 model rebuild, which changes the list once more.
-_DRY_RUN_DUE = pytest.mark.xfail(strict=True, reason="dry run recorded before step 6a; re-run after the model rebuild")
-
-
-@_DRY_RUN_DUE
 def test_the_dry_run_is_of_this_grammar():
     digest = hashlib.sha256((ROOT / "voice" / "hearing_list.json").read_bytes()).hexdigest()
     assert DRYRUN["grammar_sha256"] == digest

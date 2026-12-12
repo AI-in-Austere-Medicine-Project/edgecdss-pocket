@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "cc9bb50df6f9b0669cb004ac9e5cf229e228e3421087ae598c35c48959b2e188",
+ "grammar_sha256": "ad4fff45b485d0711865c9bd8f1abc164caeb6c6d0030094f18745cf5594b714",
  "voices": [
   "af_nicole",
   "am_liam",
@@ -7,7 +7,7 @@
  ],
  "names": 83,
  "clips": 249,
- "heard": 243,
+ "heard": 242,
  "heard_as_another_drug": 0,
  "rows": [
   {
@@ -407,7 +407,7 @@
    "asks": [],
    "voice": "af_nicole",
    "heard": "cordarone",
-   "decoder": "base",
+   "decoder": "spelled",
    "heard_as": [
     "amiodarone"
    ],
@@ -560,12 +560,10 @@
    "primary": "aspirin",
    "asks": [],
    "voice": "af_nicole",
-   "heard": "asa",
+   "heard": "say",
    "decoder": "spelled",
-   "heard_as": [
-    "aspirin"
-   ],
-   "turn": "Adult? Say adult, or give the age or the weight."
+   "heard_as": [],
+   "turn": "Not recognised."
   },
   {
    "drug": "aspirin",
@@ -2532,13 +2530,13 @@
     "norepinephrine"
    ],
    "voice": "bf_lily",
-   "heard": "lever",
-   "decoder": "spelled",
+   "heard": "levophed",
+   "decoder": "base",
    "heard_as": [
-    "levofloxacin",
+    "epinephrine",
     "norepinephrine"
    ],
-   "turn": "Levofloxacin or norepinephrine?"
+   "turn": "Epinephrine or norepinephrine?"
   },
   {
    "drug": "norepinephrine",
@@ -3090,7 +3088,7 @@
    "primary": "sodium bicarbonate",
    "asks": [],
    "voice": "am_liam",
-   "heard": "they cord",
+   "heard": "[unk]",
    "decoder": "spelled",
    "heard_as": [],
    "turn": "Not recognised."
