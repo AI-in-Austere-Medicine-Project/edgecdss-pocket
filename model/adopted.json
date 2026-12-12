@@ -1,9 +1,9 @@
 {
- "note": "The hearing model Pocket uses (owner, 2026-12-01, ADOPTION.md part 3). Built by model/build.sh from grammar/pronunciations.tsv; published as a GitHub Release asset. device/install.sh, device/setup_voice.sh, voice/push_to_talk.py and the portal's pin read it; voice/hearing_list.json must carry the same model_sha256.",
- "name": "vosk-model-small-en-us-0.15-pocket-08194adc54f9",
- "url": "https://github.com/AI-in-Austere-Medicine-Project/edgecdss-pocket/releases/download/model-08194adc54f9/vosk-model-small-en-us-0.15-pocket-08194adc54f9.zip",
- "zip_sha256": "72a63b0bce8dd2340349e556632893fc2e374319977d0a65eae1f67b2dc2335b",
- "model_sha256": "08194adc54f9b596867d79adc9cbe53048fa075c4380085d028fa416f94564d1",
+ "note": "The hearing model Pocket uses (owner, 2026-12-01, ADOPTION.md part 3). Built by model/build.sh from grammar/pronunciations.tsv; published as a GitHub Release asset. device/install.sh, voice/push_to_talk.py and the portal's pin read it; voice/hearing_list.json must carry the same model_sha256.",
+ "name": "vosk-model-small-en-us-0.15-pocket-9c0855fea470",
+ "url": "https://github.com/AI-in-Austere-Medicine-Project/edgecdss-pocket/releases/download/model-9c0855fea470/vosk-model-small-en-us-0.15-pocket-9c0855fea470.zip",
+ "zip_sha256": "1843f859aa73a9c1ab6ad1f48c80cc394a7635dfa60445ff789af2d88603c437",
+ "model_sha256": "9c0855fea470b4f2a25eabc74dd19a804cda3872d24fbcea684f59c33ff48591",
  "licence": "Apache 2.0 (Alpha Cephei, vosk-model-small-en-us-0.15); graph rebuilt by edgecdss-pocket",
  "fallback": {
   "name": "vosk-model-small-en-us-0.15",

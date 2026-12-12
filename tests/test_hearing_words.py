@@ -36,12 +36,6 @@ def test_letters_are_said_as_letters_and_phrases_as_words():
     assert dryrun_words.prompt("in") == "i n"
 
 
-# Step 6a (2026-12-12) changed the hearing list; the synthetic dry runs were recorded on the one
-# before it. They are run again after the step 2 model rebuild, which changes the list once more.
-_DRY_RUN_DUE = pytest.mark.xfail(strict=True, reason="dry run recorded before step 6a; re-run after the model rebuild")
-
-
-@_DRY_RUN_DUE
 def test_the_check_is_of_this_grammar_in_the_held_out_voices():
     digest = hashlib.sha256((ROOT / "voice" / "hearing_list.json").read_bytes()).hexdigest()
     assert D["grammar_sha256"] == digest
@@ -54,11 +48,12 @@ def test_the_misses_are_recorded_word_by_word():
     """116 of 123 clips on this grammar (the rebuilt model, 2026-12-01; 111 before, when "no"
     was heard as "know" in every voice, and "io" and "home" were missed). "in the vein" is
     heard as "and the vein", which the parser reads as IV: heard by its meaning. (An earlier
-    synthesis of it was missed; Kokoro's clips differ run to run.)"""
+    synthesis of it was missed; Kokoro's clips differ run to run.) 2026-12-12, round 4 model
+    (9c0855fea470) on the step 6a list: 117 of 123; "list drugs" is heard now that asa is gone."""
     missed = {r["word"] for r in D["rows"] if not r["ok"]}
-    assert {"in", "im", "po", "new patient", "drugs", "list drugs"} == missed
+    assert {"in", "im", "po", "new patient", "drugs"} == missed
     assert all(r["ok"] for r in D["rows"] if r["word"] in ("no", "io", "home"))
-    assert D["heard"] == sum(r["ok"] for r in D["rows"]) == 116 and D["clips"] == 123
+    assert D["heard"] == sum(r["ok"] for r in D["rows"]) == 117 and D["clips"] == 123
 
 
 def test_a_clip_is_heard_only_as_its_own_meaning():

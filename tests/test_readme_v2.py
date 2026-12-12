@@ -43,7 +43,7 @@ def test_the_manifest_counts_are_stated_as_the_manifests():
 def test_the_word_count_is_the_hearing_lists():
     """The hearing list's words, less Vosk's unknown-word token."""
     real = [w for w in WORDS if w != "[unk]"]
-    assert _row("Words it can hear") == len(real) == 517
+    assert _row("Words it can hear") == len(real) == 558
     assert f"Pocket's own {len(real)} words" in README
 
 
