@@ -63,3 +63,16 @@ def test_no_outdated_line_from_section_2b_is_left():
 def test_every_relative_link_resolves():
     for link in re.findall(r"\]\((?!https?:)([^)#]+)", README):
         assert (ROOT / link).exists(), link
+
+
+LIMIT_CONDITIONS = ('- Pocket understands nine stated conditions, and any other condition word stops the '
+                    'request ("Not recognised."). "A fib" is not yet heard.')
+
+
+def test_the_known_limits_say_which_conditions_are_understood_and_that_a_fib_is_not_heard():
+    """Owner, 2026-12-12, after step 6a (#86) and the round 4 model (#87): "A fib" was heard as
+    "fib" in all three synthetic voices."""
+    from grammar.vocabulary import CONDITION_PATTERNS
+    assert len(CONDITION_PATTERNS) == 9
+    limits = README.split("## Known limits", 1)[1].split("\n## ", 1)[0]
+    assert LIMIT_CONDITIONS in limits
