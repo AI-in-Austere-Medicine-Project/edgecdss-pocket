@@ -102,6 +102,16 @@ def say_routes(text: str) -> str:
     return sentence(text) if starts else text
 
 
+# A signed line in a hold, said aloud (owner, by ear, 2026-12-12): a slash between words is
+# "or", as between routes, and capital letters are said one by one ("QTc" is "Q T C").
+_LETTERS_WORD = re.compile(r"(?<![A-Za-z])[A-Z]{2,}[a-z]?(?![A-Za-z])")
+
+
+def say_held(text: str) -> str:
+    text = re.sub(r"(?<=[A-Za-z])/(?=[A-Za-z])", " or ", text)
+    return _LETTERS_WORD.sub(lambda m: " ".join(m.group(0).upper()), text)
+
+
 def say_chars(text: str) -> str:
     """Read character by character: a version or a hash."""
     names = {".": "point", "+": "plus", "-": "dash"}

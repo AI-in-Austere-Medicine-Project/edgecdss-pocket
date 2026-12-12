@@ -137,9 +137,27 @@ def held_lines(e: dict, conditions) -> list:
 
 
 def _said_line(line: str) -> str:
-    """A signed line after "is contraindicated with": its first letter lowered, unless the
+    """A signed line after "is contraindicated": its first letter lowered, unless the
     line starts with letters in capitals ("QT")."""
     return line if line[1:2].isupper() else line[:1].lower() + line[1:]
+
+
+# The words before a signed line in a hold, judged by ear (owner, 2026-12-12); the signed
+# text itself stays word for word. Any line not listed takes "with".
+HOLD_LEAD = {"Routine dialysis patients": "in", "History of long QT syndrome": "with a"}
+
+
+def _held_phrase(lines: list) -> tuple:
+    """(written, spoken) for the lines a hold names, after "is contraindicated". A run of
+    lines that each take "with" shares one ("with A and B")."""
+    written, spoken, last = [], [], None
+    for line in lines:
+        lead = HOLD_LEAD.get(line, "with")
+        head = "" if lead == "with" and last == "with" else lead + " "
+        written.append(head + _said_line(line))
+        spoken.append(head + words.say_held(_said_line(line)))
+        last = lead
+    return _choice(written, " and "), _choice(spoken, " and ")
 
 
 def _said(turn: Turn) -> Turn:
@@ -702,10 +720,11 @@ class Session:
 
     # ── the gate ───────────────────────────────────────────────────────────
 
-    def _hold(self, say: str) -> Turn:
+    def _hold(self, say: str, written: str = "") -> Turn:
+        """`written`, when given, is the screen's form of `say` (a held line's letters)."""
         self.req, self._pending, self._last_entry = Request(), None, None
         self._last_volume = False
-        return Turn("hold", say)
+        return Turn("hold", say, data={"written": written} if written else {})
 
     def _next(self) -> Turn:
         req, patient = self.req, self.patient
@@ -842,8 +861,9 @@ class Session:
         """A gate, as EdgeCDSS's A12: no read-back, no dose. It says why it held and stops: a
         hold never names another drug as an alternative (owner ruling, 2026-12-07). It says the
         signed contraindication text, not the shorter word said (owner ruling 2, 2026-12-12)."""
-        said = [_said_line(line) for line in held_lines(entry, held)]
-        return self._hold(f"Held. {words.sentence(name)} is contraindicated with {_choice(said, ' and ')}.")
+        written, spoken = _held_phrase(held_lines(entry, held))
+        lead = f"Held. {words.sentence(name)} is contraindicated "
+        return self._hold(lead + spoken + ".", written=lead + written + ".")
 
     def _read_back(self, entry, name, cls, name_label, route_said) -> Turn:
         self._pending = entry
