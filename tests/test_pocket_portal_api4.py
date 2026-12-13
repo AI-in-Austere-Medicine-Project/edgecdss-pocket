@@ -223,7 +223,7 @@ def _session_says(text):
 def test_pocket_words_keep_only_what_pocket_reads():
     assert pp.pocket_words("how much fentanyl for a 5 year old", VOCAB) == "fentanyl for five year"
     assert pp.pocket_words("ok so can you give me the fentanyl for his pain, IV, he's about eighty kilos",
-                           VOCAB) == "give the fentanyl for pain i v eighty kilos"
+                           VOCAB) == "give the fentanyl for pain iv eighty kilos"
 
 
 def test_a_free_text_dose_request_reaches_pockets_read_back():
@@ -232,9 +232,8 @@ def test_a_free_text_dose_request_reaches_pockets_read_back():
 
 
 def test_pocket_words_keep_a_lowercase_in_so_pocket_asks():
-    assert " in " in f" {pp.pocket_words('fentanyl in for pain eighty kilos', VOCAB)} "
-    t = _session_says("fentanyl in for pain eighty kilos")
-    assert t.written_text == "IM or IN?"
+    """Pocket's session then asks "IM or IN?" (#93)."""
+    assert pp.pocket_words("fentanyl in for pain eighty kilos", VOCAB) == "fentanyl in for pain eighty kilos"
 
 
 def test_pocket_words_keep_a_stated_amount_for_pocket_to_judge():

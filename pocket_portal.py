@@ -26,10 +26,10 @@ from voice import spoken as _spoken
 __all__ = ["API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures",
            "session", "start_up_line", "menu", "choices", "vocabulary", "read", "drug_names", "words",
            "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names",
-           "help_text", "names_a_drug", "dose_request", "signed_uses"]
+           "help_text", "names_a_drug", "dose_request", "signed_uses", "pocket_words"]
 
 API_VERSION = 4          # 2: menu and choices, for taps (owner, 2026-12-06); 3: help_text (2026-12-07);
-                         # 4: names_a_drug, dose_request, signed_uses, for EdgeCDSS v6's router
+                         # 4: names_a_drug, dose_request, signed_uses, pocket_words, for EdgeCDSS v6's router
 ROOT = pathlib.Path(__file__).resolve().parent
 
 BankRefused = _bank.BankRefused
@@ -210,34 +210,46 @@ def _free_tokens(text: str) -> list:
     return _parser.tokens(_spoken.normalise(text if all_capitals else _CAPITAL_IN.sub("i n", text)))
 
 
-def _read_known(text: str, vocab):
-    """Pocket's parse of a free-text turn, the words it cannot place skipped: the parser reads a
-    whole request or nothing, so each word it calls unknown is dropped and the rest read again."""
+def _known_tokens(text: str, vocab, keep_in: bool = False) -> list:
+    """The turn's tokens Pocket's parser reads whole, the rest skipped: each word it cannot place is
+    dropped and the rest read again (the parser reads a whole request or nothing). A number of something
+    Pocket does not count ("3 hours", "2 doses") is not kept. keep_in: a lowercase "in" is kept, for
+    Pocket's session to ask "IM or IN?"; left out, it is no route."""
     toks = _free_tokens(text)
     known = vocab.words()
     kept, i = [], 0
     while i < len(toks):
         if toks[i] in _vocabulary.NUMBERS:
             end = _parser._number_run(toks, i)
-            # A number of something Pocket does not count ("3 hours", "2 doses") is not an amount.
             if end < len(toks) and toks[end] not in known:
                 i = end + 1
                 continue
             kept += toks[i:end]
             i = end
             continue
-        # "in" in free text is a preposition ("ketamine in head injury"), not the intranasal route.
-        if toks[i] in known and toks[i] != "in":
+        if toks[i] in known and (keep_in or toks[i] != "in"):
             kept.append(toks[i])
         i += 1
-    toks = kept
-    for _ in range(len(toks) + 1):
-        p = _parser.parse(" ".join(toks), vocab)
+    for _ in range(len(kept) + 1):
+        p = _parser.parse(" ".join(kept), vocab)
         if not p.unknown:
-            return p
+            return kept
         drop = set(p.unknown)
-        toks = [t for t in toks if t not in drop]
-    return _parser.parse("", vocab)
+        kept = [t for t in kept if t not in drop]
+    return []
+
+
+def _read_known(text: str, vocab):
+    """Pocket's parse of a free-text turn, the words it cannot place skipped."""
+    return _parser.parse(" ".join(_known_tokens(text, vocab)), vocab)
+
+
+def pocket_words(text: str, vocab) -> str:
+    """A free-text turn as Pocket's session can read it: the words Pocket reads, in order, the rest left
+    out ("how much fentanyl for a 5 year old" -> "fentanyl for five year"). A lowercase "in" stays, so
+    Pocket asks "IM or IN?"; a stated amount stays, for Pocket to judge. EdgeCDSS hands this to the
+    session; Pocket, not EdgeCDSS, decides the answer."""
+    return " ".join(_known_tokens(text, vocab, keep_in=True))
 
 
 def names_a_drug(text: str, vocab) -> list:
