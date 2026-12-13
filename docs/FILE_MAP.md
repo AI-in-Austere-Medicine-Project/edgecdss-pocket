@@ -130,6 +130,7 @@ Takes words and gives what to say. It is the same on the board, on the web and i
 | `say_names.py` | **Names the owner's way:** Piper reads the sentence, then only a listed name's phonemes (from `grammar/spoken_names.tsv`) are replaced. Screen and log keep the written name. | hand | S, W (the web page's voice), T |
 | `hearing_list.py` | Builds `hearing_list.json` from the drug list and the model. It also gives the model's fingerprint (used by install and the web page). | hand | I, W, T, H |
 | `hearing_list.json` | **The exact list of words the hearing model is allowed to hear** (559 entries), with a fingerprint of the drug list and the model it was built for. | generated: `python -m voice.hearing_list MODEL` (also rewritten by `teach_spellings.py --apply`) | S, W, I (checked against model and list), T |
+| `spoken_lines.json` | **Spoken wording for a signed line the voice rules cannot say** ("/", "+" or "=" between words), proposed line by line; a wording is used only once the owner signs it (2026-12-13). | hand (the owner signs) | S, W, T |
 | `bench.py` | Plays the replay phrases through the hearing model and scores them (used for the 2026-11-11 gate on your voice). | hand | H (`device/RADXA.md`) |
 
 ## `tools/`: things run by hand (not on the device's path)
@@ -206,6 +207,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_say_names.py` | Names are spoken as signed and as you ruled by ear (midazolam as "Versed", tranexamic acid as "T X A"); routes, numbers and units are not changed; the screen and log keep the written name. | hand | T |
 | `test_spoken_routes.py` | Routes are said as words ("eye vee"), never as bare letters. | hand | T |
 | `test_step_reader.py` | The RSI step reader on your signed steps. | hand | T |
+| `test_spoken_numbers.py` | Numbers and units in a signed line said in words; a line the rules cannot say fails until its spoken wording is signed. | hand | T |
 | `test_teach_spellings.py` | The spelling step from the teach page. | hand | T |
 | `test_sounds_like_split.py` | Layout batch 5: the live spellings file keeps exactly the 10 sections Pocket reads, the 14 history sections are in `docs/history/`, the two together are the old file byte for byte, and hearing loads the same spellings. | hand | T |
 | `test_vocabulary.py` | The word list comes from the drug list, and nothing outside it is recognised. | hand | T |
