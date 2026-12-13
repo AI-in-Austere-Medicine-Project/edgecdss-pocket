@@ -34,6 +34,13 @@ from engine.volume_words import (_MG, NO_SIGNED_VIAL, ONE_MIL_SYRINGE, _vial_phr
                                  _volume_words)
 
 _CAPITAL_IN = re.compile(r"(?<![A-Za-z])IN(?![A-Za-z])")
+
+
+def _all_capitals(text: str) -> bool:
+    """A turn typed all in capitals ("MIDAZOLAM IN SEIZURE"): its "IN" is read as "in" and asks
+    (owner, 2026-12-13). "IN" alone is not such a turn: it is the route, typed."""
+    words = [w for w in re.findall(r"[A-Za-z]+", text) if w != "IN"]
+    return bool(words) and not any(c.islower() for c in text)
 ROUTE_ORDER = ("IV", "IM", "IN", "PO", "NEB")
 CAPPED = "Capped at the signed maximum."
 # A child's dose never exceeds the adult dose (owner rule, 2026-12-06): a cap that is the adult
@@ -283,7 +290,7 @@ class Session:
         sound-alike checks confuse ask "X or Y?" first: typed text cannot be misheard. One
         exception, typed or spoken: a lowercase "in" asks "IM or IN?" (owner, 2026-12-13).
         Every line comes back with routes as they are said (words.say_routes)."""
-        if not spoken:
+        if not spoken and not _all_capitals(text):
             text = _CAPITAL_IN.sub("i n", text)     # a typed capital "IN" is the route (owner, 2026-12-13)
         return _said(self._turn(text, spoken))
 
