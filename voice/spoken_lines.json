@@ -1,0 +1,30 @@
+{
+ "_comment": [
+  "Spoken wording for a signed line the voice rules cannot say: \"/\", \"+\" or \"=\" between words",
+  "(owner, 2026-12-13: \"propose spoken wording per line for my signature\"). The signed text is unchanged on",
+  "screen; only what is said differs. A wording is used only once \"signed\" is true, set by the owner.",
+  "\"spoken\" is exactly what the voice says for the whole line."
+ ],
+ "lines": {
+  "Confirm equipment availability and function: Suction, oxygen source, self-inflating bag and mask, oral & nasal airways, ETT with stylet and/or bougie, supraglottic airway, surgical airway kit, drugs, monitors, ventilator, laryngoscope- direct and video, CO2 detector.": {
+   "spoken": "Confirm equipment availability and function: Suction, oxygen source, self-inflating bag and mask, oral and nasal airways, ETT with stylet or bougie, or both, supraglottic airway, surgical airway kit, drugs, monitors, ventilator, laryngoscope- direct and video, CO2 detector.",
+   "signed": false,
+   "why": "\"and/or bougie\" said as \"or bougie, or both\""
+  },
+  "Administer medications: Initiate RSI. ALWAYS SEDATE PRIOR TO PARALYZING. Sedative/hypnotic: Ketamine (First Line) IV/IO. Unstable patients require reduced dosage of induction agent.": {
+   "spoken": "Administer medications: Initiate RSI. ALWAYS SEDATE PRIOR TO PARALYZING. Sedative hypnotic: Ketamine (First Line) eye vee or eye oh. Unstable patients require reduced dosage of induction agent.",
+   "signed": false,
+   "why": "\"Sedative/hypnotic\" said as \"Sedative hypnotic\""
+  },
+  "Confirm tracheal intubation: Visualize tube passing between the vocal cords. Easy chest rise, equal axillary breath sounds/absence of gastric insufflation, CO2 Calorimeter, and \"fog\" in ETT. Wave form or digital capnography": {
+   "spoken": "Confirm tracheal intubation: Visualize tube passing between the vocal cords. Easy chest rise, equal axillary breath sounds and absence of gastric insufflation, CO2 Calorimeter, and \"fog\" in ETT. Wave form or digital capnography.",
+   "signed": false,
+   "why": "\"breath sounds/absence\" said as \"breath sounds and absence\""
+  },
+  "Unable to Intubate: Can You Mask Ventilate? Improve position, video laryngoscope, gum elastic bougie change blade/operator.": {
+   "spoken": "Unable to Intubate: Can You Mask Ventilate? Improve position, video laryngoscope, gum elastic bougie change blade or operator.",
+   "signed": false,
+   "why": "\"blade/operator\" said as \"blade or operator\""
+  }
+ }
+}

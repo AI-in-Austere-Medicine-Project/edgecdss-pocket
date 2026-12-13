@@ -1,4 +1,6 @@
 """Numbers and units written out. number_words is EdgeCDSS server/spoken.py's."""
+import json
+import pathlib
 import re
 
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve "
@@ -123,16 +125,51 @@ def say_chars(text: str) -> str:
 
 # A signed procedure step said aloud (owner, 2026-11-20): the text is read as signed; only
 # its symbols, units and numbers are written out, in this order. The written form keeps it.
+# Spoken numbers (owner, 2026-12-13): ordinals, >= and <=, a measure given in two units
+# ("3.25in/8cm"), mL/kg, mmHg, cm H2O, hours ("24-48h"), inches, centimetres, millimetres,
+# "> 30" and a ratio ("1:4") are said in words too. A number inside a name ("EtCO2") is not an
+# amount and is left to the voice. What the rules cannot say is listed by unsaid().
+_N = r"(?<![A-Za-z\d.])(\d+(?:\.\d+)?)"
+_ORDINALS = ("zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth "
+             "thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth").split()
 _STEP_SAY = [
+    (r"(?<![A-Za-z\d.])(\d{1,2})(?:st|nd|rd|th)\b", lambda m: _ORDINALS[int(m.group(1))]),
+    (r"\s*(?:>=|≥)\s*", " at least "), (r"\s*(?:<=|≤)\s*", " at most "),
+    (_N + r"\s*(in|cm|mm)\s*/\s*(\d+(?:\.\d+)?)\s*(in|cm|mm)\b", r"\1 \2 or \3 \4"),
+    (r"\bmL/kg\b", "millilitres per kilogram"), (r"\bmmHg\b", "millimetres of mercury"),
+    (r"\bcm ?H2O\b", "centimetres of water"),
     (r"≈\s*", "about "), (r"\s*→\s*", ", then "), (r"\bw/\s", "with "), (r"\s*&\s*", " and "),
-    (r"<\s*", "under "), (r"(\d)\s*-\s*(\d)", r"\1 to \2"), (r"\b2nd\b", "second"),
+    (r"<\s*", "under "), (r"\s*>\s*(?=\d)", " over "), (r"(\d)\s*-\s*(\d)", r"\1 to \2"),
+    (_N + r"\s*:\s*(\d+)(?!\d)", r"\1 to \2"),
+    (_N + r"\s*(?:h|hr|hrs)\b", r"\1 hours"), (_N + r"\s*in\b(?!\s+\d)", r"\1 inches"),
+    (_N + r"\s*cm\b", r"\1 centimetres"), (_N + r"\s*mm\b", r"\1 millimetres"),
     (r"(\d)\s*L/min\b", r"\1 litres per minute"), (r"(\d)\s*mg/kg\b", r"\1 milligrams per kilogram"),
     (r"(\d)\s*mg\b", r"\1 milligrams"), (r"(\d)\s*%", r"\1 percent"),
     (r"\bIAW\b", "in accordance with"),
 ]
 
+# A signed line with "/", "+" or "=" between words is said by its own wording, signed by the
+# owner line by line (owner, 2026-12-13): voice/spoken_lines.json. Only a signed wording is used.
+_SPOKEN_LINES_FILE = pathlib.Path(__file__).resolve().parents[1] / "voice" / "spoken_lines.json"
+SPOKEN_LINES = json.loads(_SPOKEN_LINES_FILE.read_text(encoding="utf-8"))["lines"]
+
+_NUMBER_WORD = (r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen"
+                r"|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy"
+                r"|eighty|ninety|hundred)")
+_UNSAID = re.compile(r"(?<![A-Za-z])\d+|[/+=<>≥≤%]|\w:\w*\d"
+                     rf"|\b{_NUMBER_WORD}(?:-\w+)?\s+(?:mL|ml|kg|cm|mm|mcg|mg|h|hr|hrs|in|L)\b")
+
+
+def unsaid(spoken: str) -> list:
+    """What the voice could not say in a spoken line, in order: a digit outside a name, a symbol
+    ("/", "+", "=", "<", ">", "%"), or a unit left as letters after a number. [] when clean."""
+    return [m.group(0) for m in _UNSAID.finditer(spoken)]
+
 
 def say_step(text: str) -> str:
+    for line, entry in SPOKEN_LINES.items():
+        if entry.get("signed") is True and line in text:
+            text = text.replace(line, entry["spoken"])
     for pattern, repl in _STEP_SAY:
         text = re.sub(pattern, repl, text)
     # Numbers alone are written out; one inside a name ("CO2", "FiO2") is left to the voice.
