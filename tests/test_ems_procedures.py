@@ -30,9 +30,11 @@ def _steps(raw):
 def test_the_signed_steps_file_is_unchanged():
     """The sha256 of bank/ems/procedures.json at tag pre-v2.0-archive. There its step text,
     order and branch were compared with the PFC steps file (the text as signed 2026-11-20),
-    and each dose with the PFC dose it was: unchanged but for 6 and 6b, amended by the owner."""
+    and each dose with the PFC dose it was: unchanged but for 6 and 6b, amended by the owner.
+    Re-pinned 2026-12-12 for the owner's failed-airway ruling (FA4C and child_under; no other
+    step text changed), was 2d9c483b61b4b7ef4750e03a000f25cf1569f9733bc8ecb821d53d85773888de."""
     assert hashlib.sha256(EMS_FILE.read_bytes()).hexdigest() == (
-        "2d9c483b61b4b7ef4750e03a000f25cf1569f9733bc8ecb821d53d85773888de")
+        "77d2f2f870f98ff1f8adc54e621be3fce238b6b7dfe0bd3d165ddf4ec4b6f361")
 
 
 def test_the_childs_linked_dose_gives_the_dose_the_step_states():

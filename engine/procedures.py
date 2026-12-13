@@ -56,7 +56,7 @@ class Procedure:
     date: str
     order: dict             # "adult" | "child" -> [step id]
     steps: dict             # step id -> Step
-    child_under: dict       # {"years", "replace", "with"} or {}
+    child_under: dict       # {"years", "replace": {step id: the child's step id}} or {}
     branch: dict = dataclasses.field(default_factory=dict)   # {"ask", "yes", "no"} or {}
     child_held: str = ""    # said instead of any step for a child (owner, 2026-11-23); "" reads the child order
 
@@ -66,8 +66,9 @@ class Procedure:
 
     def for_patient(self, child: bool, years) -> list:
         """The steps for this patient, in the signed order. For a child under
-        child_under["years"] (or of unknown age), one step is replaced (Q3: P5 replaces
-        only the surgical airway line)."""
+        child_under["years"] (or of unknown age), the steps in child_under["replace"] are
+        replaced (owner, 2026-12-12: P5 replaces the surgical cricothyroidotomy wording on
+        both failed-airway branches; it was the yes branch only, Q3)."""
         return [self.steps[i] for i in self._for(self.order["child" if child else "adult"], child, years)]
 
     def answer(self, said: str, child: bool, years) -> Step:
@@ -77,7 +78,7 @@ class Procedure:
     def _for(self, ids, child, years) -> list:
         cu = self.child_under
         if cu and child and (years is None or years < cu["years"]):
-            return [cu["with"] if i == cu["replace"] else i for i in ids]
+            return [cu["replace"].get(i, i) for i in ids]
         return list(ids)
 
 
@@ -130,7 +131,10 @@ def _procedure(raw: dict, bank) -> Procedure:
         ask = str(branch["ask"]).strip().lower()
         if not ask or not any(ask in s.text.lower() for s in steps.values()):
             raise ProceduresRefused(f"{name}: the question is not signed text")
-    used = ([i for ids in order.values() for i in ids] + ([cu["replace"], cu["with"]] if cu else [])
+    if cu and not (isinstance(cu.get("replace"), dict) and cu["replace"]):
+        raise ProceduresRefused(f"{name}: child_under needs the steps it replaces")
+    used = ([i for ids in order.values() for i in ids]
+            + ([i for pair in (cu["replace"].items() if cu else ()) for i in pair])
             + ([branch["yes"], branch["no"]] if branch else []))
     for i in used:
         if i not in steps:

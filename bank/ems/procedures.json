@@ -25,6 +25,11 @@
  ],
  "amended": [
   {
+   "date": "2026-12-12",
+   "by": "owner",
+   "what": "failed airway for a child under 12 or of unknown age: the under-12 line (P5) replaces the surgical cricothyroidotomy wording on both branches. Yes: P5 replaces FA3, as before. No: FA4C, which is FA4's signed start (\"NO → Emergency pathway. Seconds matter. Supraglottic airway.\") followed by P5. An adult, and a child of 12 or more, hear FA3 and FA4 unchanged."
+  },
+  {
    "date": "2026-11-21",
    "by": "owner",
    "what": "failed airway asks \"Can you mask ventilate?\" after FA2 and reads only the answer's step: yes FA3 (P5 for a child under 12 or of unknown age), no FA4. No step text changed."
@@ -299,8 +304,10 @@
    },
    "child_under": {
     "years": 12,
-    "replace": "FA3",
-    "with": "P5"
+    "replace": {
+     "FA3": "P5",
+     "FA4": "FA4C"
+    }
    },
    "branch": {
     "ask": "Can you mask ventilate?",
@@ -332,6 +339,12 @@
      "id": "P5",
      "signed": "as written",
      "text": "Avoid surgical airway in <12 years old - use needle cricothyroidotomy (12-14 gauge), tracheostomy preferred over surgical cricothyroidotomy"
+    },
+    {
+     "id": "FA4C",
+     "signed": "amended by owner, 2026-12-12: FA4 for a child under 12 or of unknown age, its surgical cricothyroidotomy wording replaced by P5",
+     "text": "NO → Emergency pathway. Seconds matter. Supraglottic airway. Avoid surgical airway in <12 years old - use needle cricothyroidotomy (12-14 gauge), tracheostomy preferred over surgical cricothyroidotomy",
+     "original_text": "NO → Emergency pathway. Seconds matter. Supraglottic airway or Surgical cricothyroidotomy."
     }
    ]
   }
