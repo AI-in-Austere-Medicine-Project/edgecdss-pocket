@@ -22,7 +22,7 @@ from grammar.vocabulary import label_tokens
 
 S = boot(log=lambda r: None)
 BANK = S.bank
-ROUTE_WORD = {"IV": "iv", "IM": "im", "IN": "in", "PO": "po", "NEB": "neb"}
+ROUTE_WORD = {"IV": "iv", "IM": "im", "IN": "i n", "PO": "po", "NEB": "neb"}   # "in" asks (owner, 2026-12-13)
 
 
 def who(e):
@@ -137,7 +137,7 @@ def test_a_word_that_fits_two_signed_uses_asks_and_never_picks():
 @pytest.mark.parametrize("said, held", [
     ("ondansetron for chest pain iv eighty kilos adult", "No signed dose of ondansetron for chest pain."),
     ("aspirin for nausea po eighty kilos adult", "No signed dose of aspirin for nausea."),
-    ("naloxone for seizure in eighty kilos adult", "No signed dose of naloxone for seizure."),
+    ("naloxone for seizure i n eighty kilos adult", "No signed dose of naloxone for seizure."),
 ])
 def test_a_word_signed_only_for_another_drug_holds_and_names_this_drugs_uses(said, held):
     t = turn(said)
@@ -199,9 +199,9 @@ def test_ruling_5_seizure_and_seizures_reach_the_anticonvulsant_entries(word, wh
      "Which one: auto-injector, or vial?", "vial", "EMS-019"),
     ("atropine for organophosphate poisoning im eighty kilos adult",
      "Which one: auto-injector, or vial?", "auto injector", "EMS-017"),
-    ("naloxone for opiate overdose in eighty kilos adult",
+    ("naloxone for opiate overdose i n eighty kilos adult",
      "Which one: nasal spray, or vial?", "nasal spray", "EMS-169"),
-    ("naloxone for opiate overdose in eighty kilos adult",
+    ("naloxone for opiate overdose i n eighty kilos adult",
      "Which one: nasal spray, or vial?", "vial", "EMS-170"),
     ("diltiazem for atrial fibrillation iv eighty kilos adult",
      "Which one: initial dose, or second dose?", "second dose", "EMS-054"),
@@ -227,7 +227,7 @@ def test_a_question_tells_apart_two_entries_of_one_use(first, question, answer, 
     ("diltiazem for afib second dose iv eighty kilos adult", "EMS-054"),
     ("diltiazem for afib initial dose iv eighty kilos adult", "EMS-053"),
     ("ketamine for agitated large patient im eighty kilos adult", "EMS-128"),
-    ("naloxone for overdose nasal spray in eighty kilos adult", "EMS-169"),
+    ("naloxone for overdose nasal spray i n eighty kilos adult", "EMS-169"),
     ("atropine for organophosphate vial im eighty kilos adult", "EMS-019"),
 ])
 def test_said_up_front_the_choice_needs_no_question(said, ems):

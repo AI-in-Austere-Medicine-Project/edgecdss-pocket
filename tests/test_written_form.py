@@ -74,7 +74,7 @@ def test_questions_holds_and_the_pair_question_have_both_forms():
     _forms(turn)
     pair = Session(BANK).handle("fentanyl for pain i n eighty kilos", spoken=True)
     assert (pair.written, pair.say) == ("IM or IN?", "Eye em or intranasal?")
-    held = Session(BANK).handle("ketamine for pain in eighty kilos")
+    held = Session(BANK).handle("ketamine for pain i n eighty kilos")
     assert held.written == "No signed IN dose of ketamine for pain."
     _forms(held)
 

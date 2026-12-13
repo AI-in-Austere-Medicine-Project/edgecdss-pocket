@@ -9,7 +9,7 @@ import re
 from typing import Optional
 
 from engine.words import number_words
-from grammar.vocabulary import (AGE_UNITS, CONDITIONS, CONTROL_WORDS, CONTROLS, DOSE_UNITS, FILLERS, NUMBERS, PATIENT, PROCEDURE_TERMS,
+from grammar.vocabulary import (AGE_UNITS, CONDITIONS, CONTROL_WORDS, CONTROLS, DOSE_UNITS, FILLERS, NUMBERS, PATIENT, CHILD_WORDS, PROCEDURE_TERMS,
                                 ROUTE_WORDS, ROUTES, VOLUME_UNITS, WEIGHT_UNITS, Vocabulary)
 
 _ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine".split())}
@@ -218,7 +218,7 @@ def parse(text: str, vocab: Vocabulary) -> Parsed:
             i += 1
             continue
         if t in PATIENT:
-            p.child = p.child or t == "child"
+            p.child = p.child or t in CHILD_WORDS
             p.adult = p.adult or t == "adult"
             estimated = estimated or t == "estimated"
             i += 1
