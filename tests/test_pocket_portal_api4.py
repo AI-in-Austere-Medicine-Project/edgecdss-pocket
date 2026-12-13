@@ -1,0 +1,121 @@
+"""Portal API 4: what EdgeCDSS v6's router reads from Pocket (V6_PLAN.md section 2, rules 3 and 4, and
+section 3; build row 3). "The drug names, the indication words and the dose-request shape all come from
+Pocket (pocket_portal), so there is one vocabulary, not two."
+
+The router's turns are free text, not Pocket requests: "can I give ketamine in head injury?" has words
+Pocket's parser does not know, and parse() reads nothing in it. These three read what Pocket knows in such
+a turn and ignore the rest. None of them gives a dose, and none of them decides a route for the turn:
+that is EdgeCDSS's routing.
+"""
+import pocket_portal as pp
+from engine.bank import BANK_DIR
+
+BANK = pp.load_bank(BANK_DIR)
+VOCAB = pp.vocabulary(BANK)
+DOSE_KEYS = {"rule", "cap", "kit_vial", "dilution", "floor", "quote", "cautions", "serve_cautions", "repeat"}
+
+
+# ── names_a_drug ────────────────────────────────────────────────────────────
+
+def _names(text):
+    return [(n["drug"], n["in_pocket"]) for n in pp.names_a_drug(text, VOCAB)]
+
+
+def test_a_drug_named_in_free_text_is_found():
+    assert _names("can I give ketamine in head injury?") == [("ketamine", True)]
+    assert _names("why ketamine over fentanyl?") == [("ketamine", True), ("fentanyl", True)]
+    assert _names("should I give TXA after 3 hours?") == [("tranexamic acid", True)]
+
+
+def test_a_brand_or_a_medic_name_is_the_generic():
+    assert _names("versed for the seizure") == [("midazolam", True)]
+
+
+def test_a_drug_not_in_pockets_signed_list_is_found_and_marked():
+    named = pp.names_a_drug("what about methylprednisolone", VOCAB)
+    assert [n["drug"] for n in named] == ["methylprednisolone"] and named[0]["in_pocket"] is False
+
+
+def test_no_drug():
+    assert pp.names_a_drug("what do we have for pain?", VOCAB) == []
+    assert pp.names_a_drug("eighty kilos", VOCAB) == []
+    assert pp.names_a_drug("calcium channel blocker overdose", VOCAB) == []   # an indication, not calcium
+
+
+def test_each_name_says_the_words_it_was_found_in():
+    assert pp.names_a_drug("give him some fent", VOCAB) == [] or \
+        pp.names_a_drug("give him some fent", VOCAB)[0]["term"] != "fent"       # the owner took "fent" out
+    n = pp.names_a_drug("narcan for overdose", VOCAB)[0]
+    assert n == {"term": "narcan", "drug": "naloxone", "in_pocket": True, "asks": []}
+
+
+# ── dose_request ────────────────────────────────────────────────────────────
+
+def test_the_dose_request_shape():
+    r = pp.dose_request("fentanyl for pain IV eighty kilos", VOCAB)
+    assert r["drugs"] == ["fentanyl"] and r["uses"] == ["pain / fever"] and r["routes"] == ["IV"]
+    assert r["weight_kg"] == 80 and r["age_years"] is None and r["shape"] is True
+
+
+def test_drug_plus_one_of_use_route_weight_or_age_is_the_shape():
+    assert pp.dose_request("ketamine IM", VOCAB)["shape"] is True
+    assert pp.dose_request("midazolam for seizure", VOCAB)["shape"] is True
+    assert pp.dose_request("how much fentanyl for a 5 year old", VOCAB)["age_years"] == 5
+    assert pp.dose_request("how much fentanyl for a 5 year old", VOCAB)["shape"] is True
+    assert pp.dose_request("fentanyl adult", VOCAB)["shape"] is True
+
+
+def test_a_drug_alone_or_no_drug_is_not_the_shape():
+    assert pp.dose_request("ketamine", VOCAB)["shape"] is False
+    assert pp.dose_request("eighty kilos", VOCAB)["shape"] is False
+    assert pp.dose_request("what do we have for pain?", VOCAB)["shape"] is False
+
+
+def test_a_stated_amount_is_reported_never_read_as_a_dose():
+    r = pp.dose_request("should I give 100 of fentanyl?", VOCAB)
+    assert r["drugs"] == ["fentanyl"] and r["stated_amount"] is True
+    r = pp.dose_request("give fentanyl 50 mcg IV", VOCAB)
+    assert r["stated_amount"] is True and r["routes"] == ["IV"]
+    assert pp.dose_request("fentanyl for pain IV eighty kilos", VOCAB)["stated_amount"] is False
+
+
+def test_the_shape_ignores_words_pocket_does_not_know():
+    r = pp.dose_request("ok so can you give me the fentanyl for his pain, IV, he's about eighty kilos", VOCAB)
+    assert r["drugs"] == ["fentanyl"] and r["routes"] == ["IV"] and r["weight_kg"] == 80
+
+
+# ── signed_uses ─────────────────────────────────────────────────────────────
+
+def test_signed_uses_for_a_category_name_drugs_uses_and_routes_only():
+    uses = pp.signed_uses("pain", BANK, VOCAB)
+    drugs = {u["drug"] for u in uses}
+    assert {"fentanyl", "ketamine", "morphine"} <= drugs
+    for u in uses:
+        assert set(u) == {"drug", "uses", "routes", "entries"}
+        assert u["routes"] and u["entries"] and all(e.startswith("EMS-") for e in u["entries"])
+        assert not any(ch.isdigit() for use in u["uses"] for ch in use if use.startswith("Repeat"))
+
+
+def test_signed_uses_carry_no_dose():
+    for u in pp.signed_uses("seizure", BANK, VOCAB):
+        assert not DOSE_KEYS & set(u)
+        assert u["drug"] in VOCAB.signed
+    assert {u["drug"] for u in pp.signed_uses("seizure", BANK, VOCAB)} >= {"midazolam"}
+
+
+def test_signed_uses_are_the_signed_list_only():
+    every = {e["ems_id"] for e in BANK.entries}
+    for category in ("pain", "seizure", "anaphylaxis", "nausea"):
+        for u in pp.signed_uses(category, BANK, VOCAB):
+            assert set(u["entries"]) <= every
+
+
+def test_an_unknown_category_has_no_signed_uses():
+    assert pp.signed_uses("dragon bite", BANK, VOCAB) == []
+
+
+def test_the_same_category_words_as_a_dose_request():
+    """One vocabulary: the uses signed_uses matches are the ones dose_request reads."""
+    assert pp.dose_request("fentanyl for pain", VOCAB)["uses"] == ["pain / fever"]
+    assert all("pain / fever" == e for u in pp.signed_uses("pain", BANK, VOCAB)
+               for e in [next(x["indication_class"] for x in BANK.entries if x["ems_id"] == u["entries"][0])])
