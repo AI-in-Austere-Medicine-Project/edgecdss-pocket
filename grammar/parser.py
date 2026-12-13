@@ -187,10 +187,19 @@ def _digits_as_words(m) -> str:
         return f" {m.group(0)} "
 
 
+# Two typed figures with only a space, punctuation or a hyphen between them ("30 4", "30, 4", "30-4"); a
+# decimal point inside a figure ("0.5") is not a gap.
+_FIGURE_GAP = re.compile(r"(\d)(?:\s+|\.\s+|[,;:?!\-\u2013\u2014][\s,;:?!\-\u2013\u2014]*)(?=\d)")
+FIGURE_BREAK = "the"     # a filler: it stops a number run and the parser skips it
+
+
 def tokens(text: str) -> list:
     """Typed digits are read as their words ("80kg" is "eighty kg"; owner, 2026-11-21), so
-    a typed phrase goes the way the same phrase said would. Vosk only ever gives words."""
+    a typed phrase goes the way the same phrase said would. Vosk only ever gives words.
+    Separate typed figures are never joined into one number (owner, 2026-12-13): "30 4 year" is
+    thirty, then four years, never thirty-four years."""
     text = _GLUED_UNIT.sub(r"\1 \2", text.lower())
+    text = _FIGURE_GAP.sub(rf"\1 {FIGURE_BREAK} ", text)
     text = _DIGITS.sub(_digits_as_words, text)
     return re.sub(r"[,.;:?!]", " ", text).replace("-", " ").split()
 

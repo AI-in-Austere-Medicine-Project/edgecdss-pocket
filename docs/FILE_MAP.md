@@ -186,6 +186,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_ems_printed_volume.py` | **The independent dose check:** where the signed formulary row prints a dose and a volume, Pocket's volume equals it (80 entries); where it prints a per-kg dose with a volume cap, Pocket never passes it (24 entries). | hand | T |
 | `test_hearing_ems.py` | The grammar is the EMS list: every signed drug can be said, no retired-only word is in it, and "fent" and the "sulphate" spellings are gone (also from the dry run). | hand | T |
 | `test_in_and_child_words.py` | Owner rulings 2026-12-13: a lowercase "in" asks "IM or IN?" typed or spoken ("i n", "intranasal" and a typed capital "IN" are the route); the child words kid, peds, pediatric, infant and baby ask the weight before any read-back; a drug with no use asks what it is for. | hand | T |
+| `test_separate_figures.py` | Owner, 2026-12-13 (EdgeCDSS v6 finding 15): numbers typed as separate figures ("30 4 year") are never joined into one number; one figure and numbers said as words are read as before. | hand | T |
 | `test_hearing_fixes.py` | Route words ("in the vein" = IV), the "i dvt kilos" clips, confusable pairs. Uses your saved gate clips when `POCKET_OWNER_CLIPS` points at them; skips otherwise. | hand | T |
 | `test_hearing_words.py` | The routes and commands hearing check is current and records each miss. | hand | T |
 | `test_home_menu.py` | Home, drugs, procedures and help: never a dose. Uses the menu clips. | hand | T |
