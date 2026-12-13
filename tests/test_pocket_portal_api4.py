@@ -210,3 +210,37 @@ def test_a_turn_typed_all_in_capitals_has_no_IN_route():
     assert pp.dose_request("MIDAZOLAM IN FOR SEIZURE", VOCAB)["routes"] == []
     assert pp.dose_request("KETAMINE IN HEAD INJURY", VOCAB)["shape"] is False
     assert pp.dose_request("MIDAZOLAM INTRANASAL FOR SEIZURE", VOCAB)["routes"] == ["IN"]
+
+
+# ── pocket_words: the turn as Pocket reads it (EdgeCDSS hands it to Pocket's session) ──
+
+def _session_says(text):
+    from engine.bank import BANK_DIR as D
+    s = pp.session(BANK, lambda r: None, pp.load_procedures(D, BANK))
+    return s.handle(pp.pocket_words(text, VOCAB))
+
+
+def test_pocket_words_keep_only_what_pocket_reads():
+    assert pp.pocket_words("how much fentanyl for a 5 year old", VOCAB) == "fentanyl for five year"
+    assert pp.pocket_words("ok so can you give me the fentanyl for his pain, IV, he's about eighty kilos",
+                           VOCAB) == "give the fentanyl for pain i v eighty kilos"
+
+
+def test_a_free_text_dose_request_reaches_pockets_read_back():
+    t = _session_says("ok so can you give me the fentanyl for his pain, IV, he's about eighty kilos")
+    assert t.kind == "readback" and t.written_text == "Fentanyl, Pain management, IV, eighty kilos. Confirm?"
+
+
+def test_pocket_words_keep_a_lowercase_in_so_pocket_asks():
+    assert " in " in f" {pp.pocket_words('fentanyl in for pain eighty kilos', VOCAB)} "
+    t = _session_says("fentanyl in for pain eighty kilos")
+    assert t.written_text == "IM or IN?"
+
+
+def test_pocket_words_keep_a_stated_amount_for_pocket_to_judge():
+    assert "one hundred" in pp.pocket_words("should I give 100 of fentanyl?", VOCAB)
+
+
+def test_pocket_words_keep_controls_and_answers():
+    for said in ("confirm", "cancel", "new patient", "eighty kilos", "i v"):
+        assert pp.pocket_words(said, VOCAB) == said
