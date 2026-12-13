@@ -203,3 +203,10 @@ def test_signed_uses_are_what_pockets_session_serves_for_drug_for_category():
             for i in u["entries"]:
                 e = next(x for x in BANK.entries if x["ems_id"] == i)
                 assert indications.answers(e, cat.split()), (cat, i)
+
+
+def test_a_turn_typed_all_in_capitals_has_no_IN_route():
+    """Owner, 2026-12-13: in a turn typed all in capitals, "IN" is read as "in"."""
+    assert pp.dose_request("MIDAZOLAM IN FOR SEIZURE", VOCAB)["routes"] == []
+    assert pp.dose_request("KETAMINE IN HEAD INJURY", VOCAB)["shape"] is False
+    assert pp.dose_request("MIDAZOLAM INTRANASAL FOR SEIZURE", VOCAB)["routes"] == ["IN"]
