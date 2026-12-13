@@ -426,14 +426,23 @@ def test_the_install_script_edits_fstab_only_as_intended(tmp_path):
     s = INSTALL.read_text()
     edits = re.findall(r"sudo sed -i -E '([^']+)' /etc/fstab", s)
     assert len(edits) == 2
-    for e in edits:
-        subprocess.run(["sed", "-i", "-E", e, str(fstab)], check=True)
+    for e in edits:       # not in place: "-i" takes a suffix on BSD sed (the Mac), none on GNU sed
+        out = subprocess.run(["sed", "-E", e], input=fstab.read_text(), capture_output=True, text=True,
+                             check=True).stdout
+        fstab.write_text(out)
     lines = fstab.read_text().splitlines()
     assert lines[1] == "UUID=d3e1 / ext4 defaults,noatime 0 1"
     assert lines[2].startswith("# pocket: no swap on the card # /swapfile")
     assert lines[0] == "UUID=21BD-9125 /config vfat defaults,x-systemd.automount 0 2"
 
 
+def test_the_fstab_edits_use_only_posix_sed_syntax():
+    """\\s and \\S are GNU extensions: BSD sed (the Mac, where these tests also run) does not match them.
+    [[:space:]] means the same to both, so the edits behave the same on the board and in this test."""
+    edits = re.findall(r"sudo sed -i -E '([^']+)' /etc/fstab", INSTALL.read_text())
+    assert len(edits) == 2
+    for e in edits:
+        assert "\\s" not in e and "\\S" not in e, e
 
 def test_the_voice_loads_while_the_speaker_connects_and_is_waited_for_before_speaking(tmp_path):
     import threading

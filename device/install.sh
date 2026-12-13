@@ -120,10 +120,10 @@ done
 echo "== 4. power can be cut at any time"
 if grep -qE '^[^#].*\sswap\s' /etc/fstab; then
   sudo swapoff -a || true
-  sudo sed -i -E 's|^([^#].*\sswap\s.*)$|# pocket: no swap on the card # \1|' /etc/fstab
+  sudo sed -i -E 's|^([^#].*[[:space:]]swap[[:space:]].*)$|# pocket: no swap on the card # \1|' /etc/fstab
 fi
 if ! awk '$2 == "/" {print $4}' /etc/fstab | grep -q noatime; then
-  sudo sed -i -E 's|^(\S+\s+/\s+ext4\s+)(\S+)|\1\2,noatime|' /etc/fstab
+  sudo sed -i -E 's|^([^[:space:]]+[[:space:]]+/[[:space:]]+ext4[[:space:]]+)([^[:space:]]+)|\1\2,noatime|' /etc/fstab
 fi
 sudo mkdir -p /etc/systemd/journald.conf.d
 sudo tee /etc/systemd/journald.conf.d/pocket.conf >/dev/null <<'EOF'
