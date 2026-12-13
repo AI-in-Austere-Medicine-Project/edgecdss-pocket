@@ -273,7 +273,7 @@ def test_a_corrected_route_gives_a_fresh_read_back():
 
 def test_a_new_drug_replaces_the_pending_read_back_with_its_own():
     s, _ = _at_readback()
-    turn = s.handle("fentanyl for pain in eighty kilos")
+    turn = s.handle("fentanyl for pain i n eighty kilos")
     assert turn.kind == "readback" and turn.say.startswith("Fentanyl")
     assert s.handle("yes").data["record"]["drug"] == "fentanyl"
 
@@ -282,7 +282,7 @@ def test_a_new_drug_replaces_the_pending_read_back_with_its_own():
 
 # On the EMS list: midazolam, fentanyl and ondansetron read back; ketorolac (no signed dose) holds
 # (were PFC ketamine, fentanyl, morphine; magnesium, unsigned on PFC, is signed on EMS).
-POOL = [READBACK, "fentanyl for pain in eighty kilos",
+POOL = [READBACK, "fentanyl for pain i n eighty kilos",
         "ondansetron for nausea iv seventy kilos", "ninety kilos", "intramuscular", "i v",
         "confirm", "yes", "correct", "affirmative", "no", "cancel", "stop", "wrong", "negative",
         "why", "repeat", "ok", "go", "new patient", "seizure", "zzz", "ketorolac",

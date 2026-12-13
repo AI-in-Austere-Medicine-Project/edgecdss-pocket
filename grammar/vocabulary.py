@@ -35,7 +35,9 @@ ROUTES = {"iv": "IV", "i v": "IV", "io": "IO", "i o": "IO", "im": "IM", "i m": "
           "intravenous": "IV", "in the vein": "IV", "intramuscular": "IM",
           "intraosseous": "IO", "by mouth": "PO", "oral": "PO", "intranasal": "IN"}
 ROUTE_WORDS = 3   # the longest route phrase, in words ("in the vein")
-PATIENT = ("child", "adult", "estimated")
+# Words for a child (owner, 2026-12-13: kid, peds, pediatric, infant, baby); each is read as "child".
+CHILD_WORDS = ("child", "kid", "peds", "pediatric", "infant", "baby")
+PATIENT = (*CHILD_WORDS, "adult", "estimated")
 WEIGHT_UNITS = {"kilos": "kilos", "kilo": "kilos", "kilograms": "kilos", "kg": "kilos",
                 "pounds": "pounds", "pound": "pounds", "lbs": "pounds"}
 AGE_UNITS = {"years": 1.0, "year": 1.0, "months": 1 / 12, "month": 1 / 12}

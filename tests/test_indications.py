@@ -4,6 +4,7 @@ midazolam, and "fever" for either (and "pain" for midazolam) gave a dose."""
 import pytest
 
 from engine.session import boot
+from tests.test_ems_reachable import typed_route
 
 
 def says(*phrases):
@@ -84,7 +85,7 @@ def test_every_unsigned_drug_and_indication_pair_holds():
     only when the entry prints what was said; a pair no entry prints is a hold that names it."""
     for drug in sorted(BANK.signed_drugs):
         name = words.say_name(drug)
-        routes = sorted({e["route"].lower() for e in own(drug)})
+        routes = sorted({typed_route(e["route"]) for e in own(drug)})
         for what in ASKED:
             signed = any(indications.answers(e, [what]) for e in own(drug))
             for who in WHO[:2]:
@@ -107,8 +108,8 @@ def test_every_signed_entry_can_still_be_asked_for():
         for a in indications.TABLE[(e["drug"], e["indication"])]:
             more = " ".join(sorted((label_tokens(e["indication"]) & VOCAB.label_words)))
             for w in who:
-                for first in (f"{words.say_name(e['drug'])} for {a} {e['route'].lower()} {w}",
-                              f"{words.say_name(e['drug'])} for {a} {more} {e['route'].lower()} {w}"):
+                for first in (f"{words.say_name(e['drug'])} for {a} {typed_route(e['route'])} {w}",
+                              f"{words.say_name(e['drug'])} for {a} {more} {typed_route(e['route'])} {w}"):
                     S.handle("new patient")
                     t = S.handle(first)
                     if t.kind == "ask" and t.say.startswith("Which one"):

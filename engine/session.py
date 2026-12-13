@@ -33,6 +33,14 @@ from engine.said import (NO_CONTRAINDICATIONS, _ADMIN_TIME, _CLAUSE, _DRIP, _OLM
 from engine.volume_words import (_MG, NO_SIGNED_VIAL, ONE_MIL_SYRINGE, _vial_phrasings, _vial_words,  # noqa: F401
                                  _volume_words)
 
+_CAPITAL_IN = re.compile(r"(?<![A-Za-z])IN(?![A-Za-z])")
+
+
+def _all_capitals(text: str) -> bool:
+    """A turn typed all in capitals ("MIDAZOLAM IN SEIZURE"): its "IN" is read as "in" and asks
+    (owner, 2026-12-13). "IN" alone is not such a turn: it is the route, typed."""
+    words = [w for w in re.findall(r"[A-Za-z]+", text) if w != "IN"]
+    return bool(words) and not any(c.islower() for c in text)
 ROUTE_ORDER = ("IV", "IM", "IN", "PO", "NEB")
 CAPPED = "Capped at the signed maximum."
 # A child's dose never exceeds the adult dose (owner rule, 2026-12-06): a cap that is the adult
@@ -279,8 +287,11 @@ class Session:
 
     def handle(self, text: str, spoken: bool = False) -> Turn:
         """spoken: the text is what Vosk heard. Only then does a pair the clips or the
-        sound-alike checks confuse ask "X or Y?" first: typed text cannot be misheard.
+        sound-alike checks confuse ask "X or Y?" first: typed text cannot be misheard. One
+        exception, typed or spoken: a lowercase "in" asks "IM or IN?" (owner, 2026-12-13).
         Every line comes back with routes as they are said (words.say_routes)."""
+        if not spoken and not _all_capitals(text):
+            text = _CAPITAL_IN.sub("i n", text)     # a typed capital "IN" is the route (owner, 2026-12-13)
         return _said(self._turn(text, spoken))
 
     def _turn(self, text: str, spoken: bool) -> Turn:
@@ -566,7 +577,9 @@ class Session:
             route, term = p.routes[-1], p.route_terms[-1]
             if req.route_options and route in req.route_options:
                 req.route, req.route_options = route, ()        # the answer
-            elif self._spoken and term in CONFUSABLE_ROUTE_TERMS:
+            elif term in CONFUSABLE_ROUTE_TERMS and (self._spoken or term == "in"):
+                # A lowercase "in" asks, typed too (owner, 2026-12-13); a typed "i n", "intranasal"
+                # or capital "IN" is the route.
                 req.route, req.route_options = None, CONFUSABLE_ROUTE_TERMS[term]
             else:
                 req.route, req.route_options = route, ()

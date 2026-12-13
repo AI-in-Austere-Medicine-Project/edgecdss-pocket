@@ -230,8 +230,13 @@ def test_the_whole_route_words_do_not_ask():
 
 
 def test_typed_text_cannot_be_misheard_so_it_does_not_ask():
+    """Except a lowercase "in", which asks "IM or IN?" typed too (owner, 2026-12-13)."""
     s = boot(BANK_DIR)
-    assert s.handle("fentanyl for pain in eighty kilos").kind == "readback"
+    assert s.handle("fentanyl for pain i n eighty kilos").kind == "readback"
+    s = boot(BANK_DIR)
+    assert s.handle("fentanyl for pain IN eighty kilos").kind == "readback"
+    s = boot(BANK_DIR)
+    assert s.handle("fentanyl for pain in eighty kilos").written_text == "IM or IN?"
     s = boot(BANK_DIR)
     assert s.handle("epinephrine for anaphylaxis im eighty kilos").kind == "readback"
 

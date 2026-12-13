@@ -20,7 +20,7 @@ CAPS = {
     "EMS-003": ("EMS-001", "650 mg", "acetaminophen for fever po child {} kilos", 44, "645 mg"),
     "EMS-036": ("EMS-034", "1000 mg", "calcium chloride for blood product administration iv child {} kilos", 101, "1000 mg"),
     "EMS-037": ("EMS-033", "1000 mg", "calcium chloride for calcium channel blocker overdose iv child {} kilos", 51, "1000 mg"),
-    "EMS-102": ("EMS-092", "100 mcg", "fentanyl for pain in child {} kilos", 67, "99 mcg"),
+    "EMS-102": ("EMS-092", "100 mcg", "fentanyl for pain i n child {} kilos", 67, "99 mcg"),
     "EMS-103": ("EMS-090", "100 mcg", "fentanyl for pain iv child {} kilos", 101, "100 mcg"),
     "EMS-104": ("EMS-091", "100 mcg", "fentanyl for pain im child {} kilos", 101, "100 mcg"),
     "EMS-105": ("EMS-096", "100 mcg", "fentanyl for crush injury iv child {} kilos", 101, "100 mcg"),

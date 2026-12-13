@@ -52,7 +52,7 @@ def test_a_stated_route_counts_only_the_entries_on_it(s):
 # ── A34 / A35: the route ───────────────────────────────────────────────────
 
 def test_a34_a_route_with_no_entry_for_it_holds_and_offers_nothing(s):
-    turn = s.handle("ketamine for sedation in eighty kilos")
+    turn = s.handle("ketamine for sedation i n eighty kilos")
     assert turn.kind == "hold"
     assert turn.text == "No signed intranasal dose of ketamine for sedation."
 

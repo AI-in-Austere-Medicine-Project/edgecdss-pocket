@@ -30,6 +30,11 @@ def fresh():
     return S
 
 
+def typed_route(route: str) -> str:
+    """A route as typed. IN is typed "i n": a lowercase "in" asks "IM or IN?" (owner, 2026-12-13)."""
+    return "i n" if route == "IN" else route.lower()
+
+
 def phrases(e):
     """(first phrase, answer to "Which one", patient words, weight) to try, in order."""
     more = " ".join(sorted(label_tokens(e["indication"]) & VOCAB.label_words))
@@ -40,8 +45,8 @@ def phrases(e):
         who.append((f"child {kg} kilos six years", float(kg)))
     for a in indications.TABLE[(e["drug"], e["indication"])]:
         for w, kg in who:
-            for first in (f"{words.say_name(e['drug'])} for {a} {e['route'].lower()} {w}",
-                          f"{words.say_name(e['drug'])} for {a} {more} {e['route'].lower()} {w}"):
+            for first in (f"{words.say_name(e['drug'])} for {a} {typed_route(e['route'])} {w}",
+                          f"{words.say_name(e['drug'])} for {a} {more} {typed_route(e['route'])} {w}"):
                 yield first, more, kg
 
 

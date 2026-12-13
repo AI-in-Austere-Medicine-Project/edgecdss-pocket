@@ -31,6 +31,14 @@ class Patient:
         return bool(self.weight or self.age or self.child_said or self.adult_said)
 
     def apply(self, p: Parsed) -> None:
+        # A child word with no weight of its own drops a carried weight a child cannot have (at or above
+        # the child ceiling), so the weight is asked again; a carried weight that fits a child stays
+        # (owner, 2026-12-13).
+        if p.child and not p.weight:
+            if self.weight_kg is not None and self.weight_kg >= PEDIATRIC_WEIGHT_CEILING_KG:
+                self.weight = None
+            if self.estimate_kg is not None and self.estimate_kg >= PEDIATRIC_WEIGHT_CEILING_KG:
+                self.estimate_kg = None
         if p.weight:
             if p.weight.estimated:
                 self.estimate_kg = p.weight.kg
