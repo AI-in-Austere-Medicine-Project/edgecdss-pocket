@@ -11,8 +11,10 @@ the device uses.
 """
 import json
 import pathlib
+import re
 
 from engine import bank as _bank
+from engine import indications as _indications
 from engine import procedures as _procedures
 from engine import session as _session
 from engine import words as _words
@@ -197,10 +199,19 @@ def install_names(voice):
 # Pocket does not know are skipped here, where parse() would read nothing. Nothing here gives a dose
 # or decides where a turn goes.
 
+_CAPITAL_IN = re.compile(r"(?<![A-Za-z])IN(?![A-Za-z])")
+
+
+def _free_tokens(text: str) -> list:
+    """A free-text turn's tokens. A typed capital "IN" is the route, written "i n" as Pocket reads it
+    (owner, 2026-12-13); a lowercase "in" stays "in" and is never a route here."""
+    return _parser.tokens(_spoken.normalise(_CAPITAL_IN.sub("i n", text)))
+
+
 def _read_known(text: str, vocab):
     """Pocket's parse of a free-text turn, the words it cannot place skipped: the parser reads a
     whole request or nothing, so each word it calls unknown is dropped and the rest read again."""
-    toks = _parser.tokens(_spoken.normalise(text))
+    toks = _free_tokens(text)
     known = vocab.words()
     kept, i = [], 0
     while i < len(toks):
@@ -254,18 +265,23 @@ def names_a_drug(text: str, vocab) -> list:
     return out
 
 
+_NEXT_TO_DRUG = ((set(_vocabulary.ROUTES) - {"in"}) | {"i", "n"} | set(_vocabulary.PATIENT) | set(_vocabulary.NUMBERS)
+                 | set(_vocabulary.WEIGHT_UNITS) | set(_vocabulary.AGE_UNITS) | {"a", "an", "the"})
+
+
 def dose_request(text: str, vocab) -> dict:
     """What of Pocket's dose-request shape a free-text turn has (free text: "in" is not a route, and a
     number of something Pocket does not count, "3 hours", is not an amount): {"drugs", "uses", "routes",
     "weight_kg", "age_years", "child", "adult", "stated_amount", "shape"}. "shape" is true when the
-    turn names a drug and at least one of a use (a category, or a word of a signed use after "for"), a route, a weight, an age or child/adult. A stated
+    turn names a drug and at least one of a use (a category; a word of a signed use after "for"; or one
+    of the owner's use words right after the drug), a route, a weight, an age or child/adult. A stated
     amount ("100 of fentanyl", "50 mcg") is reported, never read as a dose."""
     p = _read_known(text, vocab)
     drugs = [n["drug"] or n["term"] for n in names_a_drug(text, vocab)]
     uses = list(dict.fromkeys(p.classes))
     # A word of a signed use's label is a use only after "for" ("ketamine for a fracture"); alone it
     # is any word ("after", "injury" in "ketamine in head injury").
-    toks = _parser.tokens(_spoken.normalise(text))
+    toks = _free_tokens(text)
     for i, t in enumerate(toks):
         if t in p.labels:
             j = i - 1
@@ -273,6 +289,23 @@ def dose_request(text: str, vocab) -> dict:
                 j -= 1
             if j >= 0 and toks[j] == "for" and t not in uses:
                 uses.append(t)
+    # With no "for", one of the owner's words for a signed use counts when it comes right after the
+    # drug name; a route, a weight, an age, child or adult, "a" or "the" may come between, but not "in"
+    # and not a word Pocket does not know (owner, 2026-12-13: "ketamine fracture", not "ketamine in
+    # head injury"). A word of a use's label that is not one of the owner's words ("after") never does.
+    i = 0
+    while i < len(toks):
+        term, n = _parser._match(toks, i, vocab.drug_terms)
+        if not term:
+            i += 1
+            continue
+        k = i + n
+        while k < len(toks) and toks[k] in _NEXT_TO_DRUG:
+            k += 1
+        phrase, _ = _parser._match_phrase(toks, k, vocab)
+        if phrase and phrase not in uses:
+            uses.append(phrase)
+        i = max(k, i + n)
     routes = list(dict.fromkeys(p.routes))
     weight = p.weight.value if p.weight is not None and p.weight.unit == "kilos" else None
     age = p.age.value * (1 / 12 if p.age.unit == "months" else 1) if p.age is not None else None
@@ -285,15 +318,17 @@ def dose_request(text: str, vocab) -> dict:
 
 def signed_uses(category: str, bank, vocab) -> list:
     """The signed drugs for a category ("pain", "seizure"): names, uses and routes only, never a dose.
-    [{"drug", "uses", "routes", "entries"}], one per drug, in the list's order. The category is read
-    with the same indication words as a dose request; an unknown category has none."""
-    p = _read_known(category, vocab)
-    classes = set(p.classes)
-    if not classes:
+    [{"drug", "uses", "routes", "entries"}], one per drug, in the list's order. An entry counts when its
+    own signed indication answers the category, as Pocket's session decides "<drug> for <category>"
+    (engine/indications.py; the bank's class never decides it). An unknown category has none."""
+    known = vocab.words()
+    said = [t for t in _free_tokens(category) if t in known and t not in _vocabulary.FILLERS
+            and t not in ("a", "an", "the")]
+    if not said:
         return []
     out = {}
     for e in bank.entries:
-        if e.get("indication_class") not in classes or e.get("signoff") is not True:
+        if e.get("signoff") is not True or not _indications.answers(e, said):
             continue
         row = out.setdefault(e["drug"], {"drug": e["drug"], "uses": [], "routes": [], "entries": []})
         if e["indication"] not in row["uses"]:
@@ -303,4 +338,3 @@ def signed_uses(category: str, bank, vocab) -> list:
                 row["routes"].append(r)
         row["entries"].append(e["ems_id"])
     return list(out.values())
-
