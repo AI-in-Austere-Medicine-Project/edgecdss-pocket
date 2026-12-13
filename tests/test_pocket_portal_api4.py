@@ -115,10 +115,9 @@ def test_an_unknown_category_has_no_signed_uses():
 
 
 def test_the_same_category_words_as_a_dose_request():
-    """One vocabulary: the uses signed_uses matches are the ones dose_request reads."""
+    """One vocabulary: a category dose_request reads is one signed_uses answers."""
     assert pp.dose_request("fentanyl for pain", VOCAB)["uses"] == ["pain / fever"]
-    assert all("pain / fever" == e for u in pp.signed_uses("pain", BANK, VOCAB)
-               for e in [next(x["indication_class"] for x in BANK.entries if x["ems_id"] == u["entries"][0])])
+    assert "fentanyl" in {u["drug"] for u in pp.signed_uses("pain", BANK, VOCAB)}
 
 
 def test_in_is_not_a_route_in_free_text():
@@ -152,3 +151,55 @@ def test_a_spoken_in_is_never_taken_as_a_route():
         s.handle("eighty kilos")
         t = s.handle(turn, spoken=True)
         assert t.kind == "ask" and t.written_text == "IM or IN?", (turn, t.written_text)
+
+
+# ── owner rulings, 2026-12-13 (second set) ─────────────────────────────────
+
+def test_a_typed_capital_IN_is_the_route_and_a_lowercase_in_is_not():
+    assert pp.dose_request("midazolam IN for seizure", VOCAB)["routes"] == ["IN"]
+    assert pp.dose_request("midazolam in for seizure", VOCAB)["routes"] == []
+    assert pp.dose_request("midazolam intranasal for seizure", VOCAB)["routes"] == ["IN"]
+    assert pp.dose_request("midazolam i n for seizure", VOCAB)["routes"] == ["IN"]
+
+
+def _uses(text):
+    return pp.dose_request(text, VOCAB)["uses"]
+
+
+def test_an_owners_use_word_right_after_the_drug_counts_without_for():
+    assert _uses("versed seizing kid") == ["seizing"]
+    assert _uses("ketamine fracture") == ["fracture"]
+    assert _uses("ketamine IM fracture") == ["fracture"]
+    assert _uses("ketamine broken bone") == ["broken bone"]
+    assert _uses("ketamine acute injury") == ["acute injury"]
+    assert pp.dose_request("ketamine fracture", VOCAB)["shape"] is True
+
+
+def test_the_adjacency_rule_does_not_bring_back_after_or_injury():
+    for turn in ("can I give ketamine in head injury?", "ketamine head injury", "TXA after 3 hours",
+                 "should I give TXA after 3 hours?", "why ketamine over fentanyl?", "ketamine, he has a head injury"):
+        assert _uses(turn) == [] and pp.dose_request(turn, VOCAB)["shape"] is False, turn
+
+
+def test_burn_is_not_a_use_word():
+    """Owner, 2026-12-13: "burn" is not added as a use word."""
+    assert _uses("fentanyl burn") == []
+
+
+def test_signed_uses_follow_the_signed_indications_not_the_bank_class():
+    """Pocket answers "<drug> for <category>" by each entry's own signed indication (engine/indications.py:
+    the class "never decides what an entry of the EMS set is for"). signed_uses gives the same entries."""
+    def ids(cat):
+        return {i for u in pp.signed_uses(cat, BANK, VOCAB) for i in u["entries"]}
+    assert {"EMS-158", "EMS-159", "EMS-160", "EMS-165", "EMS-166", "EMS-167"} <= ids("seizure")  # adult and peds
+    assert not {"EMS-152", "EMS-153", "EMS-154"} & ids("pain")      # midazolam: stimulant chest pain
+    assert "midazolam" not in {u["drug"] for u in pp.signed_uses("pain", BANK, VOCAB)}
+
+
+def test_signed_uses_are_what_pockets_session_serves_for_drug_for_category():
+    from engine import indications
+    for cat in ("seizure", "pain", "nausea", "anaphylaxis", "bleeding"):
+        for u in pp.signed_uses(cat, BANK, VOCAB):
+            for i in u["entries"]:
+                e = next(x for x in BANK.entries if x["ems_id"] == i)
+                assert indications.answers(e, cat.split()), (cat, i)
