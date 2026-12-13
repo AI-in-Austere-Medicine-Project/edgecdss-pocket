@@ -23,12 +23,13 @@ VOCAB = pp.vocabulary(BANK)
 
 API = {"API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures", "menu", "choices",
        "session", "start_up_line", "vocabulary", "read", "drug_names", "words",
-       "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names", "help_text"}
+       "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names", "help_text",
+       "names_a_drug", "dose_request", "signed_uses", "pocket_words"}
 
 
 def test_the_interface_is_exactly_what_the_portal_uses():
     assert set(pp.__all__) == API
-    assert pp.API_VERSION == 3      # 3: help_text, for the page's Help tab (owner, 2026-12-07)
+    assert pp.API_VERSION == 4      # 3: help_text (2026-12-07); 4: names_a_drug, dose_request, signed_uses
     assert all(hasattr(pp, n) for n in API)
 
 
