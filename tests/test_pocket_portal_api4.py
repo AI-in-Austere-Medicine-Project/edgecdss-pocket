@@ -134,3 +134,8 @@ def test_a_number_of_something_pocket_does_not_count_is_not_a_stated_amount():
     assert r["stated_amount"] is False and r["shape"] is False
     assert pp.dose_request("ketamine, he's had 2 doses already", VOCAB)["stated_amount"] is False
     assert pp.dose_request("should I give 100 of fentanyl?", VOCAB)["stated_amount"] is True
+
+
+def test_a_word_of_a_signed_use_counts_after_for():
+    assert pp.dose_request("ketamine for a fracture", VOCAB)["uses"] == ["fracture"]
+    assert pp.dose_request("ketamine for a fracture", VOCAB)["shape"] is True

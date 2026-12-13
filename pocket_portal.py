@@ -202,7 +202,22 @@ def _read_known(text: str, vocab):
     whole request or nothing, so each word it calls unknown is dropped and the rest read again."""
     toks = _parser.tokens(_spoken.normalise(text))
     known = vocab.words()
-    toks = [t for t in toks if t in known]
+    kept, i = [], 0
+    while i < len(toks):
+        if toks[i] in _vocabulary.NUMBERS:
+            end = _parser._number_run(toks, i)
+            # A number of something Pocket does not count ("3 hours", "2 doses") is not an amount.
+            if end < len(toks) and toks[end] not in known:
+                i = end + 1
+                continue
+            kept += toks[i:end]
+            i = end
+            continue
+        # "in" in free text is a preposition ("ketamine in head injury"), not the intranasal route.
+        if toks[i] in known and toks[i] != "in":
+            kept.append(toks[i])
+        i += 1
+    toks = kept
     for _ in range(len(toks) + 1):
         p = _parser.parse(" ".join(toks), vocab)
         if not p.unknown:
@@ -240,18 +255,29 @@ def names_a_drug(text: str, vocab) -> list:
 
 
 def dose_request(text: str, vocab) -> dict:
-    """What of Pocket's dose-request shape a free-text turn has: {"drugs", "uses", "routes",
+    """What of Pocket's dose-request shape a free-text turn has (free text: "in" is not a route, and a
+    number of something Pocket does not count, "3 hours", is not an amount): {"drugs", "uses", "routes",
     "weight_kg", "age_years", "child", "adult", "stated_amount", "shape"}. "shape" is true when the
-    turn names a drug and at least one of a use, a route, a weight, an age or child/adult. A stated
+    turn names a drug and at least one of a use (a category, or a word of a signed use after "for"), a route, a weight, an age or child/adult. A stated
     amount ("100 of fentanyl", "50 mcg") is reported, never read as a dose."""
     p = _read_known(text, vocab)
     drugs = [n["drug"] or n["term"] for n in names_a_drug(text, vocab)]
     uses = list(dict.fromkeys(p.classes))
+    # A word of a signed use's label is a use only after "for" ("ketamine for a fracture"); alone it
+    # is any word ("after", "injury" in "ketamine in head injury").
+    toks = _parser.tokens(_spoken.normalise(text))
+    for i, t in enumerate(toks):
+        if t in p.labels:
+            j = i - 1
+            while j >= 0 and toks[j] in ("a", "an", "the", "his", "her", "their", "this", "that", "some"):
+                j -= 1
+            if j >= 0 and toks[j] == "for" and t not in uses:
+                uses.append(t)
     routes = list(dict.fromkeys(p.routes))
     weight = p.weight.value if p.weight is not None and p.weight.unit == "kilos" else None
     age = p.age.value * (1 / 12 if p.age.unit == "months" else 1) if p.age is not None else None
     stated = bool(p.stated or p.stated_vial or p.bare_number)
-    shape = bool(drugs) and bool(uses or p.labels or routes or weight is not None or age is not None
+    shape = bool(drugs) and bool(uses or routes or weight is not None or age is not None
                                  or p.child or p.adult)
     return {"drugs": drugs, "uses": uses, "routes": routes, "weight_kg": weight, "age_years": age,
             "child": p.child, "adult": p.adult, "stated_amount": stated, "shape": shape}
