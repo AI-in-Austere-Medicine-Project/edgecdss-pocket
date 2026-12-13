@@ -24,9 +24,10 @@ from voice import spoken as _spoken
 __all__ = ["API_VERSION", "BankRefused", "ProceduresRefused", "load_bank", "load_procedures",
            "session", "start_up_line", "menu", "choices", "vocabulary", "read", "drug_names", "words",
            "dry_run_misses", "grammar_file", "model_fingerprint", "hearing", "install_names",
-           "help_text"]
+           "help_text", "names_a_drug", "dose_request", "signed_uses"]
 
-API_VERSION = 3          # 2: menu and choices, for taps (owner, 2026-12-06); 3: help_text (2026-12-07)
+API_VERSION = 4          # 2: menu and choices, for taps (owner, 2026-12-06); 3: help_text (2026-12-07);
+                         # 4: names_a_drug, dose_request, signed_uses, for EdgeCDSS v6's router
 ROOT = pathlib.Path(__file__).resolve().parent
 
 BankRefused = _bank.BankRefused
@@ -188,3 +189,92 @@ def install_names(voice):
     phonemes change; the text shown and logged keeps the written name). Returns the voice."""
     from voice import say_names
     return say_names.install(voice)
+
+
+# ── EdgeCDSS v6's router (API 4) ────────────────────────────────────────────
+# V6_PLAN.md section 2: "The drug names, the indication words and the dose-request shape all come
+# from Pocket (pocket_portal), so there is one vocabulary, not two." A router turn is free text: words
+# Pocket does not know are skipped here, where parse() would read nothing. Nothing here gives a dose
+# or decides where a turn goes.
+
+def _read_known(text: str, vocab):
+    """Pocket's parse of a free-text turn, the words it cannot place skipped: the parser reads a
+    whole request or nothing, so each word it calls unknown is dropped and the rest read again."""
+    toks = _parser.tokens(_spoken.normalise(text))
+    known = vocab.words()
+    toks = [t for t in toks if t in known]
+    for _ in range(len(toks) + 1):
+        p = _parser.parse(" ".join(toks), vocab)
+        if not p.unknown:
+            return p
+        drop = set(p.unknown)
+        toks = [t for t in toks if t not in drop]
+    return _parser.parse("", vocab)
+
+
+def names_a_drug(text: str, vocab) -> list:
+    """The drugs a free-text turn names, in order, each once: [{"term", "drug", "in_pocket", "asks"}].
+    "drug" is the generic; a term that names more than one ("calcium") has drug None and "asks" the
+    generics Pocket would ask between. "in_pocket": the drug has a signed entry. An indication that
+    contains a drug's name ("calcium channel blocker overdose") is not a drug."""
+    toks = _parser.tokens(_spoken.normalise(text))
+    out, seen, i = [], set(), 0
+    while i < len(toks):
+        term, n = _parser._match(toks, i, vocab.drug_terms)
+        cls, cn = _parser._match(toks, i, vocab.class_terms, 4)
+        if cls and cn >= n:
+            i += cn
+            continue
+        if term:
+            generics = vocab.drug_terms[term]
+            drug = generics[0] if len(generics) == 1 else None
+            key = drug or term
+            if key not in seen:
+                seen.add(key)
+                out.append({"term": term, "drug": drug, "in_pocket": any(g in vocab.signed for g in generics),
+                            "asks": [] if drug else list(generics)})
+            i += n
+            continue
+        i += 1
+    return out
+
+
+def dose_request(text: str, vocab) -> dict:
+    """What of Pocket's dose-request shape a free-text turn has: {"drugs", "uses", "routes",
+    "weight_kg", "age_years", "child", "adult", "stated_amount", "shape"}. "shape" is true when the
+    turn names a drug and at least one of a use, a route, a weight, an age or child/adult. A stated
+    amount ("100 of fentanyl", "50 mcg") is reported, never read as a dose."""
+    p = _read_known(text, vocab)
+    drugs = [n["drug"] or n["term"] for n in names_a_drug(text, vocab)]
+    uses = list(dict.fromkeys(p.classes))
+    routes = list(dict.fromkeys(p.routes))
+    weight = p.weight.value if p.weight is not None and p.weight.unit == "kilos" else None
+    age = p.age.value * (1 / 12 if p.age.unit == "months" else 1) if p.age is not None else None
+    stated = bool(p.stated or p.stated_vial or p.bare_number)
+    shape = bool(drugs) and bool(uses or p.labels or routes or weight is not None or age is not None
+                                 or p.child or p.adult)
+    return {"drugs": drugs, "uses": uses, "routes": routes, "weight_kg": weight, "age_years": age,
+            "child": p.child, "adult": p.adult, "stated_amount": stated, "shape": shape}
+
+
+def signed_uses(category: str, bank, vocab) -> list:
+    """The signed drugs for a category ("pain", "seizure"): names, uses and routes only, never a dose.
+    [{"drug", "uses", "routes", "entries"}], one per drug, in the list's order. The category is read
+    with the same indication words as a dose request; an unknown category has none."""
+    p = _read_known(category, vocab)
+    classes = set(p.classes)
+    if not classes:
+        return []
+    out = {}
+    for e in bank.entries:
+        if e.get("indication_class") not in classes or e.get("signoff") is not True:
+            continue
+        row = out.setdefault(e["drug"], {"drug": e["drug"], "uses": [], "routes": [], "entries": []})
+        if e["indication"] not in row["uses"]:
+            row["uses"].append(e["indication"])
+        for r in str(e.get("route") or "").split("/"):
+            if r and r not in row["routes"]:
+                row["routes"].append(r)
+        row["entries"].append(e["ems_id"])
+    return list(out.values())
+

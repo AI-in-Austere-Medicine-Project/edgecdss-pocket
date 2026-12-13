@@ -89,7 +89,7 @@ def test_the_shape_ignores_words_pocket_does_not_know():
 def test_signed_uses_for_a_category_name_drugs_uses_and_routes_only():
     uses = pp.signed_uses("pain", BANK, VOCAB)
     drugs = {u["drug"] for u in uses}
-    assert {"fentanyl", "ketamine", "morphine"} <= drugs
+    assert {"fentanyl", "ketamine"} <= drugs and "morphine" not in drugs      # morphine is not in the EMS list
     for u in uses:
         assert set(u) == {"drug", "uses", "routes", "entries"}
         assert u["routes"] and u["entries"] and all(e.startswith("EMS-") for e in u["entries"])
@@ -119,3 +119,18 @@ def test_the_same_category_words_as_a_dose_request():
     assert pp.dose_request("fentanyl for pain", VOCAB)["uses"] == ["pain / fever"]
     assert all("pain / fever" == e for u in pp.signed_uses("pain", BANK, VOCAB)
                for e in [next(x["indication_class"] for x in BANK.entries if x["ems_id"] == u["entries"][0])])
+
+
+def test_in_is_not_a_route_in_free_text():
+    """"ketamine in head injury": "in" is a preposition. Pocket's own requests say "intranasal" or "i n"."""
+    r = pp.dose_request("can I give ketamine in head injury?", VOCAB)
+    assert r["routes"] == [] and r["shape"] is False
+    assert pp.dose_request("midazolam intranasal", VOCAB)["routes"] == ["IN"]
+    assert pp.dose_request("midazolam i n for seizure", VOCAB)["routes"] == ["IN"]
+
+
+def test_a_number_of_something_pocket_does_not_count_is_not_a_stated_amount():
+    r = pp.dose_request("should I give TXA after 3 hours?", VOCAB)
+    assert r["stated_amount"] is False and r["shape"] is False
+    assert pp.dose_request("ketamine, he's had 2 doses already", VOCAB)["stated_amount"] is False
+    assert pp.dose_request("should I give 100 of fentanyl?", VOCAB)["stated_amount"] is True
