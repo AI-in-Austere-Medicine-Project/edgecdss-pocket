@@ -70,6 +70,8 @@ def test_no_dose_or_other_signed_text_changed():
             if (e.get("ruling") or "").startswith("Owner ruling 2026-12-06: a child's dose never"):
                 e.pop("ruling", None)
         e["aliases"] = [a for a in e.get("aliases") or [] if a != "fent"]
+        if e["ems_id"] in ("EMS-158", "EMS-159", "EMS-160"):   # filed under seizure, tests/test_midazolam_adult_category.py
+            e["indication_class"] = "opioid withdrawal"
         return e
     blob = json.dumps([rest(e) for e in b["entries"]] + [b["signed_silent"], b["no_signed_dose"],
                       b["unsigned_left_out"], OLD_LABEL, b["set"], b["notice"]],
