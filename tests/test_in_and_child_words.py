@@ -99,3 +99,46 @@ def test_a_drug_with_no_use_and_no_weight_asks_the_weight_first_then_what_it_is_
     s = Session(BANK, log=lambda r: None, procedures=PROCS)
     assert s.handle("midazolam").written_text == "Weight?"
     assert s.handle("eighty kilos").written_text.startswith("Which indication:")
+
+
+# ── owner rulings, 2026-12-13 (second set) ─────────────────────────────────
+
+@pytest.mark.parametrize("word", CHILD_WORDS)
+@pytest.mark.parametrize("carried", ["eighty kilos", "forty kilos", "estimated sixty kilos"])
+def test_a_child_word_drops_a_carried_weight_above_the_child_ceiling_and_asks(word, carried):
+    s = Session(BANK, log=lambda r: None, procedures=PROCS)
+    s.handle(carried)
+    t = s.handle(f"midazolam IV for seizure {word}")
+    assert (t.kind, t.written_text) == ("ask", "Weight?"), (carried, word, t.written_text)
+    t = s.handle("twenty kilos")
+    assert t.kind == "readback" and "twenty kilos" in t.written_text and "eighty" not in t.written_text
+
+
+@pytest.mark.parametrize("word", CHILD_WORDS)
+def test_a_carried_weight_that_fits_a_child_stays(word):
+    t = _run("twenty kilos", f"midazolam IV for seizure {word}")
+    assert t.kind == "readback" and "twenty kilos" in t.written_text, t.written_text
+
+
+def test_a_child_word_with_its_own_weight_keeps_it():
+    t = _run("eighty kilos", "midazolam IV for seizure child twenty kilos")
+    assert t.kind == "readback" and "twenty kilos" in t.written_text
+
+
+def test_spoken_i_n_still_asks():
+    t = _run("eighty kilos", "midazolam i n for seizure", spoken=True)
+    assert (t.kind, t.written_text) == ("ask", "IM or IN?")
+
+
+@pytest.mark.parametrize("turn", ["MIDAZOLAM IN FOR SEIZURE", "MIDAZOLAM IN SEIZURE", "FENTANYL IN FOR PAIN"])
+def test_a_turn_typed_all_in_capitals_reads_IN_as_in_and_asks(turn):
+    t = _run("eighty kilos", turn)
+    assert (t.kind, t.written_text) == ("ask", "IM or IN?"), (turn, t.written_text)
+
+
+def test_IN_alone_answers_the_route_question():
+    s = Session(BANK, log=lambda r: None, procedures=PROCS)
+    s.handle("eighty kilos")
+    assert s.handle("midazolam for seizure").written_text == "Which route: IV, IM or IN?"
+    t = s.handle("IN")
+    assert t.kind == "readback" and ", IN, " in t.written_text
