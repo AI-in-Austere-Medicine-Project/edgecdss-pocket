@@ -205,7 +205,9 @@ _CAPITAL_IN = re.compile(r"(?<![A-Za-z])IN(?![A-Za-z])")
 def _free_tokens(text: str) -> list:
     """A free-text turn's tokens. A typed capital "IN" is the route, written "i n" as Pocket reads it
     (owner, 2026-12-13); a lowercase "in" stays "in" and is never a route here."""
-    return _parser.tokens(_spoken.normalise(_CAPITAL_IN.sub("i n", text)))
+    words = [w for w in re.findall(r"[A-Za-z]+", text) if w != "IN"]
+    all_capitals = bool(words) and not any(c.islower() for c in text)    # "IN" there is "in" (2026-12-13)
+    return _parser.tokens(_spoken.normalise(text if all_capitals else _CAPITAL_IN.sub("i n", text)))
 
 
 def _read_known(text: str, vocab):
