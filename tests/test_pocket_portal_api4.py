@@ -139,3 +139,16 @@ def test_a_number_of_something_pocket_does_not_count_is_not_a_stated_amount():
 def test_a_word_of_a_signed_use_counts_after_for():
     assert pp.dose_request("ketamine for a fracture", VOCAB)["uses"] == ["fracture"]
     assert pp.dose_request("ketamine for a fracture", VOCAB)["shape"] is True
+
+
+def test_a_spoken_in_is_never_taken_as_a_route():
+    """Owner, 2026-12-13: a spoken "I-N" transcribed as "in" makes Pocket ask for the route; it never
+    assumes one. dose_request reports no route, and Pocket's own session asks "IM or IN?" for heard text."""
+    from engine.bank import BANK_DIR as D
+    procs = pp.load_procedures(D, BANK)
+    for turn in ("fentanyl in for pain", "midazolam in seizure", "midazolam in for seizure"):
+        assert pp.dose_request(turn, VOCAB)["routes"] == []
+        s = pp.session(BANK, lambda r: None, procs)
+        s.handle("eighty kilos")
+        t = s.handle(turn, spoken=True)
+        assert t.kind == "ask" and t.written_text == "IM or IN?", (turn, t.written_text)
