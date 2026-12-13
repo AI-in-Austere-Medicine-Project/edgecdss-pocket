@@ -225,6 +225,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_misprints.py` | Pocket carries none of the 20 misprints: each answer pinned word for word; no dose line says a drip rate; the four cautions that state one on "why" pinned (EMS-015's waits for a ruling, xfail). | hand | T |
 | `test_rulings_2026_12_06.py` | Your dose-check rulings of 2026-12-06: ondansetron IM's floor stays above 6 kg as its row prints; every ranged dose serves its minimum and says the range aloud with the dose. | hand | T |
 | `test_next_signing.py` | "fent" stays in the signed list until it is next signed, and the code leaves it out; once `bank.json` changes, the alias must be gone (`docs/NEXT_SIGNING.md`). | hand | T |
+| `test_midazolam_adult_category.py` | The adult midazolam anticonvulsant line (EMS-158 to 160) is filed under seizure, not opioid withdrawal (owner, 2026-12-13); opioid withdrawal holds buprenorphine only. | hand | T |
 | `test_manifest_label.py` | The signed list's manifest names the EMS set, not the test list, and its bank and kit fingerprints are unchanged. | hand | T |
 | `test_list_label.py` | The EMS list carries the v2.0 label (`2.0.0+2026-12-11.ems-signed`) in `bank.json`, `manifest.json` and `voice/hearing_list.json`, and the hearing list names this list's hash (clean-up 2.8). | hand | T |
 | `test_pocket_portal_api4.py` | API 4 for EdgeCDSS v6's router: `names_a_drug`, `dose_request` and `signed_uses` read free text, skip what Pocket does not know, and never give a dose. | hand | T |

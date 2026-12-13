@@ -13140,7 +13140,7 @@
    "ems_id": "EMS-158",
    "floor": null,
    "indication": "Anticonvulsant; EtOH withdrawal",
-   "indication_class": "opioid withdrawal",
+   "indication_class": "seizure",
    "kit_vial": null,
    "min_age_months": null,
    "not_signed_automatically_because": [
@@ -13236,7 +13236,7 @@
    "ems_id": "EMS-159",
    "floor": null,
    "indication": "Anticonvulsant; EtOH withdrawal",
-   "indication_class": "opioid withdrawal",
+   "indication_class": "seizure",
    "kit_vial": null,
    "min_age_months": null,
    "not_signed_automatically_because": [
@@ -13333,7 +13333,7 @@
    "ems_id": "EMS-160",
    "floor": null,
    "indication": "Anticonvulsant; EtOH withdrawal",
-   "indication_class": "opioid withdrawal",
+   "indication_class": "seizure",
    "kit_vial": null,
    "min_age_months": null,
    "not_signed_automatically_because": [
