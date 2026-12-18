@@ -221,11 +221,11 @@ def test_rsi_by_voice_steps_repeat_and_start_over(tmp_path):
 
 
 def test_failed_airway_by_voice_asks_and_reads_the_answer(tmp_path):
-    heard = ["failed airway", "next", "next", "no"]
+    heard = ["failed airway", "no"]                 # owner, 2026-12-18: the question first
     d, speaker = make(tmp_path, heard, ["down", "down"] * len(heard))
     run(d, len(heard))
-    assert speaker.said[2] == "Can you mask ventilate? Say yes or no."
-    assert speaker.said[3].startswith("Step three of three. NO, then Emergency pathway.")
+    assert speaker.said[0] == "Failed airway. Can you mask ventilate? Say yes or no."
+    assert speaker.said[1].startswith("Step one of one. NO, then Emergency pathway.")
 
 
 # ── the speaker ─────────────────────────────────────────────────────────────

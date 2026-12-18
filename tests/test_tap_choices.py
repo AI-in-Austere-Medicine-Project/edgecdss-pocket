@@ -48,6 +48,9 @@ def test_a_procedure_tap_starts_it():
         t = s.handle(p["say"])
         if pp.choices(t)["asks"] == "patient":          # RSI asks the weight; failed airway does not
             t = s.handle("adult 80 kilos")
+        if pp.choices(t)["asks"] == "yes_no":           # failed airway asks its question first (2026-12-18)
+            assert [c["say"] for c in pp.choices(t)["choices"]] == ["yes", "no"]
+            t = s.handle("yes")
         assert t.kind == "step", t.written_text
         assert [c["say"] for c in pp.choices(t)["choices"]][:3] == ["next", "back", "repeat"]
 

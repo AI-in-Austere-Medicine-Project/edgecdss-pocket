@@ -4,7 +4,7 @@
 2. "repeat" re-reads the current step, not the last message.
 3. "start over" restarts the current procedure from step one.
 4. Failed airway asks "Can you mask ventilate?", waits for yes or no, then reads that
-   branch, in the signed text of each branch.
+   branch, in the signed text of each branch. Since 2026-12-18 (owner) the question comes first.
 5. The start-up line is short: the set name and version. The full version and hash go
    to the log.
 """
@@ -194,62 +194,69 @@ def test_start_and_over_are_in_the_grammar():
     assert {"start", "over", "yes", "no"} <= words
 
 
-# ── 4. failed airway: the question, then its branch ─────────────────────────
+# ── 4. failed airway: the question first, then its branch ─────────────────────────
 
 def _to_question(start="failed airway"):
+    # Owner, 2026-12-18: the question comes first; each answer then reads its own steps.
     s = boot(BANK)
-    one = s.handle(start)
-    two = s.handle("next")
-    ask = s.handle("next")
-    return s, one, two, ask
+    return s, s.handle(start)
 
 
-def test_failed_airway_reads_two_steps_then_asks_the_question():
-    s, one, two, ask = _to_question()
-    assert one.written == f"Failed airway. Step one of three. {FA1}"
-    assert two.written == f"Step two of three. {FA2}"
-    assert ask.kind == "ask" and ask.written == ASK
+def _read_on(s, first):
+    said = [first.written]
+    while not said[-1].startswith("End of"):
+        said.append(s.handle("next").written)
+    return said
 
 
-@pytest.mark.parametrize("answer,text", [("yes", FA3), ("no", FA4)])
-def test_the_answer_reads_its_branch_in_the_signed_text(answer, text):
-    s, *_ , ask = _to_question()
+def test_failed_airway_asks_the_question_first():
+    s, ask = _to_question()
+    assert ask.kind == "ask" and ask.written == f"Failed airway. {ASK}"
+
+
+@pytest.mark.parametrize("answer,steps", [("yes", [FA1, FA2, FA3]), ("no", [FA4])])
+def test_the_answer_reads_its_branch_in_the_signed_text(answer, steps):
+    s, ask = _to_question()
     turn = s.handle(answer)
-    assert turn.kind == "step" and turn.written == f"Step three of three. {text}"
+    assert turn.kind == "step"
+    n = ["one", "two", "three"][len(steps) - 1]
+    assert _read_on(s, turn) == [f"Step {k} of {n}. {t}" for k, t in zip(["one", "two", "three"], steps)] + [
+        "End of failed airway steps."]
     other = FA4 if answer == "yes" else FA3
-    assert other not in turn.written
-    assert s.handle("next").written == "End of failed airway steps."
+    assert other not in " ".join(_read_on(*_answered(answer)))
+
+
+def _answered(answer, start="failed airway"):
+    s, _ = _to_question(start)
+    return s, s.handle(answer)
 
 
 @pytest.mark.parametrize("start", ["failed airway child six years", "failed airway child 6 years",
                                    "failed airway child twenty kilos", "failed airway child"])
 def test_a_child_under_12_or_of_unknown_age_hears_p5_on_both_branches(start):
     # Owner, 2026-12-12: P5 replaces the surgical cricothyroidotomy wording on yes and no.
-    s, *_ = _to_question(start)
-    assert s.handle("yes").written == f"Step three of three. {P5}"
-    s, *_ = _to_question(start)
-    assert s.handle("no").written == f"Step three of three. {FA4C}"
+    assert _read_on(*_answered("yes", start))[-2] == f"Step three of three. {P5}"
+    assert _read_on(*_answered("no", start)) == [f"Step one of one. {FA4C}", "End of failed airway steps."]
 
 
 def test_a_child_of_14_hears_the_surgical_airway_line_on_yes():
-    s, *_ = _to_question("failed airway child fourteen years")
-    assert s.handle("yes").written == f"Step three of three. {FA3}"
+    assert _read_on(*_answered("yes", "failed airway child fourteen years"))[-2] == f"Step three of three. {FA3}"
 
 
 @pytest.mark.parametrize("said", ["next", "confirm", "correct", "negative", "eighty kilos", "why"])
 def test_at_the_question_only_yes_or_no_answers(said):
-    s, *_ = _to_question()
+    s, _ = _to_question()
     assert s.handle(said).written == "Say yes or no."
-    assert s.handle("no").written == f"Step three of three. {FA4}"
+    assert s.handle("no").written == f"Step one of one. {FA4}"
 
 
 def test_at_the_question_repeat_back_and_cancel():
-    s, one, two, ask = _to_question()
+    s, ask = _to_question()
     assert s.handle("repeat").written == ASK
-    assert s.handle("back").written == two.written
-    assert s.handle("next").written == ASK
+    assert s.handle("back").written == "First step."
+    assert s.handle("next").written == "Say yes or no."
     s.handle("yes")
-    assert s.handle("repeat").written == f"Step three of three. {FA3}"
+    assert s.handle("repeat").written == f"Step one of three. {FA1}"
     assert s.handle("back").written == ASK
     assert s.handle("cancel").written == "Cancelled."
     assert s.handle("yes").written == "Nothing to confirm."
@@ -260,8 +267,8 @@ def test_the_question_is_signed_text_and_the_branches_are_the_signed_steps():
     fa = next(p for p in raw["procedures"] if p["name"] == "failed airway")
     steps = {s["id"]: s["text"] for s in fa["steps"]}
     assert steps == {"FA1": FA1, "FA2": FA2, "FA3": FA3, "FA4": FA4, "P5": P5, "FA4C": FA4C}
-    assert fa["order"] == {"adult": ["FA1", "FA2"], "child": ["FA1", "FA2"]}
-    assert fa["branch"] == {"ask": "Can you mask ventilate?", "yes": "FA3", "no": "FA4"}
+    assert fa["order"] == {"adult": [], "child": []}
+    assert fa["branch"] == {"ask": "Can you mask ventilate?", "yes": ["FA1", "FA2", "FA3"], "no": ["FA4"]}
     assert fa["branch"]["ask"].lower() in steps["FA1"].lower()
 
 
@@ -287,8 +294,8 @@ def test_a_branch_that_is_not_signed_refuses_the_file(tmp_path, edit):
 
 
 def test_the_question_is_said_and_written_alike():
-    s, *_, ask = _to_question()
-    assert ask.say == ask.written == ASK
+    s, ask = _to_question()
+    assert ask.say == ask.written == f"Failed airway. {ASK}"
 
 
 # ── 5. the start-up line ────────────────────────────────────────────────────

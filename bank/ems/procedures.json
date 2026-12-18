@@ -25,6 +25,11 @@
  ],
  "amended": [
   {
+   "date": "2026-12-18",
+   "by": "owner",
+   "what": "failed airway asks \"Can you mask ventilate?\" first. Yes: FA1 (the \"Improve position...\" line), then FA2 (the three-attempts line), then FA3 (the surgical airway line; under 12 or of unknown age: P5, as before). No: FA4 at once (under 12 or of unknown age: FA4C). No step's wording changed; only the order. DRAFT for the owner's signature."
+  },
+  {
    "date": "2026-12-12",
    "by": "owner",
    "what": "failed airway for a child under 12 or of unknown age: the under-12 line (P5) replaces the surgical cricothyroidotomy wording on both branches. Yes: P5 replaces FA3, as before. No: FA4C, which is FA4's signed start (\"NO → Emergency pathway. Seconds matter. Supraglottic airway.\") followed by P5. An adult, and a child of 12 or more, hear FA3 and FA4 unchanged."
@@ -293,14 +298,8 @@
    "signer": "Andrew Azelton",
    "date": "2026-11-20",
    "order": {
-    "adult": [
-     "FA1",
-     "FA2"
-    ],
-    "child": [
-     "FA1",
-     "FA2"
-    ]
+    "adult": [],
+    "child": []
    },
    "child_under": {
     "years": 12,
@@ -311,8 +310,14 @@
    },
    "branch": {
     "ask": "Can you mask ventilate?",
-    "yes": "FA3",
-    "no": "FA4"
+    "yes": [
+     "FA1",
+     "FA2",
+     "FA3"
+    ],
+    "no": [
+     "FA4"
+    ]
    },
    "steps": [
     {
