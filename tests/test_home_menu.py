@@ -76,9 +76,8 @@ def _in_procedure():
 
 def _at_question():
     s = _session()
-    for p in ("failed airway 80kg", "next", "next"):
-        t = s.handle(p)
-    assert t.kind == "ask" and t.written_text.startswith("Can you mask ventilate?")
+    t = s.handle("failed airway 80kg")          # owner, 2026-12-18: the question first
+    assert t.kind == "ask" and t.written_text.endswith("Can you mask ventilate? Say yes or no.")
     return s
 
 
@@ -237,7 +236,7 @@ def test_4_what_can_i_say_lists_only_what_works_now_and_changes_nothing(state):
     if state == "read-back":               # not a miss: still pending, still one yes away
         assert s._misses == 0 and s.handle("yes").kind == "dose"
     if state == "question":
-        assert s.handle("no").written_text.startswith("Step three of three. NO")
+        assert s.handle("no").written_text.startswith("Step one of one. NO")
     if state == "procedure":
         assert s.handle("next").written_text.startswith("Step three of eleven.")
 
@@ -247,7 +246,7 @@ def test_4_each_command_it_lists_does_work_in_that_state():
     assert _in_readback().handle("repeat").kind == "repeat"
     assert _in_readback().handle("no").text == "Cancelled."
     for cmd, kind in (("next", "step"), ("back", "step"), ("repeat", "repeat"),
-                      ("start over", "step"), ("failed airway", "step"), ("home", "menu")):
+                      ("start over", "step"), ("failed airway", "ask"), ("home", "menu")):
         assert _in_procedure().handle(cmd).kind == kind, cmd
     for cmd in ("drugs", "procedures", "help", "new patient"):
         assert _session().handle(cmd).kind in ("menu", "control"), cmd
@@ -374,7 +373,7 @@ def test_7_no_menu_list_or_help_output_contains_a_dose(state, said):
     s = _session(log=records.append)
     {"idle": lambda: None, "read-back": lambda: s.handle(READBACK),
      "procedure": lambda: [s.handle("rsi 80kg"), s.handle("next")],
-     "question": lambda: [s.handle(p) for p in ("failed airway 80kg", "next", "next")]}[state]()
+     "question": lambda: [s.handle("failed airway 80kg")]}[state]()
     t = s.handle(said)
     assert t.kind == "menu"
     for line in (t.text, t.written_text):

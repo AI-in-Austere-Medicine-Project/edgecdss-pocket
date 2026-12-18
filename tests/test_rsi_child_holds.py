@@ -61,8 +61,8 @@ def test_an_adult_still_hears_the_steps():
 
 
 def test_failed_airway_for_a_child_is_unchanged():
-    _, turns = _walk("failed airway child twenty kilos")
-    assert turns[0].kind == "step" and "Unable to Intubate" in turns[0].say
+    _, turns = _walk("failed airway child twenty kilos", "yes")      # owner, 2026-12-18: the question first
+    assert turns[0].kind == "ask" and turns[1].kind == "step" and "Improve position, video laryngoscope" in turns[1].say
 
 
 def test_the_hold_is_recorded_as_the_owners_with_its_date_and_why():

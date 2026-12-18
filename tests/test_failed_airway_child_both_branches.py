@@ -23,10 +23,14 @@ FA4C = "NO → Emergency pathway. Seconds matter. Supraglottic airway. " + P5
 
 
 def _branch(start, answer):
+    """The branch's last step. Since 2026-12-18 (owner) the question comes first: yes reads FA1, FA2, then
+    FA3 (or P5); no reads FA4 (or FA4C) at once."""
     s = boot(BANK_DIR)
-    for said in (start, "next", "next"):
-        s.handle(said)
-    return s.handle(answer).written
+    s.handle(start)
+    said = [s.handle(answer).written]
+    while not said[-1].startswith("End of"):
+        said.append(s.handle("next").written)
+    return said[-2]
 
 
 UNDER_12 = ["failed airway child six years", "failed airway child 6 years",
@@ -41,7 +45,7 @@ def test_a_child_under_12_or_of_unknown_age_hears_p5_on_yes(start):
 @pytest.mark.parametrize("start", UNDER_12)
 def test_a_child_under_12_or_of_unknown_age_hears_p5_in_place_of_surgical_cric_on_no(start):
     said = _branch(start, "no")
-    assert said == f"Step three of three. {FA4C}"
+    assert said == f"Step one of one. {FA4C}"
     assert "Surgical cricothyroidotomy." not in said
     assert "needle cricothyroidotomy" in said
 
@@ -50,7 +54,7 @@ def test_a_child_under_12_or_of_unknown_age_hears_p5_in_place_of_surgical_cric_o
                                    "failed airway child fourteen years"])
 def test_an_adult_or_a_child_of_12_or_more_hears_fa3_and_fa4_unchanged(start):
     assert _branch(start, "yes") == f"Step three of three. {FA3}"
-    assert _branch(start, "no") == f"Step three of three. {FA4}"
+    assert _branch(start, "no") == f"Step one of one. {FA4}"
 
 
 def test_the_ruling_is_recorded_in_the_signed_file():

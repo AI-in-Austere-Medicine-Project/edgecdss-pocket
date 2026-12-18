@@ -25,6 +25,16 @@
  ],
  "amended": [
   {
+   "date": "2026-12-18",
+   "by": "owner",
+   "what": "FA1 loses its heading \"Unable to Intubate: Can You Mask Ventilate?\", since the question is now asked first. New text: \"Improve position, video laryngoscope, gum elastic bougie change blade/operator.\" The signed wording is kept in FA1's original_text, and the question is taken from it. DRAFT for the owner's signature."
+  },
+  {
+   "date": "2026-12-18",
+   "by": "owner",
+   "what": "failed airway asks \"Can you mask ventilate?\" first. Yes: FA1 (the \"Improve position...\" line), then FA2 (the three-attempts line), then FA3 (the surgical airway line; under 12 or of unknown age: P5, as before). No: FA4 at once (under 12 or of unknown age: FA4C). No step's wording changed; only the order. DRAFT for the owner's signature."
+  },
+  {
    "date": "2026-12-12",
    "by": "owner",
    "what": "failed airway for a child under 12 or of unknown age: the under-12 line (P5) replaces the surgical cricothyroidotomy wording on both branches. Yes: P5 replaces FA3, as before. No: FA4C, which is FA4's signed start (\"NO → Emergency pathway. Seconds matter. Supraglottic airway.\") followed by P5. An adult, and a child of 12 or more, hear FA3 and FA4 unchanged."
@@ -293,14 +303,8 @@
    "signer": "Andrew Azelton",
    "date": "2026-11-20",
    "order": {
-    "adult": [
-     "FA1",
-     "FA2"
-    ],
-    "child": [
-     "FA1",
-     "FA2"
-    ]
+    "adult": [],
+    "child": []
    },
    "child_under": {
     "years": 12,
@@ -311,14 +315,21 @@
    },
    "branch": {
     "ask": "Can you mask ventilate?",
-    "yes": "FA3",
-    "no": "FA4"
+    "yes": [
+     "FA1",
+     "FA2",
+     "FA3"
+    ],
+    "no": [
+     "FA4"
+    ]
    },
    "steps": [
     {
      "id": "FA1",
-     "signed": "as written (FA, first lines)",
-     "text": "Unable to Intubate: Can You Mask Ventilate? Improve position, video laryngoscope, gum elastic bougie change blade/operator."
+     "signed": "amended by owner, 2026-12-18: the heading \"Unable to Intubate: Can You Mask Ventilate?\" is dropped, since the question is now asked first; the rest as written (FA, first lines)",
+     "text": "Improve position, video laryngoscope, gum elastic bougie change blade/operator.",
+     "original_text": "Unable to Intubate: Can You Mask Ventilate? Improve position, video laryngoscope, gum elastic bougie change blade/operator."
     },
     {
      "id": "FA2",

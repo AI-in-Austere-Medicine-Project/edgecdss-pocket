@@ -203,6 +203,20 @@ class Run:
     def asking(self) -> bool:
         return bool(self.proc.branch) and self.steps is not None and self.i == len(self.steps)
 
+    def after(self, child: bool, years) -> list:
+        """The answer's steps, read after the question; [] before it is answered."""
+        return self.proc.answer(self.answer, child, years) if self.answer else []
+
+    def current(self, child: bool, years):
+        """The step being read: a step before the question, or one of the answer's; None at the question."""
+        if self.steps is None or self.asking:
+            return None
+        if self.i < len(self.steps):
+            return self.steps[self.i]
+        later = self.after(child, years)
+        k = self.i - len(self.steps) - 1
+        return later[k] if 0 <= k < len(later) else None
+
 
 # The words a route tap sends (typed "in" is read as a route only in some places).
 ROUTE_TAP = {"IV": "iv", "IM": "im", "IO": "io", "IN": "intranasal", "PO": "po", "NEB": "neb"}
@@ -309,8 +323,7 @@ class Session:
         if turn.kind == "readback" or say.endswith(SAY_CONFIRM_OR_CANCEL):
             turn.data.update(asks="confirm", choices=[_tap("Confirm", "confirm"), _tap("Cancel", "cancel")])
         elif turn.kind == "step":
-            step = self._run.steps[self._run.i] if (self._run and self._run.steps
-                                                    and self._run.i < len(self._run.steps)) else None
+            step = self._run.current(*self._who()) if self._run else None
             drugs = [self._drug_tap(d) for d in (step.drugs if step else ())]
             turn.data.update(asks="step", choices=[_tap("Next", "next"), _tap("Back", "back"),
                                                    _tap("Repeat", "repeat"), *drugs])
@@ -658,19 +671,24 @@ class Session:
         lead = words.sentence(", ".join([run.proc.title, *who])) + ". "
         return self._step_turn(lead)
 
+    def _who(self) -> tuple:
+        """(child, years) of the patient, for a procedure's child replacement."""
+        return self.patient.is_child, (self.patient.age.years if self.patient.age else None)
+
     def _step_turn(self, lead: str = "") -> Turn:
         """The step at run.i; at the question, the question; after it, the answer's step,
         numbered last."""
         run, n = self._run, len(self._run.steps)
-        total = n + (1 if run.proc.branch else 0)
         if run.asking:
-            return Turn("ask", f"{words.sentence(run.proc.branch['ask'])} {SAY_YES_OR_NO}")
-        if run.i > n:
-            years = self.patient.age.years if self.patient.age else None
-            step = run.proc.answer(run.answer, self.patient.is_child, years)
-        else:
-            step = run.steps[run.i]
-        say = (f"{lead}Step {words.num(min(run.i, n) + 1)} of {words.num(total)}. {step.text}")
+            return Turn("ask", f"{lead}{words.sentence(run.proc.branch['ask'])} {SAY_YES_OR_NO}")
+        later = run.after(*self._who())
+        if run.answer:
+            total = n + len(later)
+        else:                                   # before the question: the longer branch
+            total = n + (max(len(run.proc.branch_ids(k)) for k in ("yes", "no")) if run.proc.branch else 0)
+        step = run.current(*self._who())
+        number = run.i + 1 if run.i < n else run.i
+        say = (f"{lead}Step {words.num(number)} of {words.num(total)}. {step.text}")
         after = []
         if step.doses:
             after.append(f"For the dose, say {_choice([words.say_name(d) for d in step.drugs])}.")
@@ -690,7 +708,7 @@ class Session:
             return Turn("step", "First step.")
         if run.asking and by > 0:
             return Turn("ask", SAY_YES_OR_NO)
-        if run.i + by >= n + (2 if branch else 0):
+        if run.i + by >= (n + 1 + len(run.after(*self._who())) if branch else n):
             self._run = None
             return Turn("step", f"End of {run.proc.title} steps.")
         run.i += by
@@ -724,7 +742,9 @@ class Session:
         run, req = self._run, self.req
         if run is None or run.steps is None or not req.drug:
             return
-        step = run.steps[run.i]
+        step = run.current(*self._who())
+        if step is None:
+            return
         if req.drug in step.drugs:
             req.only = tuple(_key(e) for e in step.doses if e["drug"] == req.drug)
             req.step = (run.proc.name, step.id)

@@ -32,9 +32,11 @@ def test_the_signed_steps_file_is_unchanged():
     order and branch were compared with the PFC steps file (the text as signed 2026-11-20),
     and each dose with the PFC dose it was: unchanged but for 6 and 6b, amended by the owner.
     Re-pinned 2026-12-12 for the owner's failed-airway ruling (FA4C and child_under; no other
-    step text changed), was 2d9c483b61b4b7ef4750e03a000f25cf1569f9733bc8ecb821d53d85773888de."""
+    step text changed), was 2d9c483b61b4b7ef4750e03a000f25cf1569f9733bc8ecb821d53d85773888de.
+    Re-pinned 2026-12-18 for the owner's failed-airway order (the question first, then each answer's steps)
+    and FA1 without its heading (the signed wording kept in its original_text), was 77d2f2f870f98ff1f8adc54e621be3fce238b6b7dfe0bd3d165ddf4ec4b6f361."""
     assert hashlib.sha256(EMS_FILE.read_bytes()).hexdigest() == (
-        "77d2f2f870f98ff1f8adc54e621be3fce238b6b7dfe0bd3d165ddf4ec4b6f361")
+        "c00246d47c248882eee32cd4fbec97d917341404ff99bbd22eb19cf0477eb44e")
 
 
 def test_the_childs_linked_dose_gives_the_dose_the_step_states():
@@ -67,8 +69,10 @@ def test_the_child_steps_are_recorded_but_rsi_holds_whole_for_a_child():
 
 
 def test_failed_airway_is_unchanged():
-    t = _walk("failed airway")
-    assert t.kind == "step" and "Unable to Intubate" in t.say
+    # Owner, 2026-12-18: the question first; "yes" reads the signed FA1 first.
+    assert _walk("failed airway").kind == "ask"
+    t = _walk("failed airway", "yes")
+    assert t.kind == "step" and t.say.endswith("Improve position, video laryngoscope, gum elastic bougie change blade/operator.")
 
 
 def _load(tmp_path, mutate):
