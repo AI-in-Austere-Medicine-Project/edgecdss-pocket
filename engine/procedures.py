@@ -136,7 +136,8 @@ def _procedure(raw: dict, bank) -> Procedure:
         if any(not branch[k] or not isinstance(branch[k], (str, list)) for k in ("yes", "no")):
             raise ProceduresRefused(f"{name}: a branch's yes and no each need a step")
         ask = str(branch["ask"]).strip().lower()
-        if not ask or not any(ask in s.text.lower() for s in steps.values()):
+        signed = [str(s.get(k) or "") for s in raw.get("steps") or [] for k in ("text", "original_text")]
+        if not ask or not any(ask in t.lower() for t in signed):   # FA1's heading: its original_text (2026-12-18)
             raise ProceduresRefused(f"{name}: the question is not signed text")
     if cu and not (isinstance(cu.get("replace"), dict) and cu["replace"]):
         raise ProceduresRefused(f"{name}: child_under needs the steps it replaces")
