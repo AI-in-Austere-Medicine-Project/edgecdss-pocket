@@ -25,7 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 BANK = BANK_DIR
 VOCAB = build(load_bank(BANK))
 
-FA1 = "Unable to Intubate: Can You Mask Ventilate? Improve position, video laryngoscope, gum elastic bougie change blade/operator."
+FA1 = "Improve position, video laryngoscope, gum elastic bougie change blade/operator."   # owner, 2026-12-18: no heading
+FA1_SIGNED = "Unable to Intubate: Can You Mask Ventilate? " + FA1
 FA2 = "More than ≈ 3 attempts at intubation may abolish your ability to mask ventilate due to edema caused by laryngoscopy."
 FA3 = "YES → Surgical airway (Cricothyroidotomy or tracheostomy)."
 FA4 = "NO → Emergency pathway. Seconds matter. Supraglottic airway or Surgical cricothyroidotomy."
@@ -269,7 +270,8 @@ def test_the_question_is_signed_text_and_the_branches_are_the_signed_steps():
     assert steps == {"FA1": FA1, "FA2": FA2, "FA3": FA3, "FA4": FA4, "P5": P5, "FA4C": FA4C}
     assert fa["order"] == {"adult": [], "child": []}
     assert fa["branch"] == {"ask": "Can you mask ventilate?", "yes": ["FA1", "FA2", "FA3"], "no": ["FA4"]}
-    assert fa["branch"]["ask"].lower() in steps["FA1"].lower()
+    fa1 = next(s for s in fa["steps"] if s["id"] == "FA1")
+    assert fa1["original_text"] == FA1_SIGNED and fa["branch"]["ask"].lower() in FA1_SIGNED.lower()
 
 
 def _edited(tmp_path, edit):

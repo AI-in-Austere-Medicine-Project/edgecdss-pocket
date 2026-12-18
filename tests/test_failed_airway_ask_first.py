@@ -11,8 +11,9 @@ import pytest
 from engine.bank import BANK_DIR
 from engine.session import boot
 
-FA1 = ("Unable to Intubate: Can You Mask Ventilate? Improve position, video laryngoscope, gum elastic bougie "
-       "change blade/operator.")
+FA1_SIGNED = ("Unable to Intubate: Can You Mask Ventilate? Improve position, video laryngoscope, gum elastic bougie "
+              "change blade/operator.")
+FA1 = "Improve position, video laryngoscope, gum elastic bougie change blade/operator."   # owner, 2026-12-18
 FA2 = "More than ≈ 3 attempts at intubation may abolish your ability to mask ventilate due to edema caused by laryngoscopy."
 FA3 = "YES → Surgical airway (Cricothyroidotomy or tracheostomy)."
 FA4 = "NO → Emergency pathway. Seconds matter. Supraglottic airway or Surgical cricothyroidotomy."
@@ -96,3 +97,15 @@ def test_the_signed_file_has_the_new_order_and_unchanged_wording():
     assert (steps["FA1"], steps["FA2"], steps["FA3"], steps["FA4"], steps["P5"], steps["FA4C"]) == (
         FA1, FA2, FA3, FA4, P5, FA4C)
     assert any(a["date"] == "2026-12-18" and a["by"] == "owner" and "ask" in a["what"] for a in raw["amended"])
+
+
+def test_fa1_loses_its_heading_and_keeps_it_as_the_signed_original():
+    """Owner, 2026-12-18: the question is asked first, so FA1 loses "Unable to Intubate: Can You Mask
+    Ventilate?". The heading stays in FA1's original_text, the signed text the question is taken from."""
+    raw = json.loads((BANK_DIR / "procedures.json").read_text())
+    fa = next(p for p in raw["procedures"] if p["name"] == "failed airway")
+    fa1 = next(s for s in fa["steps"] if s["id"] == "FA1")
+    assert fa1["text"] == FA1 and fa1["original_text"] == FA1_SIGNED
+    assert fa1["signed"].startswith("amended by owner, 2026-12-18")
+    assert any(a["date"] == "2026-12-18" and "FA1" in a["what"] and "heading" in a["what"] for a in raw["amended"])
+    assert "mask ventilate" not in FA1.lower()

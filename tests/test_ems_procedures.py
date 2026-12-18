@@ -72,7 +72,7 @@ def test_failed_airway_is_unchanged():
     # Owner, 2026-12-18: the question first; "yes" reads the signed FA1 first.
     assert _walk("failed airway").kind == "ask"
     t = _walk("failed airway", "yes")
-    assert t.kind == "step" and "Unable to Intubate" in t.say
+    assert t.kind == "step" and t.say.endswith("Improve position, video laryngoscope, gum elastic bougie change blade/operator.")
 
 
 def _load(tmp_path, mutate):

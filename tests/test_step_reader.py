@@ -89,7 +89,9 @@ def test_the_signed_rsi_text_is_word_for_word_what_the_owner_signed():
 def test_the_failed_airway_lines_are_the_signed_fa_text_and_p5():
     proc, steps = _steps("failed airway")
     b = proc["branch"]                          # owner, 2026-12-18: asked first, then that answer's steps
-    assert " ".join(steps[i]["text"] for i in proc["order"]["adult"] + b["yes"] + b["no"]) == FA
+    # The signed FA text, as signed: FA1's heading is kept in its original_text (owner, 2026-12-18).
+    assert " ".join(steps[i].get("original_text", steps[i]["text"])
+                    for i in proc["order"]["adult"] + b["yes"] + b["no"]) == FA
     assert steps["P5"]["text"] == SIGNED["P5"]
     # Owner, 2026-12-12: P5 replaces the surgical cricothyroidotomy wording on both branches.
     assert proc["child_under"] == {"years": 12, "replace": {"FA3": "P5", "FA4": "FA4C"}}
