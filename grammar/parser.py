@@ -193,12 +193,19 @@ _FIGURE_GAP = re.compile(r"(\d)(?:\s+|\.\s+|[,;:?!\-\u2013\u2014][\s,;:?!\-\u201
 FIGURE_BREAK = "the"     # a filler: it stops a number run and the parser skips it
 
 
+# An age as typed (owner, 2026-12-21, wrong dose): "6 year old", "6-year-old", "18 month old" drop "old"; "6 yo",
+# "6yo", "6 y/o", "6 yrs" are years. Only after a figure or a number word, so "old" and "yo" mean nothing alone.
+_AGE_OLD = re.compile(r"\b(years?|months?)[\s-]+old\b")
+_AGE_YEARS = re.compile(r"(\d|\b(?:" + "|".join(sorted(NUMBERS, key=len, reverse=True)) + r"))[\s-]*(?:y/o|y\.o\.?|yo|yrs?)(?![\w/])")
+
+
 def tokens(text: str) -> list:
     """Typed digits are read as their words ("80kg" is "eighty kg"; owner, 2026-11-21), so
     a typed phrase goes the way the same phrase said would. Vosk only ever gives words.
     Separate typed figures are never joined into one number (owner, 2026-12-13): "30 4 year" is
     thirty, then four years, never thirty-four years."""
-    text = _GLUED_UNIT.sub(r"\1 \2", text.lower())
+    text = _AGE_YEARS.sub(r"\1 years", _AGE_OLD.sub(r"\1", text.lower()))
+    text = _GLUED_UNIT.sub(r"\1 \2", text)
     text = _FIGURE_GAP.sub(rf"\1 {FIGURE_BREAK} ", text)
     text = _DIGITS.sub(_digits_as_words, text)
     return re.sub(r"[,.;:?!]", " ", text).replace("-", " ").split()
