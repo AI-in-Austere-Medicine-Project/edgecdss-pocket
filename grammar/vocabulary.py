@@ -36,11 +36,15 @@ ROUTES = {"iv": "IV", "i v": "IV", "io": "IO", "i o": "IO", "im": "IM", "i m": "
           "intraosseous": "IO", "by mouth": "PO", "oral": "PO", "intranasal": "IN"}
 ROUTE_WORDS = 3   # the longest route phrase, in words ("in the vein")
 # Words for a child (owner, 2026-12-13: kid, peds, pediatric, infant, baby); each is read as "child".
-CHILD_WORDS = ("child", "kid", "peds", "pediatric", "infant", "baby")
+CHILD_WORDS = ("child", "kid", "peds", "pediatric", "infant", "baby", "toddler")
+# Child words that are also the words of a signed use ("Newborn with HR <60"): the use when the turn names a drug,
+# the child word when it names none (owner, 2026-12-21).
+CHILD_OR_USE = ("newborn", "neonate")
 PATIENT = (*CHILD_WORDS, "adult", "estimated")
 WEIGHT_UNITS = {"kilos": "kilos", "kilo": "kilos", "kilograms": "kilos", "kg": "kilos",
                 "pounds": "pounds", "pound": "pounds", "lbs": "pounds"}
-AGE_UNITS = {"years": 1.0, "year": 1.0, "months": 1 / 12, "month": 1 / 12}
+AGE_UNITS = {"years": 1.0, "year": 1.0, "months": 1 / 12, "month": 1 / 12,
+             "weeks": 1 / 52, "week": 1 / 52, "days": 1 / 365, "day": 1 / 365}   # weeks, days: owner, 2026-12-21
 DOSE_UNITS = ("milligrams", "milligram", "mg", "micrograms", "microgram", "mcg", "grams", "gram")
 VOLUME_UNITS = ("mils", "mil", "ml", "millilitres", "milliliters", "millilitre", "milliliter")
 FILLERS = ("for", "give", "dose", "and", "the", "of", "per")
