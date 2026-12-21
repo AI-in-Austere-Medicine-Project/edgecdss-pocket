@@ -1,6 +1,7 @@
 """Owner rulings, 2026-12-13.
 
-1. A lowercase "in" always asks "IM or IN?", typed or spoken. "intranasal", "i n" and a typed capital "IN"
+1. A lowercase "in" always asks "IM or IN?", typed or spoken (replaced 2026-12-21: "in" inside a sentence is no route;
+   see test_in_inside_a_sentence.py). "intranasal", "i n" and a typed capital "IN"
    count as the route.
 2. Child words: kid, peds, pediatric, infant, baby (with "child"). A child word with no weight or age makes
    Pocket ask for the weight before any read-back.
@@ -32,9 +33,12 @@ def _run(*turns, spoken=False):
 
 @pytest.mark.parametrize("spoken", [False, True])
 @pytest.mark.parametrize("turn", ["midazolam in for seizure", "midazolam in seizure", "fentanyl in for pain"])
-def test_a_lowercase_in_asks_im_or_in_typed_or_spoken(turn, spoken):
+def test_a_lowercase_in_inside_a_sentence_is_no_route(turn, spoken):
+    """Owner, 2026-12-21 (replaces 2026-12-13's "always asks"): "in" inside a sentence is not a route, so Pocket asks
+    which of the use's signed routes."""
     t = _run("eighty kilos", turn, spoken=spoken)
-    assert (t.kind, t.written_text) == ("ask", "IM or IN?")
+    assert t.written_text != "IM or IN?"
+    assert t.kind == "ask" and t.data.get("asks") == "route" and "IN" in [c["label"] for c in t.data["choices"]], t.written_text
 
 
 @pytest.mark.parametrize("turn", ["midazolam IN for seizure", "midazolam intranasal for seizure",
@@ -52,7 +56,7 @@ def test_spoken_intranasal_is_the_route():
 def test_the_answer_to_im_or_in_is_taken():
     s = Session(BANK, log=lambda r: None, procedures=PROCS)
     s.handle("eighty kilos")
-    assert s.handle("midazolam in for seizure").written_text == "IM or IN?"
+    assert s.handle("midazolam in for seizure").data.get("asks") == "route"      # which signed route (2026-12-21)
     t = s.handle("intranasal")
     assert t.kind == "readback" and ", IN, " in t.written_text
 
@@ -132,8 +136,10 @@ def test_spoken_i_n_still_asks():
 
 @pytest.mark.parametrize("turn", ["MIDAZOLAM IN FOR SEIZURE", "MIDAZOLAM IN SEIZURE", "FENTANYL IN FOR PAIN"])
 def test_a_turn_typed_all_in_capitals_reads_IN_as_in_and_asks(turn):
+    """"IN" in an all-capitals turn is "in" (2026-12-13); inside a sentence it is no route (2026-12-21): Pocket asks
+    which of the use's signed routes."""
     t = _run("eighty kilos", turn)
-    assert (t.kind, t.written_text) == ("ask", "IM or IN?"), (turn, t.written_text)
+    assert t.kind == "ask" and t.data.get("asks") == "route" and t.written_text != "IM or IN?", (turn, t.written_text)
 
 
 def test_IN_alone_answers_the_route_question():
