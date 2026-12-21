@@ -150,7 +150,8 @@ def test_a_spoken_in_is_never_taken_as_a_route():
         s = pp.session(BANK, lambda r: None, procs)
         s.handle("eighty kilos")
         t = s.handle(turn, spoken=True)
-        assert t.kind == "ask" and t.written_text == "IM or IN?", (turn, t.written_text)
+        # inside a sentence "in" is no route (owner, 2026-12-21): the use's signed routes are asked, none assumed
+        assert t.kind == "ask" and t.data.get("asks") == "route" and t.written_text != "IM or IN?", (turn, t.written_text)
 
 
 # ── owner rulings, 2026-12-13 (second set) ─────────────────────────────────

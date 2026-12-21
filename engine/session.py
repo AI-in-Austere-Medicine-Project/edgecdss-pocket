@@ -306,6 +306,8 @@ class Session:
         Every line comes back with routes as they are said (words.say_routes)."""
         if not spoken and not _all_capitals(text):
             text = _CAPITAL_IN.sub("i n", text)     # a typed capital "IN" is the route (owner, 2026-12-13)
+        # "in" inside a sentence is not a route; a bare "in" is (owner, 2026-12-21)
+        self._bare_in = text.strip().strip(".!?,").strip().lower() == "in"
         return _said(self._turn(text, spoken))
 
     def _turn(self, text: str, spoken: bool) -> Turn:
@@ -586,10 +588,17 @@ class Session:
         req.asked = False
         if p.classes:
             req.cls = p.classes[0]
-        if p.routes:
-            route, term = p.routes[-1], p.route_terms[-1]
+        # "in" inside a sentence ("dose in cardiac arrest", "in a child") is not a route (owner, 2026-12-21)
+        routes = [(r, t) for r, t in zip(p.routes, p.route_terms)
+                  if not (t == "in" and not getattr(self, "_bare_in", False))]
+        if routes:
+            route, term = routes[-1]
+            last = (self._last_say.data if self._last_say is not None else {}) or {}
+            asked_in = last.get("asks") == "route" and "IN" in [c.get("label") for c in last.get("choices") or []]
             if req.route_options and route in req.route_options:
                 req.route, req.route_options = route, ()        # the answer
+            elif term == "in" and asked_in:
+                req.route, req.route_options = "IN", ()         # a bare "in" answering a route question with IN
             elif term in CONFUSABLE_ROUTE_TERMS and (self._spoken or term == "in"):
                 # A lowercase "in" asks, typed too (owner, 2026-12-13); a typed "i n", "intranasal"
                 # or capital "IN" is the route.
@@ -772,9 +781,6 @@ class Session:
             if drug in self.bank.silent_drugs:
                 return self._hold(SIGNED_SILENT.format(name=words.say_name(drug).capitalize()))
             return self._hold(f"No signed dose for {req.heard}.")
-        if req.route_options:
-            return Turn("ask", _choice(list(req.route_options)) + "?",
-                        data={"asks": "route", "choices": [_tap(r, ROUTE_TAP[r]) for r in req.route_options]})
 
         name = words.say_name(drug)
         cands = [e for e in self.bank.entries if e["drug"] == drug]
@@ -797,6 +803,14 @@ class Session:
             cands = [e for e in cands if e["indication_class"] == req.cls]
             if not cands:
                 return self._hold(f"No signed dose of {name}{for_cls}.")
+        if req.route_options:
+            # A route question offers only routes with a signed entry for the stated use; one is not asked, and
+            # with none, no route was heard (owner, 2026-12-21)
+            opts = [r for r in req.route_options if any(_on_route(e, r) for e in cands)]
+            if len(opts) > 1:
+                return Turn("ask", _choice(opts) + "?",
+                            data={"asks": "route", "choices": [_tap(r, ROUTE_TAP[r]) for r in opts]})
+            req.route, req.route_options = (opts[0] if opts else None), ()
         if req.route:
             cands = [e for e in cands if _on_route(e, req.route)]
             if not cands:

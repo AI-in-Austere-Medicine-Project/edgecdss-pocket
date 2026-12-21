@@ -136,8 +136,10 @@ def test_spoken_i_n_still_asks():
 
 @pytest.mark.parametrize("turn", ["MIDAZOLAM IN FOR SEIZURE", "MIDAZOLAM IN SEIZURE", "FENTANYL IN FOR PAIN"])
 def test_a_turn_typed_all_in_capitals_reads_IN_as_in_and_asks(turn):
+    """"IN" in an all-capitals turn is "in" (2026-12-13); inside a sentence it is no route (2026-12-21): Pocket asks
+    which of the use's signed routes."""
     t = _run("eighty kilos", turn)
-    assert (t.kind, t.written_text) == ("ask", "IM or IN?"), (turn, t.written_text)
+    assert t.kind == "ask" and t.data.get("asks") == "route" and t.written_text != "IM or IN?", (turn, t.written_text)
 
 
 def test_IN_alone_answers_the_route_question():

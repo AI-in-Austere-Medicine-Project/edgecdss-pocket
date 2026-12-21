@@ -210,7 +210,10 @@ def test_a_letter_spelled_im_or_in_asks_im_or_in_first():
     for said in ("i m", "im", "i n", "in"):
         s = boot(BANK_DIR)
         turn = s.handle(f"fentanyl for pain {said} eighty kilos", spoken=True)
-        assert turn.say == "Eye em or intranasal?", (said, turn.text)
+        if said == "in":    # inside a sentence "in" is no route (owner, 2026-12-21): the use's signed routes are asked
+            assert turn.say == "Which route: eye vee, eye em or intranasal?", (said, turn.text)
+        else:
+            assert turn.say == "Eye em or intranasal?", (said, turn.text)
         answer = s.handle("intranasal", spoken=True)
         assert answer.kind == "readback" and ", intranasal," in answer.say
 
@@ -230,13 +233,14 @@ def test_the_whole_route_words_do_not_ask():
 
 
 def test_typed_text_cannot_be_misheard_so_it_does_not_ask():
-    """Except a lowercase "in", which asks "IM or IN?" typed too (owner, 2026-12-13)."""
+    """A lowercase "in" inside a sentence is no route, typed too (owner, 2026-12-21; before, it asked "IM or IN?"):
+    the use's signed routes are asked."""
     s = boot(BANK_DIR)
     assert s.handle("fentanyl for pain i n eighty kilos").kind == "readback"
     s = boot(BANK_DIR)
     assert s.handle("fentanyl for pain IN eighty kilos").kind == "readback"
     s = boot(BANK_DIR)
-    assert s.handle("fentanyl for pain in eighty kilos").written_text == "IM or IN?"
+    assert s.handle("fentanyl for pain in eighty kilos").written_text == "Which route: IV, IM or IN?"
     s = boot(BANK_DIR)
     assert s.handle("epinephrine for anaphylaxis im eighty kilos").kind == "readback"
 
