@@ -402,8 +402,22 @@ class Session:
                 self._last_say = turn
             return turn
         p = self.parse(text)
+        if getattr(self, "_same_asked", None) is not None:
+            turn = self._same_patient(p)
+            if turn is not None:
+                self._last_say = turn
+                return turn
+        if p.unknown:
+            # an age phrase is read wherever it appears, unknown words around it ignored (owner, 2026-12-21)
+            age = self._age_among(text)
+            if age is not None:
+                p = age
         if p.unknown or not (p.controls or p.has_slots()):
+            # after a turn not recognised, a carried weight is not used silently (owner, 2026-12-21)
+            self._unrecognised = True
             return Turn("unrecognised", "Not recognised.")
+        if p.weight:
+            self._unrecognised = False          # a weight stated since: no question
         turn = self._handle(p)
         if turn.kind != "repeat":
             self._last_say = turn
@@ -912,7 +926,49 @@ class Session:
         lead = f"Held. {words.sentence(name)} is contraindicated "
         return self._hold(lead + spoken + ".", written=lead + written + ".")
 
+    def _age_among(self, text: str):
+        """The age phrase in a turn with unknown words ("a 6 year old", "6 year old boy"), parsed on its own; None
+        when there is none."""
+        from grammar.parser import _NUMBER_TOKENS, tokens
+        from grammar.vocabulary import AGE_UNITS
+        toks = tokens(text)
+        for i, t in enumerate(toks):
+            if t not in AGE_UNITS:
+                continue
+            j = i
+            while j > 0 and toks[j - 1] in _NUMBER_TOKENS:
+                j -= 1
+            if j == i:
+                continue
+            p = self.parse(" ".join(toks[j:i + 1]))
+            if p.age and not p.unknown:
+                return p
+        return None
+
+    def _same_patient(self, p: Parsed):
+        """The answer to "Same patient, eighty kilos?": yes reads back the held request; no clears the weight and
+        asks "Weight?". Anything else drops the question and the turn is answered as usual."""
+        held, self._same_asked = self._same_asked, None
+        said = p.controls[0] if len(p.controls) == 1 and not p.has_slots() and not p.unknown else None
+        said = {"confirm": "yes", "cancel": "no"}.get(CONTROL_OF.get(said, said), CONTROL_OF.get(said, said))
+        if said == "yes":
+            self._unrecognised = False
+            return self._read_back(*held)
+        if said == "no":
+            self._unrecognised = False
+            self.patient.weight = None
+            self.patient.estimate_kg = None
+            return Turn("ask", "Weight?")
+        return None
+
     def _read_back(self, entry, name, cls, name_label, route_said) -> Turn:
+        pt = self.patient
+        kg_said = (f"{words.num(pt.weight.value)} {pt.weight.unit}" if pt.weight is not None
+                   else f"about {words.num(pt.estimate_kg)} kilos" if pt.estimate_kg is not None else None)
+        if getattr(self, "_unrecognised", False) and kg_said:
+            # a turn was not recognised since the weight was given (owner, 2026-12-21)
+            self._same_asked = (entry, name, cls, name_label, route_said)
+            return Turn("ask", f"Same patient, {kg_said}? {SAY_YES_OR_NO}")
         self._pending = entry
         self._pending_at, self._misses = self._clock(), 0
         what = _say_label(entry["indication"], indications.ruled(entry)) if name_label else _say_class(cls)
