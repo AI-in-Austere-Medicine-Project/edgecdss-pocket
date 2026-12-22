@@ -28,6 +28,8 @@ Every file in edgecdss-pocket, as of Pocket main `0013df3` (2026-12-06), with cl
 | `LICENSE` | MIT licence for the code. | hand | H |
 | `pytest.ini` | Tells the test runner the three test folders and to import from the repo root. | hand | T |
 | `conftest.py` | Ends a test run with a loud banner when the hearing tests on your voice were skipped (your clips not here). | hand | T |
+| `CLAUDE.md` | The short rules every Claude Code session here follows. | hand | H |
+| `.claude/settings.json` | Sets the session model, asks first before a release or a force push, and denies reading .env files. | hand | H |
 | `pocket_portal.py` | **The one module the web portal imports** (clean-up PR C): the list, the engine session, the start-up line, the tap menu and each question's choices (API 2, 2026-12-06), the word lists (drug names, routes, procedures, commands), the dry-run misses, the grammar file, hearing and the signed name voice, and for EdgeCDSS v6's router (API 4, 2026-12-13) the drugs a free-text turn names, its dose-request shape and a category's signed uses (no doses). Renaming Pocket's other files cannot break the web page; changing this one means changing the portal too (`API_VERSION`). The drug dry run and the words dry run take their lists from it. | hand | W, T (`test_pocket_portal.py`), H (the dry-run tools) |
 | `.gitignore` | Keeps out of the repo: caches, `bench-out/` (recordings, including your clips), `models/`, `replay-out/`. | hand | everything (git) |
 
@@ -176,6 +178,7 @@ Each test file checks one ruling or feature; its first lines quote the ruling. E
 | `test_declared_strengths.py` | Your declared standard strengths give volumes; tablets stay milligrams only. | hand | T |
 | `test_device_docs.py` | `device/RADXA.md`'s steps and `tests/ported/PORTED.md` name only files, modules and the hearing model that are on main; nothing that left for tag `pre-v2.0-archive` (clean-up 2.3, 2.4). | hand | T |
 | `test_push_to_talk.py` | The push-to-talk loop, with a stand-in mic, button and speaker. | hand | T |
+| `test_session_rules.py` | CLAUDE.md is the short rules, and .claude/settings.json sets the model and the guards. | hand | T |
 | `test_ems_procedures.py` | RSI and failed airway on the EMS list: step text kept, each dose linked or held. | hand | T |
 | `test_ems_set.py` | Every EMS entry signed, the record never claims an item review that did not happen, weight floors, silent entries, vials. | hand | T |
 | `test_ems_reachable.py` | Every signed EMS entry by typed words alone (171 of 178; the 7 that cannot be are named, with why): it reads back as that entry, and the dose spoken and logged is that entry's. | hand | T |
