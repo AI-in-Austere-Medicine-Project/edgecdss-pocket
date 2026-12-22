@@ -322,7 +322,7 @@ def dose_request(text: str, vocab) -> dict:
         i = max(k, i + n)
     routes = list(dict.fromkeys(p.routes))
     weight = p.weight.value if p.weight is not None and p.weight.unit == "kilos" else None
-    age = p.age.value * (1 / 12 if p.age.unit == "months" else 1) if p.age is not None else None
+    age = p.age.years if p.age is not None else None       # weeks and days too (2026-12-21)
     stated = bool(p.stated or p.stated_vial or p.bare_number)
     shape = bool(drugs) and bool(uses or routes or weight is not None or age is not None
                                  or p.child or p.adult)

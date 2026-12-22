@@ -9,7 +9,7 @@ import re
 from typing import Optional
 
 from engine.words import number_words
-from grammar.vocabulary import (AGE_UNITS, CONDITIONS, CONTROL_WORDS, CONTROLS, DOSE_UNITS, FILLERS, NUMBERS, PATIENT, CHILD_WORDS, PROCEDURE_TERMS,
+from grammar.vocabulary import (AGE_UNITS, CHILD_OR_USE, CONDITIONS, CONTROL_WORDS, CONTROLS, DOSE_UNITS, FILLERS, NUMBERS, PATIENT, CHILD_WORDS, PROCEDURE_TERMS,
                                 ROUTE_WORDS, ROUTES, VOLUME_UNITS, WEIGHT_UNITS, Vocabulary)
 
 _ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine".split())}
@@ -195,8 +195,24 @@ FIGURE_BREAK = "the"     # a filler: it stops a number run and the parser skips 
 
 # An age as typed (owner, 2026-12-21, wrong dose): "6 year old", "6-year-old", "18 month old" drop "old"; "6 yo",
 # "6yo", "6 y/o", "6 yrs" are years. Only after a figure or a number word, so "old" and "yo" mean nothing alone.
-_AGE_OLD = re.compile(r"\b(years?|months?)[\s-]+old\b")
-_AGE_YEARS = re.compile(r"(\d|\b(?:" + "|".join(sorted(NUMBERS, key=len, reverse=True)) + r"))[\s-]*(?:y/o|y\.o\.?|yo|yrs?)(?![\w/])")
+_NUM = r"(\d|\b(?:" + "|".join(sorted(NUMBERS, key=len, reverse=True)) + r"))"
+_AGE_OLD = re.compile(r"\b(years?|months?|weeks?|days?)[\s-]+old\b|\b(years?)\s+of\s+age\b")
+_AGE_YEARS = re.compile(_NUM + r"[\s-]*(?:y/o|y\.o\.?|yo|yrs?)(?![\w/])")
+# owner, 2026-12-21: "18 mo", "2 wk", "age 6", "aged 6"
+_AGE_MONTHS = re.compile(_NUM + r"[\s-]*(?:mos?)(?![\w/])")
+_AGE_WEEKS = re.compile(_NUM + r"[\s-]*(?:wks?)(?![\w/])")
+_AGED = re.compile(r"\bage[ds]?\s+(\d+(?:\.\d+)?|" + "|".join(sorted(NUMBERS, key=len, reverse=True)) + r")\b"
+                   r"(?!\s*(?:years?|months?|weeks?|days?|yrs?|mos?|wks?|y/o|yo)\b)")
+
+
+_AGE_BEFORE_UNIT = re.compile(r"\bage[ds]?\s+(?=\S+\s*(?:years?|months?|weeks?|days?|yrs?|mos?|wks?|y/o|yo)\b)")
+
+
+def _age_forms(text: str) -> str:
+    text = _AGE_BEFORE_UNIT.sub("", text)        # "age 6 years", "aged 18 months"
+    text = _AGE_OLD.sub(lambda m: m.group(1) or m.group(2), text)
+    text = _AGE_WEEKS.sub(r"\1 weeks", _AGE_MONTHS.sub(r"\1 months", _AGE_YEARS.sub(r"\1 years", text)))
+    return _AGE_OLD.sub(lambda m: m.group(1) or m.group(2), _AGED.sub(r"\1 years", text))
 
 
 def tokens(text: str) -> list:
@@ -204,11 +220,15 @@ def tokens(text: str) -> list:
     a typed phrase goes the way the same phrase said would. Vosk only ever gives words.
     Separate typed figures are never joined into one number (owner, 2026-12-13): "30 4 year" is
     thirty, then four years, never thirty-four years."""
-    text = _AGE_YEARS.sub(r"\1 years", _AGE_OLD.sub(r"\1", text.lower()))
+    text = _age_forms(text.lower())
     text = _GLUED_UNIT.sub(r"\1 \2", text)
     text = _FIGURE_GAP.sub(rf"\1 {FIGURE_BREAK} ", text)
     text = _DIGITS.sub(_digits_as_words, text)
     return re.sub(r"[,.;:?!]", " ", text).replace("-", " ").split()
+
+
+def _names_a_drug(toks: list, vocab) -> bool:
+    return any(_match(toks, k, vocab.drug_terms)[0] for k in range(len(toks)))
 
 
 def parse(text: str, vocab: Vocabulary) -> Parsed:
@@ -233,6 +253,11 @@ def parse(text: str, vocab: Vocabulary) -> Parsed:
             p.bare_number = True       # a unit with no number
             i += 1
             continue
+        if t in CHILD_OR_USE:
+            p.child = True              # a newborn: a child, and the words of its use (owner, 2026-12-21)
+            if not _names_a_drug(toks, vocab):
+                i += 1                  # no drug: the child word alone
+                continue
         if t in PATIENT:
             p.child = p.child or t in CHILD_WORDS
             p.adult = p.adult or t == "adult"
